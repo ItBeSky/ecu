@@ -192,7 +192,7 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:trace-animation <question>` | 몽타주가 재생돼도 대상 본이 움직이지 않는 원인을 제공된 그래프나 포즈 기록만으로 진단합니다. 에디터에 정보를 요청하거나 그래프를 내보내지 않습니다. |
 | `/ecu:inspect-material-shaders <question>` | 제공된 기록만으로 메시에 할당된 머티리얼, 파라미터 오버라이드, 그래프 연결을 추적합니다. 셰이더 통계와 실제로 측정한 GPU 처리 시간을 구분하며 에디터나 저장하지 않은 미리 보기를 변경하지 않습니다. |
 | `/ecu:trace-gameplay-ui <question>` | 게임이나 에디터를 변경하지 않고 UMG, Slate, CommonUI에서 포커스, 입력 전달 경로, 콜백 중복 실행, 잘못 표시된 값을 추적합니다. |
-| `/ecu:fab <question>` | Fab 상품과 판매자, 내 라이브러리의 에셋을 검색합니다. 라이선스별 가격과 호환성을 비교하고 다운로드 없이 기존 기록을 바탕으로 임포트 상태를 설명합니다. |
+| `/ecu:fab <question>` | Fab 상품과 판매자, 내 라이브러리의 에셋을 검색합니다. 라이선스별 가격과 호환성을 비교하고 다운로드 없이 기존 기록을 바탕으로 임포트 상태를 설명합니다. 특정 콘텐츠를 가져오도록 요청하면 설정을 먼저 보여 주고 승인을 받은 후에만 다운로드합니다. |
 | `/ecu:fix-crash <symptom or report>` | 크래시 보고서가 빌드와 일치하는지 확인하고 문제를 재현한 뒤 원인에 맞게 수정하고 검증합니다. |
 | `/ecu:profile <scenario and metric>` | 동일한 조건에서 반복 측정한 결과를 비교하고 결론을 내리기 어려운 항목을 표시합니다. |
 | `/ecu:upgrade-engine <current> to <target>` | 먼저 파일을 변경하지 않고 호환성, 타깃 빌드, 복구 방법을 평가합니다. |
@@ -204,6 +204,27 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:fix-bug <what goes wrong>` | 실패하는 테스트로 버그를 재현한 뒤 최소한의 수정으로 해결하고 검증합니다. |
 | `/ecu:refactor <what>` | 동작을 유지하면서 작은 단위로 리팩터링하고 매번 테스트합니다. 이름을 변경할 때는 CoreRedirects를 사용합니다. |
 | `/ecu:refactor-clean [scope]` | 쓰이지 않는 코드와 남은 파일을 찾아 근거를 제시하고 승인된 항목만 제거합니다. |
+
+### Unreal 기록으로 문제 진단하기
+
+문제가 발생한 시각과 당시 수행한 작업을 설명하고 관련 로그, 에셋 경로 또는 캡처 자료를 첨부하세요.
+
+- [Fab](../../skills/unreal-mcp/references/fab-install.md)에서 임포트할 때는 이미 보유한 콘텐츠나 무료 콘텐츠만 이름으로 지정하세요. 대상 프로젝트와 형식을 확인하고 미리 보기를 승인한 뒤 다운로드합니다. 에디터에서 임포트가 끝나면 결과를 확인하고 이번 임포트로 새로 만든 미저장 패키지의 목록을 확인한 뒤 목록에 있는 패키지의 저장만 별도로 승인하세요. 전체 저장은 하지 않습니다.
+- `fix-bug`로 두 컴포넌트의 [Chaos](../../skills/unreal-standards/references/physics-collision.md) 콜리전 반응과 오버랩 이벤트 설정을 비교합니다. 맵을 전환하기 전에 [World Partition](../../skills/unreal-standards/references/world-partition.md) 셀, Data Layers, OFPA 외부 액터 패키지를 확인하세요.
+- Landscape 문제를 진단할 때는 `fix-bug`로 [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass)가 적용되는 범위와 샘플러가 실제로 참조하는 에셋을 따로 확인합니다. 직접 배치한 폴리지와 PCG로 생성한 폴리지를 구분하고 [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) 바인딩과 현재 LOD도 점검합니다.
+- 페인트 레이어의 가중치와 잔디 마스크를 비교하세요. 바람에 나뭇잎이 흔들리지 않으면 [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind)가 비활성화되는 거리를 확인하세요.
+- `fix-bug`로 [Sequencer](../../skills/unreal-standards/references/sequencer.md)의 바인딩과 카메라 컷 전환 시점을 Movie Render Graph 출력과 대조합니다. 리스폰 후에는 `trace-gameplay-ui`로 [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) 입력 경로와 MVVM 알림 구독 대상을 확인합니다.
+- `trace-animation`은 제공된 기록만으로 [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md)와 Control Rig를 점검합니다. 실행 중인 에디터에서 리그를 직접 읽지 않습니다.
+- `plan`으로 사운드를 설계할 때는 엔진에 내장된 오클루전 기능을 먼저 검토합니다. 소리가 간접적으로 전달되는 경로도 필요하다면 [Vercidium Audio](../../skills/plan/SKILL.md)와 비교해 보세요.
+- `profile`에 같은 조건에서 캡처한 자료를 제공하고 [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen, MegaLights의 렌더링 비용과 화면에 나타나는 효과를 따로 평가하세요.
+- 머티리얼 작업에서 [`editor-script`](../../skills/editor-script/SKILL.md)는 노드 배치나 스칼라 파라미터 오버라이드 제안만 검토하며 머티리얼을 수정하지 않습니다. 저장하지 않았거나 검증이 끝나지 않은 미리 보기가 하나라도 있으면 일괄 작업 전체를 중단합니다.
+- `review`로 [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md)의 메시 재사용 방식, 오래된 결과의 사용 여부, 콜리전 설정을 점검합니다.
+- 명시적으로 활성화한 플러그인만 검토하세요. UE 5.9에서 [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md)은 Production으로, Mover, GameplayCameras, UnrealCanvas, InputToolset은 Experimental로 분류됩니다. 런타임에서 실제로 사용할 수 있는지는 따로 확인하세요.
+- `validate-content`에 기록을 제공해 대화, 퀘스트, [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references)의 참조를 확인합니다. [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile)로 승인된 경로가 1–32개인 블루프린트 목록을 컴파일 없이 점검할 수 있습니다.
+- `package-game`의 기본 빌드 구성은 Development입니다. `Win64 Shipping`을 원하면 명시적으로 요청하세요. 해당 빌드의 Game 타깃 리시트와 게임 시작 기록을 각각 확인합니다.
+- 멀티플레이를 검증할 때는 서버 프로세스 하나와 서로 다른 클라이언트 프로세스 두 개의 기록을 각각 제공하고 서버가 실제로 바인딩한 게임 포트도 명시하세요.
+
+[Unreal 검증 범위](../../COMPATIBILITY.md#unreal-validation)와 [Windows에서 Codex가 목록에 표시된 스킬을 읽지 못할 때의 해결 방법](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)을 참고하세요.
 
 <a name="build"></a>
 

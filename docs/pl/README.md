@@ -192,7 +192,7 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:trace-animation <question>` | Korzystając wyłącznie z dostarczonych grafów i zapisów póz, sprawdza, dlaczego podczas odtwarzania montażu animacji odpowiednie kości pozostają nieruchome. Nie wysyła zapytań do edytora ani nie eksportuje grafów. |
 | `/ecu:inspect-material-shaders <question>` | Na wyraźną prośbę sprawdza przypisania materiałów, nadpisane parametry i połączenia w grafie wyłącznie na podstawie dostarczonych danych. Odróżnia statystyki shaderów od zmierzonego czasu wykonania na GPU. Nie zmienia stanu edytora ani niezapisanych podglądów. |
 | `/ecu:trace-gameplay-ui <question>` | Śledzi fokus, przekazywanie danych wejściowych, wielokrotne wywołania tej samej funkcji zwrotnej i błędne wartości na ekranie w UMG, Slate i CommonUI bez wprowadzania zmian w grze ani edytorze. |
-| `/ecu:fab <question>` | Wyszukuje produkty i sprzedawców w Fab oraz zasoby w Twojej bibliotece. Porównuje ceny poszczególnych licencji i zgodność z projektem oraz wyjaśnia stan importu na podstawie zapisanych informacji, bez pobierania plików. |
+| `/ecu:fab <question>` | Wyszukuje produkty i sprzedawców w Fab oraz zasoby w Twojej bibliotece. Porównuje ceny poszczególnych licencji i zgodność z projektem oraz wyjaśnia stan importu na podstawie zapisanych informacji, bez pobierania plików. Gdy poprosisz o import konkretnej zawartości, ECU pokaże szczegóły i zaczeka na Twoją zgodę przed pobraniem. |
 | `/ecu:fix-crash <symptom or report>` | Dopasowuje raport awarii do kompilacji i odtwarza problem |
 | `/ecu:profile <scenario and metric>` | Porównuje wyniki powtarzalnych pomiarów wydajności |
 | `/ecu:upgrade-engine <current> to <target>` | Sprawdza zgodność i planuje bezpieczną aktualizację silnika |
@@ -204,6 +204,27 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:fix-bug <what goes wrong>` | Odtwarza błąd w teście i potwierdza skuteczność poprawki |
 | `/ecu:refactor <what>` | Zmienia strukturę kodu bez zmiany jego zachowania |
 | `/ecu:refactor-clean [scope]` | Po potwierdzeniu, że kod jest zbędny, usuwa go wyłącznie za Twoją zgodą |
+
+### Jak korzystać z danych zapisanych w Unreal Engine
+
+Dołącz do pytania odpowiednie logi lub zrzuty i wskaż, w której scenie lub przy którym zasobie wystąpił problem oraz kiedy go zaobserwowano.
+
+- Podaj nazwę zasobu, który chcesz zaimportować z [Fab](../../skills/unreal-mcp/references/fab-install.md). Wybierz tylko zasób, który już masz lub który jest bezpłatny. Potwierdź projekt i format, a przed pobraniem zatwierdź podgląd. Gdy edytor zakończy import, sprawdź wynik. Wskaż nowe, niezapisane pakiety z tego importu i osobno zatwierdź zapis tylko tych pakietów.
+- Za pomocą `fix-bug` porównaj ustawienia kolizji i nakładania się obu komponentów w [Chaos](../../skills/unreal-standards/references/physics-collision.md). Przed zmianą mapy sprawdź komórki [World Partition](../../skills/unreal-standards/references/world-partition.md), warstwy Data Layers i zewnętrzne pakiety OFPA.
+- Porównaj powiązania obiektów i momenty przełączenia kamer w edytorze [Sequencer](../../skills/unreal-standards/references/sequencer.md) z klatkami wygenerowanymi przez Movie Render Graph.
+- Po odrodzeniu postaci użyj `trace-gameplay-ui`, aby zestawić obsługę wejścia w [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) z subskrypcjami MVVM. Polecenie `trace-animation` sprawdza [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) i Control Rig wyłącznie na podstawie dostarczonych danych, bez odczytywania stanu rigu z uruchomionego edytora.
+- W `plan` najpierw rozważ wbudowaną obsługę okluzji dźwięku. Jeśli dźwięk ma docierać do słuchacza także drogą pośrednią, weź pod uwagę opcjonalną wtyczkę [Vercidium Audio](../../skills/plan/SKILL.md).
+- Do analizy [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen i MegaLights w `profile` dołącz pomiary wykonane w tych samych warunkach. Osobno oceń koszt renderowania i wygląd sceny.
+- Za pomocą `fix-bug` sprawdź zasięg [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) na terenie Landscape i niezależnie ustal, z którego zasobu korzysta sampler. Odróżnij roślinność rozmieszczoną ręcznie od wygenerowanej przez PCG. Sprawdź powiązanie zasobu [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) i poziom szczegółowości (LOD).
+- Porównaj wagi malowanej warstwy z maską trawy. Jeśli rośliny przestają reagować na wiatr, sprawdź odległość wyłączania [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind).
+- Użyj [`editor-script`](../../skills/editor-script/SKILL.md) wyłącznie do oceny proponowanego układu węzłów materiału lub nadpisań parametrów skalarnych. Polecenie nie zapisuje zmian w materiałach. Choćby jeden niezapisany lub niezweryfikowany podgląd blokuje całą partię.
+- Poproś `review` o sprawdzenie ponownego użycia siatek, nieaktualnych wyników i kolizji w [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md).
+- Uwzględnij tylko jawnie włączone wtyczki. W UE 5.9 [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) ma status Production, a Mover, GameplayCameras, UnrealCanvas i InputToolset mają status Experimental. Dostępność w czasie działania gry sprawdź osobno.
+- Użyj `validate-content`, aby na podstawie zapisów sprawdzić powiązania między dialogami i zadaniami oraz odwołania w [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references). Skrypt [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) sprawdza listę od 1 do 32 zatwierdzonych ścieżek do zasobów Blueprint bez ich kompilowania.
+- Polecenie `package-game` domyślnie wybiera konfigurację Development. Jeśli potrzebujesz Win64 Shipping, zaznacz to wprost. Osobno sprawdź plik z danymi kompilacji gry (`receipt`) i potwierdzenie jej uruchomienia.
+- Do weryfikacji gry wieloosobowej dołącz logi z trzech osobnych procesów, po jednym dla serwera i każdego z dwóch klientów. Podaj port gry, który faktycznie zajął serwer.
+
+Zobacz [wyniki weryfikacji w Unreal Engine](../../COMPATIBILITY.md#unreal-validation) i [co zrobić, gdy Codex w systemie Windows widzi umiejętność na liście, ale nie może jej odczytać](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows).
 
 <a name="build"></a>
 

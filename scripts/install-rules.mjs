@@ -26,6 +26,8 @@ const RULE_PATHS = new Map([
   ['security.md', [...COMMON, PYTHON]],
   ['coding-standard.md', [CPP]],
   ['plugin-structure.md', BUILD],
+  // Only an explicit guide read can match. File paths cannot establish descriptor opt-in.
+  ['opt-in-plugins.md', ['.claude/rules/ecu/opt-in-plugins.md']],
   ['plugin-packaging.md', ['**/*.uplugin', '**/FilterPlugin.ini']],
   ['modularity.md', BUILD],
   ['build-and-test.md', [...BUILD, '**/Tests/**/*', '**/*Test.cpp', '**/*Spec.cpp']],
@@ -34,6 +36,10 @@ const RULE_PATHS = new Map([
   ['enhanced-input.md', ['**/{Input,EnhancedInput}/**/*.{h,hpp,cpp,inl}']],
   ['game-features.md', ['**/Plugins/GameFeatures/**/*.{uplugin,Build.cs,h,hpp,cpp,inl,uasset}']],
   ['gameplay-abilities.md', ['**/{GameplayAbilities,AbilitySystem,GAS}/**/*.{h,hpp,cpp,inl}', '**/Content/**/{GA,GE}_*.uasset']],
+  ['animation-rigging.md', [
+    '**/Content/**/{CR,IK,RTG}_*.uasset',
+    '**/{ControlRig,IKRig,UAF}/**/*.{h,hpp,cpp,inl}',
+  ]],
   ['gameplay-animation.md', ['**/Content/**/{ABP,AM}_*.uasset', '**/*AnimInstance.{h,hpp,cpp,inl}', '**/*AnimNotify*.{h,hpp,cpp,inl}']],
   ['mass-entity.md', [
     '**/{MassEntity,MassGameplay,MassActors,MassSmartObjects,SmartObjects,SmartObjectsModule}/**/*.{h,hpp,cpp,inl}',
@@ -41,11 +47,29 @@ const RULE_PATHS = new Map([
     '**/SmartObject*.{h,hpp,cpp,inl}',
   ]],
   ['materials.md', ['**/Content/**/{M,MI}_*.uasset']],
+  ['geometry-script.md', ['**/{GeometryScript,GeometryScripting,DynamicMesh}/**/*.{h,hpp,cpp,inl}']],
+  ['landscape-foliage.md', [
+    '**/Content/**/{Landscape,Foliage,Grooms}/**/*.uasset',
+    '**/Content/**/{RVT,FT,GT,Groom,GroomBinding}_*.uasset',
+  ]],
   ['gameplay-tags.md', ['**/GameplayTags/**/*.{h,hpp,cpp,inl}', '**/*GameplayTags.{h,hpp,cpp,inl}', '**/Config/DefaultGameplayTags.ini', '**/Config/Tags/**/*.ini']],
   ['gameplay-ui.md', ['**/Content/**/WBP_*.uasset', '**/GameplayUI/**/*.{h,hpp,cpp,inl}']],
   ['npc-ai.md', ['**/{AI,BehaviorTree,StateTree,Navigation,EQS}/**/*.{h,hpp,cpp,inl}']],
+  ['rendering-lighting.md', ['**/{Rendering,Lighting}/**/*.{h,hpp,cpp,inl}']],
   ['rdg-shaders.md', ['**/Shaders/**/*.{usf,ush}', '**/RDG/**/*.{h,hpp,cpp,inl}', '**/*ComputeShader.{h,hpp,cpp,inl}']],
   ['pcg.md', ['**/PCG/**/*.{h,hpp,cpp,inl}', '**/PCG*{Settings,Element}.{h,hpp,cpp,inl}', '**/Content/**/PCG_*.uasset']],
+  ['world-partition.md', [
+    '**/{WorldPartition,DataLayer,DataLayers,HLOD}/**/*.{h,hpp,cpp,inl}',
+    '**/{__ExternalActors__,__ExternalObjects__}/**/*.uasset',
+  ]],
+  ['sequencer.md', [
+    '**/{Sequencer,LevelSequence,MovieScene,MovieRenderPipeline,MovieRenderGraph}/**/*.{h,hpp,cpp,inl}',
+    '**/Content/**/LS_*.uasset',
+  ]],
+  ['physics-collision.md', [
+    '**/{Collision,Chaos}/**/*.{h,hpp,cpp,inl}',
+    '**/Physics/**/*{Collision,Overlap,Trace,Contact}*.{h,hpp,cpp,inl}',
+  ]],
   ['niagara.md', ['**/{Niagara,VFX}/**/*.{h,hpp,cpp,inl}', '**/*Niagara*.{h,hpp,cpp,inl}']],
   ['save-games.md', ['**/{SaveGame,SaveGames,Saves}/**/*.{h,hpp,cpp,inl}', '**/*SaveGame*.{h,hpp,cpp,inl}']],
   ['networking.md', ['**/{Net,Network,Networking,Replication}/**/*', '**/*{Server,Client}.Target.cs']],

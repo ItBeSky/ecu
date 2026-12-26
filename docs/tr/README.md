@@ -192,7 +192,7 @@ Aşağıdaki 42 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 | `/ecu:trace-animation <question>` | Yalnızca sağlanan grafiklere ve poz kayıtlarına dayanarak animasyon montajı oynatılırken ilgili kemiklerin neden hareket etmediğini inceler. Editöre sorgu göndermez ve grafikleri dışa aktarmaz. |
 | `/ecu:inspect-material-shaders <question>` | Yalnızca sağladığınız kayıtlardan materyal atamalarını, geçersiz kılınan parametre değerlerini ve grafikteki bağlantıları inceler. Gölgelendirici istatistiklerini ve ölçülen GPU süresini ayrı ayrı değerlendirir. Editörü ve önizlemeyi değiştirmez. |
 | `/ecu:trace-gameplay-ui <question>` | Oyunu veya editörü değiştirmeden UMG, Slate ve CommonUI arayüzlerinde odağı, girdi yönlendirmesini, yinelenen geri çağrıları ve yanlış görüntülenen değerleri inceler. |
-| `/ecu:fab <question>` | Fab’da ürün ve satıcıları, kitaplığınızda ise varlıkları arar. Lisans türüne göre fiyatları ve uyumluluğu karşılaştırır, dosya indirmeden mevcut kayıtlara göre içe aktarma durumunu açıklar. |
+| `/ecu:fab <question>` | Fab’da ürün ve satıcıları, kitaplığınızda ise varlıkları arar. Lisans türüne göre fiyatları ve uyumluluğu karşılaştırır, dosya indirmeden mevcut kayıtlara göre içe aktarma durumunu açıklar. Belirli bir içeriği içe aktarmasını isterseniz ayrıntıları gösterir ve indirmeden önce onayınızı bekler. |
 | `/ecu:fix-crash <symptom or report>` | Çökme raporunu ilgili derlemeyle eşleştirir ve hatayı yeniden üretir |
 | `/ecu:profile <scenario and metric>` | Tekrarlanabilir performans ölçümlerini karşılaştırır |
 | `/ecu:upgrade-engine <current> to <target>` | Uyumluluğu denetler ve güvenli bir motor yükseltmesi planlar |
@@ -204,6 +204,27 @@ Aşağıdaki 42 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 | `/ecu:fix-bug <what goes wrong>` | Hatayı bir testle yeniden üretir ve düzeltmeyi doğrular |
 | `/ecu:refactor <what>` | Davranışı koruyarak kodu yeniden düzenler |
 | `/ecu:refactor-clean [scope]` | Yalnızca kullanılmadığı doğrulanan kodu onayınızla kaldırır |
+
+### Unreal kayıtlarını kullanma
+
+İsteğinize ilgili günlükleri veya durum kayıtlarını ekleyin ve sorunu ne zaman, hangi sahnede ya da hangi varlıkta gözlemlediğinizi belirtin.
+
+- [Fab](../../skills/unreal-mcp/references/fab-install.md)’dan içe aktarmak istediğiniz içeriğin adını belirtin. Yalnızca sahip olduğunuz veya ücretsiz sunulan içerikleri seçin. Projeyi ve biçimi doğrulayıp indirmeden önce önizlemeyi onaylayın. Editör içe aktarmayı tamamlayınca sonucu kontrol edin. Bu işlemle içe aktarılan ve henüz kaydedilmemiş yeni paketlerden hangilerinin kaydedileceğini belirleyip yalnızca bunlar için ayrıca onay verin.
+- `fix-bug` ile [Chaos](../../skills/unreal-standards/references/physics-collision.md)’ta her iki bileşenin çarpışma ve örtüşme ayarlarını karşılaştırın. Haritayı değiştirmeden önce [World Partition](../../skills/unreal-standards/references/world-partition.md) hücrelerini, Data Layers katmanlarını ve harici OFPA paketlerini kontrol edin.
+- [Sequencer](../../skills/unreal-standards/references/sequencer.md)’daki nesne bağlantılarını ve kamera geçişlerinin zamanlamasını Movie Render Graph çıktısındaki karelerle karşılaştırın.
+- Karakter yeniden doğduğunda `trace-gameplay-ui` ile [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) girdi yönlendirmesini MVVM abonelikleriyle karşılaştırın. `trace-animation`, [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) ve Control Rig incelemesinde yalnızca sağladığınız kayıtları kullanır. Çalışan editörden rig verisi okumaz.
+- `plan` ile önce motorun yerleşik ses engelleme mekanizmasını değerlendirin. Sesin dolaylı yollardan da iletilmesi gerekiyorsa isteğe bağlı [Vercidium Audio](../../skills/plan/SKILL.md) eklentisini değerlendirmeye alın.
+- [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen ve MegaLights analizi için `profile` komutuna aynı koşullarda alınmış performans kayıtlarını verin. Görüntü oluşturma maliyetini ve sahnenin görünümünü ayrı ayrı değerlendirin.
+- `fix-bug` ile Landscape üzerindeki [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) kapsama alanını ve örnekleyicinin hangi varlığı kullandığını ayrı ayrı kontrol edin. Elle yerleştirilen bitkileri PCG ile üretilenlerden ayırın. [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) bağlamasını ve ayrıntı düzeyini (LOD) inceleyin.
+- Boyanan katmanın ağırlıklarını çim maskesiyle karşılaştırın. Rüzgâr etkisi için [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind)’nun hangi mesafede devre dışı kaldığını kontrol edin.
+- [`editor-script`](../../skills/editor-script/SKILL.md) komutunu yalnızca materyal grafiği için önerilen düğüm düzenini veya skaler parametrelerin yerine geçecek değerleri incelemek için kullanın. Komut materyallerde değişiklik yapmaz. Tek bir önizleme bile kaydedilmemiş veya doğrulanmamışsa toplu işlemin tamamı durur.
+- `review` ile [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md) kodunda çokgen ağlarının yeniden kullanımını, güncelliğini yitirmiş sonuçları ve çarpışmaları inceleyin.
+- Yalnızca açıkça etkinleştirilen eklentileri inceleyin. UE 5.9’da [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md), Production olarak sınıflandırılır. Mover, GameplayCameras, UnrealCanvas ve InputToolset ise Experimental sınıfındadır. Çalışma zamanında kullanılabilirliği ayrıca doğrulayın.
+- `validate-content` ile diyalog ve görev bağlantılarını, ayrıca [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) başvurularını kayıtlardan inceleyin. [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile), 1 ila 32 onaylı Blueprint yolu içeren listeyi derleme yapmadan denetler.
+- `package-game` varsayılan olarak Development yapılandırmasını kullanır. Win64 Shipping istiyorsanız bunu açıkça belirtin. Oyunun derleme kaydını (`receipt`) ve oyunun başlatıldığına dair kayıtları ayrı ayrı kontrol edin.
+- Çok oyunculu oyunu doğrulamak için sunucunun ve iki istemcinin üç ayrı işlemde çalıştığını gösteren kayıtları paylaşın. Sunucunun oyun için fiilen hangi bağlantı noktasına bağlandığını belirtin.
+
+[Unreal doğrulama sonuçlarına](../../COMPATIBILITY.md#unreal-validation) ve [Windows’ta Codex bir beceriyi listelediği hâlde okuyamadığında yapılacaklara](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows) bakın.
 
 <a name="build"></a>
 

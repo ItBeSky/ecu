@@ -192,7 +192,7 @@ Ces 42 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 | `/ecu:trace-animation <question>` | Cherche pourquoi les os concernés restent immobiles pendant la lecture d’un montage d’animation en se fondant uniquement sur les graphes et les relevés de poses fournis. N’interroge pas l’éditeur et n’exporte aucun graphe. |
 | `/ecu:inspect-material-shaders <question>` | Sur demande explicite, vérifie les affectations de matériaux, les paramètres redéfinis et les connexions du graphe à partir des seules données fournies. Distingue les statistiques des shaders du temps d’exécution mesuré sur le GPU. Ne modifie ni l’éditeur ni les aperçus non enregistrés. |
 | `/ecu:trace-gameplay-ui <question>` | Analyse le focus, le routage des entrées, les appels répétés à une même fonction de rappel et les valeurs affichées à tort dans UMG, Slate et CommonUI sans modifier le jeu ni l’éditeur. |
-| `/ecu:fab <question>` | Recherche des produits et des vendeurs sur Fab et consulte votre bibliothèque. Compare les prix par licence et la compatibilité, puis explique l’état de l’importation d’après les données disponibles, sans rien télécharger. |
+| `/ecu:fab <question>` | Recherche des produits et des vendeurs sur Fab et consulte votre bibliothèque. Compare les prix par licence et la compatibilité, puis explique l’état de l’importation d’après les données disponibles, sans rien télécharger. Sur demande explicite, ECU présente les options d’importation du contenu choisi et attend votre accord avant le téléchargement. |
 | `/ecu:fix-crash <symptom or report>` | Vérifie que le rapport d’incident correspond à la version compilée, reproduit le plantage et teste une correction ciblée. |
 | `/ecu:profile <scenario and metric>` | Compare des mesures reproductibles et signale les résultats non concluants. |
 | `/ecu:upgrade-engine <current> to <target>` | Évalue la compatibilité, les cibles de compilation et les possibilités de restauration. La première analyse se fait en lecture seule. |
@@ -204,6 +204,27 @@ Ces 42 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 | `/ecu:fix-bug <what goes wrong>` | Reproduit le bogue avec un test qui échoue, applique la correction minimale et en vérifie le résultat. |
 | `/ecu:refactor <what>` | Réorganise le code sans modifier son comportement, avec des tests à chaque étape et des CoreRedirects en cas de renommage. |
 | `/ecu:refactor-clean [scope]` | Repère le code inutilisé et les fichiers obsolètes, justifie ses conclusions et ne supprime que les éléments approuvés. |
+
+### Exploiter les relevés d’Unreal
+
+Fournissez à ECU les journaux, les captures et les chemins des assets concernés en précisant le résultat attendu et le résultat observé.
+
+- Pour un import depuis [Fab](../../skills/unreal-mcp/references/fab-install.md), nommez uniquement les contenus que vous possédez ou qui sont gratuits. Confirmez le projet et le format, puis approuvez l’aperçu avant le téléchargement. Une fois l’import terminé dans l’éditeur, vérifiez le résultat. Autorisez séparément l’enregistrement des seuls paquets de la liste qui viennent d’être créés par cet import et restent à enregistrer.
+- Avec `fix-bug`, comparez les réglages de collision et de chevauchement des deux composants dans [Chaos](../../skills/unreal-standards/references/physics-collision.md). Avant de changer de carte, vérifiez les cellules de [World Partition](../../skills/unreal-standards/references/world-partition.md), les Data Layers et les paquets externes OFPA.
+- Comparez les liaisons d’objets et les instants de changement de plan dans [Sequencer](../../skills/unreal-standards/references/sequencer.md) au rendu de Movie Render Graph.
+- Après la réapparition du personnage, utilisez `trace-gameplay-ui` pour comparer le routage des entrées dans [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) et les abonnements MVVM.
+- Avec `plan`, examinez d’abord l’occlusion sonore native. Pour les trajets indirects du son, vous pouvez aussi envisager [Vercidium Audio](../../skills/plan/SKILL.md).
+- Utilisez `trace-animation` pour examiner [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) et Control Rig à partir des seuls relevés fournis, sans interroger le rig dans l’éditeur.
+- Pour `profile`, fournissez des captures de [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen et MegaLights prises dans les mêmes conditions. Évaluez séparément le coût de calcul et la qualité visuelle.
+- Pour Landscape, vérifiez avec `fix-bug` la couverture de la [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) et la texture réellement lue par l’échantillonneur. Distinguez la végétation placée à la main de celle générée par PCG. Pour [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility), contrôlez la liaison et le niveau de détail (LOD).
+- Comparez les poids de la couche peinte au masque d’herbe. Pour le vent, vérifiez la distance de désactivation du [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind).
+- Limitez [`editor-script`](../../skills/editor-script/SKILL.md) à l’examen des propositions d’agencement du graphe de matériau ou de redéfinition de paramètres scalaires. Un seul aperçu non enregistré ou non vérifié bloque tout le lot. Aucun matériau n’est modifié.
+- Avec `review`, contrôlez la réutilisation des maillages, les résultats obsolètes et les collisions dans [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md).
+- Examinez uniquement les plugins activés explicitement. UE 5.9 classe [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) en Production et Mover, GameplayCameras, UnrealCanvas et InputToolset en Experimental. Vérifiez séparément leur disponibilité à l’exécution.
+- Avec `validate-content`, vérifiez les liens des dialogues, des quêtes et de [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) à partir des relevés. [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) vérifie une liste de 1 à 32 chemins de Blueprints approuvés sans lancer de compilation.
+- `package-game` utilise `Development` par défaut. Demandez explicitement `Win64 Shipping`. Vérifiez séparément le reçu de compilation du jeu (`.target`) et son démarrage. En multijoueur, documentez les trois processus distincts du serveur et des deux clients ainsi que le port de jeu auquel le serveur est lié.
+
+[Validation dans Unreal](../../COMPATIBILITY.md#unreal-validation) · [Si Codex affiche une skill sans pouvoir la lire sous Windows](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)
 
 <a name="build"></a>
 

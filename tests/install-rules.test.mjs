@@ -8,9 +8,9 @@ import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const expectedFiles = [
-  'README.md', 'SOURCE.txt', 'asset-naming.md', 'backend-services.md', 'blueprint-authoring.md', 'blueprints.md', 'build-and-test.md', 'coding-standard.md', 'editor-extensions.md', 'engine-practices.md',
-  'enhanced-input.md', 'game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'gameplay-ui.md', 'git-workflow.md', 'mass-entity.md', 'materials.md', 'modularity.md', 'networking.md', 'niagara.md', 'npc-ai.md', 'online-services.md', 'pcg.md', 'platforms.md',
-  'plugin-packaging.md', 'plugin-structure.md', 'python.md', 'rdg-shaders.md', 'save-games.md', 'security.md', 'ue6-readiness.md',
+  'README.md', 'SOURCE.txt', 'animation-rigging.md', 'asset-naming.md', 'backend-services.md', 'blueprint-authoring.md', 'blueprints.md', 'build-and-test.md', 'coding-standard.md', 'editor-extensions.md', 'engine-practices.md',
+  'enhanced-input.md', 'game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'gameplay-ui.md', 'geometry-script.md', 'git-workflow.md', 'landscape-foliage.md', 'mass-entity.md', 'materials.md', 'modularity.md', 'networking.md', 'niagara.md', 'npc-ai.md', 'online-services.md', 'opt-in-plugins.md', 'pcg.md', 'physics-collision.md', 'platforms.md',
+  'plugin-packaging.md', 'plugin-structure.md', 'python.md', 'rdg-shaders.md', 'rendering-lighting.md', 'save-games.md', 'security.md', 'sequencer.md', 'ue6-readiness.md', 'world-partition.md',
 ];
 const install = (args) =>
   spawnSync(process.execPath, [path.join(ROOT, 'scripts/install-rules.mjs'), ...args], { encoding: 'utf8' });
@@ -42,6 +42,19 @@ test('installs path-scoped rules with working links and no plugin variables', (t
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'networking.md'), 'utf8'), /Content\/Python\/\*\*\/\*\.py/);
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'README.md'), 'utf8'), /^description:/m);
   assert.match(fs.readFileSync(path.join(dir, 'SOURCE.txt'), 'utf8'), /ECU \d+\.\d+\.\d+/);
+});
+
+test('installed Sequencer restrictions apply only to diagnosis and proposed fix reviews', (t) => {
+  const root = project(t);
+  const result = install(['--project', root]);
+  assert.equal(result.status, 0, result.stderr);
+  const rule = fs.readFileSync(path.join(root, '.claude', 'rules', 'ecu', 'sequencer.md'), 'utf8');
+  const start = rule.indexOf('Use supplied records only.');
+  assert.ok(start > 0);
+  const scope = rule.slice(0, start);
+  assert.match(scope, /only for Sequencer or Movie Render Graph diagnosis.*review.*proposed fix/i);
+  assert.match(scope, /implementation.*(?:skip|ignore).*entire guide.*read-only.*table/i);
+  assert.match(rule.slice(start), /no discovery.*edits.*exactly one Markdown table/is);
 });
 
 test('a second install with the same rules reports up to date', (t) => {
@@ -81,11 +94,16 @@ test('ordinary C++ keeps core and security guidance without loading specialty gu
   const dir = path.join(root, '.claude', 'rules', 'ecu');
   const read = (name) => fs.readFileSync(path.join(dir, name + '.md'), 'utf8');
   const paths = (name) => read(name).split('---')[1];
+  // A project path alone cannot prove plugin enablement. Only an explicit guide read matches.
+  assert.equal(paths('opt-in-plugins').trim(), 'paths:\n  - ".claude/rules/ecu/opt-in-plugins.md"');
   for (const name of ['README', 'security', 'coding-standard']) assert.match(paths(name), /"\*\*\/\*\.\{h,hpp,cpp,inl/);
   for (const name of ['backend-services', 'blueprint-authoring', 'blueprints', 'networking', 'online-services', 'editor-extensions', 'enhanced-input', 'game-features', 'gameplay-abilities', 'gameplay-animation', 'gameplay-tags', 'gameplay-ui', 'mass-entity', 'materials', 'save-games', 'npc-ai', 'niagara', 'pcg', 'python', 'rdg-shaders']) {
     assert.doesNotMatch(paths(name), /"\*\*\/\*\.\{h,hpp,cpp,inl/);
     assert.ok(read('README').includes('./' + name + '.md'));
   }
+  // The two diagnosis workflows link to Sequencer directly, outside the general standards index.
+  assert.doesNotMatch(paths('sequencer'), /"\*\*\/\*\.\{h,hpp,cpp,inl/);
+  assert.doesNotMatch(read('README'), /\.\/sequencer\.md/);
   assert.match(read('networking'), /`\.\/gameplay-abilities\.md`/);
   assert.match(read('gameplay-abilities'), /`\.\/gameplay-tags\.md`/);
   assert.match(read('gameplay-animation'), /supplied evidence only.*no editor calls/i);
@@ -160,6 +178,12 @@ test('specialty paths match common project layouts', { skip: !path.matchesGlob }
     ['Source/GAS/Internal/Stats.inl', ['gameplay-abilities.md']],
     ['Content/GA_Use.uasset', ['gameplay-abilities.md']],
     ['Plugins/R/Content/Effects/GE_Cost.uasset', ['gameplay-abilities.md']],
+    ['Content/Rigs/CR_Rider.uasset', ['animation-rigging.md']],
+    ['Plugins/Town/Content/RTG_Rider.uasset', ['animation-rigging.md']],
+    ['Content/IK_Rider.uasset', ['animation-rigging.md']],
+    ['Source/Game/ControlRig/Foot.cpp', ['animation-rigging.md']],
+    ['Source/Game/IKRig/Chain.h', ['animation-rigging.md']],
+    ['Source/Game/UAF/Layer.cpp', ['animation-rigging.md']],
     ['Content/ABP_Rider.uasset', ['gameplay-animation.md']],
     ['Plugins/Town/Content/Gestures/AM_Wave.uasset', ['gameplay-animation.md']],
     ['Source/Town/Private/RiderAnimInstance.cpp', ['gameplay-animation.md']],
@@ -173,7 +197,19 @@ test('specialty paths match common project layouts', { skip: !path.matchesGlob }
     ['Content/BS_Move.uasset', ['asset-naming.md']],
     ['Content/SK_Body.uasset', ['asset-naming.md']],
     ['Content/SKEL_Body.uasset', ['asset-naming.md']],
-    ['Content/LS_Idle.uasset', ['asset-naming.md']],
+    ['Content/Marsh/RVT_Ground.uasset', ['landscape-foliage.md']],
+    ['Content/FT_Rush.uasset', ['landscape-foliage.md']],
+    ['Plugins/Town/Content/Grooms/BraidFit.uasset', ['landscape-foliage.md']],
+    ['Content/LS_Idle.uasset', ['asset-naming.md', 'sequencer.md']],
+    ['Plugins/Demo/Content/Cinematics/LS_Shot.uasset', ['sequencer.md']],
+    ['Content/Cinematics/LS_Shot.umap', []],
+    ['Cinematics/LS_Outside.uasset', []],
+    ['Source/Game/Sequencer/Cut.cpp', ['sequencer.md']],
+    ['Source/Game/LevelSequence/Binding.h', ['sequencer.md']],
+    ['Source/Game/MovieScene/Track.cpp', ['sequencer.md']],
+    ['Plugins/Demo/Source/MovieRenderPipeline/Job.h', ['sequencer.md']],
+    ['Source/Game/MovieRenderGraph/Output.cpp', ['sequencer.md']],
+    ['Source/Game/Sequencer/Notes.md', []],
     ['Content/M_Glass.uasset', ['materials.md', 'asset-naming.md']],
     ['Content/Displays/MI_Sign.uasset', ['materials.md']],
     ['Plugins/Arc/Content/M_Ribbon.uasset', ['materials.md']],
@@ -187,7 +223,20 @@ test('specialty paths match common project layouts', { skip: !path.matchesGlob }
     ['Content/MI_Glass.umap', ['asset-naming.md']],
     ['Materials/MI_Outside.uasset', ['asset-naming.md']],
     ['Source/Materials/MaterialTest.h', ['coding-standard.md']],
+    ['Source/Game/Lighting/Bounce.cpp', ['rendering-lighting.md']],
+    ['Plugins/Town/Source/Town/Rendering/Shadow.h', ['rendering-lighting.md']],
     ['Shaders/Water.usf', ['rdg-shaders.md']],
+    ['Source/Game/Physics/ProjectileCollision.cpp', ['physics-collision.md']],
+    ['Source/Game/Collision/Filter.h', ['physics-collision.md']],
+    ['Source/Game/GeometryScripting/Cut.cpp', ['geometry-script.md']],
+    ['Plugins/Tools/Source/Tools/DynamicMesh/Cut.h', ['geometry-script.md']],
+    ['Plugins/Lab/Source/Lab/Chaos/Contact.cpp', ['physics-collision.md']],
+    ['Source/Game/WorldPartition/Streaming.cpp', ['world-partition.md']],
+    ['Plugins/Lab/Source/Lab/DataLayers/State.h', ['world-partition.md']],
+    ['Source/Game/HLOD/Builder.cpp', ['world-partition.md']],
+    ['Content/__ExternalActors__/Maps/Island/A/BC/Test.uasset', ['world-partition.md']],
+    ['Content/__ExternalObjects__/Maps/Island/B/DE/Test.uasset', ['world-partition.md']],
+    ['Content/Maps/Island.umap', []],
     ['Shaders/Common.ush', ['rdg-shaders.md']],
     ['Plugins/City/Shaders/Private/Sim.usf', ['rdg-shaders.md']],
     ['Source/Foo/Private/RDG/Draw.cpp', ['rdg-shaders.md']],
@@ -214,7 +263,7 @@ test('specialty paths match common project layouts', { skip: !path.matchesGlob }
   ]) {
     const rules = rulesFor(file);
     for (const name of expected) assert.ok(rules.includes(name), file + ' needs ' + name);
-    for (const name of ['game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'mass-entity.md', 'materials.md', 'pcg.md', 'rdg-shaders.md']) {
+    for (const name of ['animation-rigging.md', 'game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'geometry-script.md', 'landscape-foliage.md', 'mass-entity.md', 'materials.md', 'pcg.md', 'physics-collision.md', 'rdg-shaders.md', 'rendering-lighting.md', 'sequencer.md', 'world-partition.md']) {
       if (!expected.includes(name)) assert.ok(!rules.includes(name), file + ' should skip ' + name);
     }
   }

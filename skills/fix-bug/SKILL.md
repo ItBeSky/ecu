@@ -1,15 +1,26 @@
 ---
-description: Diagnose gameplay UI (UMG, Slate, CommonUI), focus, repeated callbacks and stale displays. Trace material appearance, skeletal animation, montages, Gameplay Ability System (GAS) activation, Gameplay Tags, missing or incorrectly loaded assets and gameplay Blueprints (Accessed None, failed casts, unexpected events). For C++ bugs, start with a failing automation test, make the smallest fix, verify and review.
+description: Use for offline Landscape RVT, grass, foliage wind or Groom binding diagnosis. For Unreal collision, overlaps, traces or Chaos, use supplied records only and never list files or tools. Trace gameplay UI (UMG, Slate, CommonUI), focus, duplicate callbacks, stale UI, materials, skeletal animation, montages, Gameplay Ability System (GAS), Gameplay Tags, missing or misloaded assets and Blueprints (Accessed None, failed casts, unexpected events). For C++ bugs, test first, fix, verify and review.
+when_to_use: For supplied Landscape, RVT, grass, foliage wind or Groom reports call Skill with {"skill":"ecu:fix-bug"} only. Omit args. The original report is already in context.
 argument-hint: "<what goes wrong, and how to make it happen>"
 ---
 
 # Fix a bug
 
+For Landscape, RVT, foliage or Groom diagnosis, use arguments you generated only to identify the task. After reading the guide, quote short excerpts from the user's original report verbatim in the observed column. Keep each asset name with its recorded owner. Missing records leave existence unknown. Never turn them into evidence of absence.
+
 Bug: `$ARGUMENTS`
+
+For Landscape layers, RVT, grass, foliage wind or Groom binding and LOD asset diagnosis, read `${ECU_ROOT}/skills/unreal-standards/references/landscape-foliage.md` directly. For pathless Codex use `skills.read` with package `unreal-standards` and resource `references/landscape-foliage.md`. Use supplied records only and stop before discovery, edits or execution. If unavailable, report the gap and stop.
+
+For Sequencer or Movie Render Graph diagnosis and proposed fixes, read `${ECU_ROOT}/skills/unreal-standards/references/sequencer.md` directly. Use supplied records only. Ask for missing view evidence and stop before discovery, Python, rendering or edits. If the guide is unavailable, report the gap and stop.
+
+For component collisions, overlap events, missed traces or Chaos physics, read `${ECU_ROOT}/skills/unreal-standards/references/physics-collision.md` directly. Diagnose from supplied evidence only and stop before workspace scans, editor discovery, tests or fixes. If unavailable, flag the gap and stop. Continue below only for a requested C++ fix.
 
 For gameplay UI symptoms in UMG, Slate or CommonUI, follow `${ECU_ROOT}/skills/unreal-standards/references/gameplay-ui.md` for read-only diagnosis. If unavailable, use supplied evidence only and stop. Trace the affected widget instance and stop before tests or fixes. Keep Widget Blueprint graph and designer questions limited to supplied evidence.
 
 For an explicit GAS question or an unresolved ability step in a confirmed GAS call or record (spec, actor info or prediction), follow `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md` for read-only diagnosis. Only for Gameplay Tag comparisons, including outside GAS, use `${ECU_ROOT}/skills/unreal-standards/references/gameplay-tags.md`. If a required guide is unavailable, use supplied evidence only and stop. Report the first gap and stop before tests or fixes.
+
+For Control Rig, IK Retargeter or UAF diagnosis, read `${ECU_ROOT}/skills/unreal-standards/references/animation-rigging.md` directly. When Codex supplies names without paths, use `skills.read` with package `unreal-standards` and resource `references/animation-rigging.md`. Use supplied records only and stop before discovery, tests or edits. If unavailable, report the gap and stop.
 
 For an Animation Blueprint pose, skeletal motion, montage playback or an animation notify, follow `${ECU_ROOT}/skills/unreal-standards/references/gameplay-animation.md` for a read-only trace, including after confirmed playback initiated by GAS. Use supplied evidence only and stop before editor discovery or live graph export. If the guide is unavailable, explain the gap and stop. Report what is known and stop before tests or fixes. Keep asset loading and gameplay callers on their own routes.
 
@@ -18,6 +29,8 @@ For the appearance of a loaded material, trace its mesh slot, material instance 
 For empty, inconsistent or costly PCG graph output, follow `${ECU_ROOT}/skills/unreal-standards/references/pcg.md`. Use supplied evidence only and stop before editor discovery, regeneration, tests or fixes. If unavailable, flag the gap and stop.
 
 To diagnose an existing gameplay Blueprint, including a Blueprint compiler message, follow `${ECU_ROOT}/skills/unreal-standards/references/blueprints.md`. Keep diagnosis read-only. If the guide is unavailable, use supplied evidence only and flag the gap. Stop after diagnosis without generating tests, compiling or editing. Continue below only for a requested C++ fix.
+
+For World Partition, Data Layer, HLOD or One File Per Actor (OFPA) reports, read `${ECU_ROOT}/skills/unreal-standards/references/world-partition.md` directly. Use supplied records only. If unavailable, state the gap and stop. Stop before discovery, tests or fixes.
 
 For missing or incorrectly loaded assets, follow **Trace a missing asset** in `${ECU_ROOT}/skills/unreal-standards/references/engine-practices.md`. Keep diagnosis read-only and stop before tests or fixes. If unavailable, use supplied evidence only and state the gap.
 

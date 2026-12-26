@@ -192,7 +192,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-animation <question>` | ใช้เฉพาะกราฟหรือบันทึกท่าทางที่คุณให้มาเพื่อหาสาเหตุที่กระดูกเป้าหมายไม่ขยับแม้กำลังเล่นมอนทาจ โดยไม่ขอข้อมูลหรือส่งออกกราฟจากตัวแก้ไข |
 | `/ecu:inspect-material-shaders <question>` | ใช้เฉพาะบันทึกที่คุณให้มาเพื่อตรวจสอบแมททีเรียลที่ผูกกับเมช การแทนค่าพารามิเตอร์ และการเชื่อมต่อในกราฟ แยกสถิติเชดเดอร์ออกจากเวลาประมวลผลของ GPU ที่วัดได้จริง โดยไม่เปลี่ยนแปลงตัวแก้ไขหรือภาพตัวอย่างที่ยังไม่ได้บันทึก |
 | `/ecu:trace-gameplay-ui <question>` | ตรวจสอบโฟกัส เส้นทางของอินพุต การเรียกคอลแบ็กซ้ำ และค่าที่แสดงผิดใน UMG, Slate และ CommonUI โดยไม่เปลี่ยนแปลงเกมหรือตัวแก้ไข |
-| `/ecu:fab <question>` | ค้นหาสินค้าและผู้ขายบน Fab รวมถึงแอสเซ็ตในคลังของคุณ เปรียบเทียบราคาตามประเภทใบอนุญาตและความเข้ากันได้ พร้อมอธิบายสถานะการนำเข้าจากข้อมูลที่บันทึกไว้โดยไม่ดาวน์โหลดไฟล์ |
+| `/ecu:fab <question>` | ค้นหาสินค้าและผู้ขายบน Fab รวมถึงแอสเซ็ตในคลังของคุณ เปรียบเทียบราคาตามประเภทใบอนุญาตและความเข้ากันได้ พร้อมอธิบายสถานะการนำเข้าจากข้อมูลที่บันทึกไว้โดยไม่ดาวน์โหลดไฟล์ เมื่อขอนำเข้าเนื้อหาที่ระบุ ECU จะแสดงรายละเอียดและรอให้คุณอนุมัติก่อนดาวน์โหลด |
 | `/ecu:fix-crash <symptom or report>` | ตรวจสอบว่ารายงานการแครชตรงกับบิลด์ ทำให้เกิดปัญหาซ้ำ แล้วตรวจสอบผลการแก้ไข |
 | `/ecu:profile <scenario and metric>` | วัดประสิทธิภาพซ้ำในเงื่อนไขเดียวกัน เปรียบเทียบผล และระบุจุดที่ยังสรุปไม่ได้ |
 | `/ecu:upgrade-engine <current> to <target>` | ประเมินความเข้ากันได้ การบิลด์แต่ละเป้าหมาย และแผนกู้คืนก่อนอัปเกรดเอนจิน โดยยังไม่แก้ไขไฟล์ |
@@ -204,6 +204,27 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:fix-bug <what goes wrong>` | เขียนการทดสอบเพื่อทำให้เกิดบั๊กซ้ำ แก้ไขเฉพาะจุด แล้วตรวจสอบผล |
 | `/ecu:refactor <what>` | ปรับโครงสร้างโค้ดทีละขั้นโดยคงพฤติกรรมเดิม ทดสอบทุกขั้น และใช้ CoreRedirects เมื่อเปลี่ยนชื่อ |
 | `/ecu:refactor-clean [scope]` | แสดงหลักฐานว่าโค้ดหรือไฟล์ใดไม่ได้ใช้งาน แล้วลบเฉพาะรายการที่ได้รับอนุมัติ |
+
+### ใช้บันทึกจาก Unreal เพื่อวินิจฉัยปัญหา
+
+ระบุเวลาที่เกิดปัญหาและสิ่งที่กำลังทำในขณะนั้น พร้อมแนบล็อก พาธของแอสเซ็ต หรือข้อมูลที่เก็บได้จากการวัดผล
+
+- เมื่อนำเข้าจาก [Fab](../../skills/unreal-mcp/references/fab-install.md) ให้ระบุชื่อเนื้อหาที่คุณเป็นเจ้าของอยู่แล้วหรือรับได้ฟรีเท่านั้น ยืนยันโปรเจกต์ปลายทางและรูปแบบไฟล์ แล้วอนุมัติรายละเอียดการนำเข้าในหน้าตัวอย่างก่อนดาวน์โหลด เมื่อเอดิเตอร์นำเข้าเสร็จ ให้ตรวจสอบผลและอนุมัติการบันทึกแยกต่างหาก โดยระบุเฉพาะแพ็กเกจใหม่จากการนำเข้าครั้งนี้ที่ยังไม่ได้บันทึก ห้ามบันทึกทั้งหมดพร้อมกัน
+- ใช้ `fix-bug` เปรียบเทียบการตั้งค่าการตอบสนองต่อการชนและเหตุการณ์ซ้อนทับของ [Chaos](../../skills/unreal-standards/references/physics-collision.md) ในคอมโพเนนต์ทั้งสอง ก่อนสลับแผนที่ให้ตรวจสอบเซลล์ของ [World Partition](../../skills/unreal-standards/references/world-partition.md), Data Layers และแพ็กเกจ Actor ภายนอกของ OFPA
+- เมื่อใช้ `fix-bug` ตรวจสอบ Landscape ให้แยกตรวจพื้นที่ที่ [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) ครอบคลุมกับแอสเซ็ตที่แซมเพลอร์อ้างอิงจริง แยกพืชที่วางเองออกจากพืชที่สร้างด้วย PCG และตรวจสอบการผูก [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) กับเมช รวมถึง LOD ที่ใช้อยู่
+- เปรียบเทียบน้ำหนักของเลเยอร์ที่ระบายสีกับมาสก์หญ้า หากใบไม้ไม่ไหวตามลม ให้ตรวจสอบระยะที่ปิด [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind)
+- ใช้ `fix-bug` เทียบการผูกออบเจ็กต์และจังหวะตัดสลับกล้องใน [Sequencer](../../skills/unreal-standards/references/sequencer.md) กับผลลัพธ์จาก Movie Render Graph หลังตัวละครเกิดใหม่ ให้ใช้ `trace-gameplay-ui` ตรวจสอบเส้นทางอินพุตของ [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) และการลงทะเบียนรับการแจ้งเตือนใน MVVM
+- `trace-animation` ตรวจสอบ [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) และ Control Rig จากบันทึกที่ให้มาเท่านั้น โดยไม่อ่านข้อมูลริกจากเอดิเตอร์ที่กำลังทำงาน
+- เมื่อใช้ `plan` ออกแบบเสียง ให้ประเมินระบบจำลองการบดบังเสียงที่มีในเอนจินก่อน หากต้องจำลองเส้นทางที่เสียงเดินทางโดยอ้อมด้วย จึงค่อยนำ [Vercidium Audio](../../skills/plan/SKILL.md) มาเปรียบเทียบ
+- ส่งข้อมูลที่เก็บภายใต้เงื่อนไขเดียวกันให้ `profile` เพื่อประเมินภาระการเรนเดอร์ของ [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen และ MegaLights แยกจากผลที่เห็นบนหน้าจอ
+- สำหรับแมททีเรียล [`editor-script`](../../skills/editor-script/SKILL.md) จะตรวจเฉพาะข้อเสนอการจัดวางโหนดหรือการแทนค่าพารามิเตอร์สเกลาร์ โดยไม่เขียนข้อมูลลงในแมททีเรียล หากมีตัวอย่างที่ยังไม่ได้บันทึกหรือยังไม่ได้ตรวจสอบแม้แต่รายการเดียว งานทั้งชุดจะหยุด
+- ใช้ `review` ตรวจสอบการนำเมชกลับมาใช้ซ้ำ การใช้ผลลัพธ์ที่ล้าสมัย และการตั้งค่าการชนใน [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md)
+- ตรวจสอบเฉพาะปลั๊กอินที่ระบุให้เปิดใช้โดยตรง ใน UE 5.9 สถานะของ [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) คือ Production ส่วน Mover, GameplayCameras, UnrealCanvas และ InputToolset มีสถานะ Experimental ต้องตรวจสอบแยกต่างหากว่าปลั๊กอินเหล่านี้พร้อมใช้งานขณะรันเกมหรือไม่
+- ใช้ `validate-content` ตรวจสอบการเชื่อมโยงในบทสนทนา เควสต์ และ [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) จากบันทึกที่ให้มา ใช้ [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) ตรวจสอบรายการ Blueprint ที่มีพาธซึ่งได้รับอนุมัติแล้ว 1–32 พาธโดยไม่ต้องคอมไพล์
+- `package-game` ใช้ Development เป็นค่าเริ่มต้น หากต้องการ `Win64 Shipping` ให้ระบุให้ชัดเจน ตรวจสอบไฟล์ยืนยันการบิลด์ของเป้าหมาย Game ในครั้งนั้นแยกจากบันทึกการเริ่มเกม
+- เมื่อตรวจสอบโหมดผู้เล่นหลายคน ให้ส่งบันทึกแยกกันสำหรับโพรเซสเซิร์ฟเวอร์ 1 โพรเซสและโพรเซสไคลเอนต์ 2 โพรเซส พร้อมหมายเลขพอร์ตเกมที่เซิร์ฟเวอร์ผูกไว้จริง
+
+ดู[ขอบเขตการตรวจสอบใน Unreal](../../COMPATIBILITY.md#unreal-validation) และ[วิธีแก้ปัญหาเมื่อ Codex แสดงรายชื่อสกิลแต่ไม่สามารถอ่านสกิลได้บน Windows](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)
 
 <a name="build"></a>
 

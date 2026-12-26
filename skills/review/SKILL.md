@@ -1,11 +1,20 @@
 ---
-description: Review existing Blueprint graphs and call paths read-only. Independently review Unreal C++ and plugin changes against standards and security rules, then fix findings until no CRITICAL or HIGH remain.
+description: Offline Geometry Scripting questions (mesh reuse, baking, shipping)? Use the guide without project access. Review plugin opt-ins and maturity, collision, physics and Blueprints read-only. Audit C++ & plugins.
+when_to_use: For opt-in checklists, pair Mutable with compilation and streaming, and Mover with prediction and rollback.
 argument-hint: "[base branch or files to review]"
 ---
 
 # Review
 
 Scope: `$ARGUMENTS`.
+
+For Geometry Scripting or `UDynamicMesh`, read `${ECU_ROOT}/skills/unreal-standards/references/geometry-script.md` directly. When Codex lists skills without paths, use `skills.read` with package `unreal-standards` and resource `references/geometry-script.md`. Review designs and incidents from supplied records only and stop before scans, editor discovery, diffs or changes. If unavailable, flag the gap and stop. Continue below only for an explicit source review.
+
+For UE 5.9 opt-in or readiness reviews of Mutable, Mover, GameplayCameras, UnrealCanvas or InputToolset, use supplied records only. For each target, require a matching `Plugins` entry in its `.uproject` or an active project `.uplugin` with `Enabled: true` and applicable platform, target and configuration filters. Only then read `${ECU_ROOT}/skills/unreal-standards/references/opt-in-plugins.md` for that feature. When Codex lists names without paths, use `skills.read` with package `unreal-standards` and resource `references/opt-in-plugins.md`. Skip disabled, missing or conflicting references. Engine defaults and headers never qualify. Flag missing evidence or an unavailable guide and stop before scans, discovery or changes. Continue below only for a separate source review.
+
+For CommonUI stacks, MVVM ViewModels or widget binding audits, read `${ECU_ROOT}/skills/unreal-standards/references/gameplay-ui.md`. Review incidents and proposed fixes from supplied records only and stop before project scans, editor discovery, diffs or changes. If unavailable, flag the gap and stop. Continue below only for an explicit source review.
+
+For component collisions or Chaos physics, read `${ECU_ROOT}/skills/unreal-standards/references/physics-collision.md`. Review incidents and proposed fixes from supplied records only and stop before project scans, editor discovery or edits. If unavailable, flag the gap and stop. Continue below only for an explicit source review.
 
 For read-only inspection of an existing gameplay Blueprint, including native callers and reflected functions, use `${ECU_ROOT}/skills/unreal-standards/references/blueprints.md`. If the guide is unavailable, use supplied evidence only and flag the gap. Stop after reporting findings, even when given C++ code as evidence. Continue below only for a separately requested C++ or plugin change review.
 

@@ -192,7 +192,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-animation <question>` | মন্টাজ চললেও নির্দিষ্ট বোনগুলো কেন নড়ছে না, তা শুধু আপনার দেওয়া গ্রাফ বা পোজের রেকর্ড থেকে খুঁজে দেখে। এডিটর থেকে কোনো তথ্য চায় না বা গ্রাফ এক্সপোর্ট করে না। |
 | `/ecu:inspect-material-shaders <question>` | শুধু আপনার দেওয়া তথ্য থেকে মেশে কোন ম্যাটেরিয়াল যুক্ত আছে, কোন প্যারামিটারের মান ওভাররাইড করা হয়েছে এবং গ্রাফের নোডগুলো কীভাবে যুক্ত তা পরীক্ষা করে। শেডারের পরিসংখ্যান ও GPU-তে মাপা সময় আলাদাভাবে দেখায়। এডিটর বা প্রিভিউতে কোনো পরিবর্তন করে না। |
 | `/ecu:trace-gameplay-ui <question>` | গেম বা এডিটর পরিবর্তন না করে UMG, Slate ও CommonUI-তে ফোকাস, ইনপুটের গতিপথ, একই কলব্যাক বারবার চলা এবং পর্দায় ভুল মান দেখানোর কারণ খোঁজে। |
-| `/ecu:fab <question>` | Fab-এর পণ্য, বিক্রেতা ও আপনার লাইব্রেরির অ্যাসেট খুঁজে দেখে। লাইসেন্সের দাম ও সামঞ্জস্য তুলনা করে এবং কিছু ডাউনলোড না করেই ইমপোর্টের রেকর্ড করা অবস্থা ব্যাখ্যা করে। |
+| `/ecu:fab <question>` | Fab-এর পণ্য, বিক্রেতা ও আপনার লাইব্রেরির অ্যাসেট খুঁজে দেখে। লাইসেন্সের দাম ও সামঞ্জস্য তুলনা করে এবং কিছু ডাউনলোড না করেই ইমপোর্টের রেকর্ড করা অবস্থা ব্যাখ্যা করে। নির্দিষ্ট কনটেন্ট ইমপোর্ট করতে বললে আগে বিবরণ দেখায় এবং ডাউনলোডের আগে আপনার অনুমোদন চায়। |
 | `/ecu:fix-crash <symptom or report>` | ক্র্যাশের তথ্য সংশ্লিষ্ট বিল্ডের সঙ্গে মিলিয়ে সমস্যাটি আবার ঘটিয়ে দেখায় |
 | `/ecu:profile <scenario and metric>` | একইভাবে বারবার মাপা পারফরম্যান্সের ফলাফল তুলনা করে |
 | `/ecu:upgrade-engine <current> to <target>` | সামঞ্জস্য যাচাই করে নিরাপদে ইঞ্জিন আপগ্রেডের পরিকল্পনা করে |
@@ -204,6 +204,27 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:fix-bug <what goes wrong>` | পরীক্ষার মাধ্যমে বাগটি আবার ঘটিয়ে দেখায় ও সংশোধন যাচাই করে |
 | `/ecu:refactor <what>` | আচরণ অপরিবর্তিত রেখে কোডের কাঠামো বদলায় |
 | `/ecu:refactor-clean [scope]` | কোড অব্যবহৃত বলে নিশ্চিত হওয়ার পর কেবল আপনার অনুমোদন নিয়ে তা সরায় |
+
+### Unreal-এর রেকর্ড ব্যবহার
+
+আপনার অনুরোধের সঙ্গে প্রাসঙ্গিক রেকর্ড দিন এবং কোন দৃশ্যে বা অ্যাসেটে কখন সমস্যা দেখা দিয়েছে তা জানান।
+
+- [Fab](../../skills/unreal-mcp/references/fab-install.md) থেকে ইমপোর্টের জন্য শুধু আপনার মালিকানাধীন বা বিনামূল্যে পাওয়া যায় এমন কনটেন্টের নাম দিন। প্রকল্প ও ফরম্যাট নিশ্চিত করে ডাউনলোডের আগে প্রিভিউ অনুমোদন করুন। এডিটরে ইমপোর্ট শেষ হলে ফলাফল যাচাই করুন। এরপর এই ইমপোর্টে তৈরি হওয়া নতুন অসংরক্ষিত প্যাকেজগুলোর মধ্যে কোনগুলো সংরক্ষণ করতে হবে তা নির্দিষ্ট করে শুধু সেগুলোর জন্য আলাদা অনুমোদন দিন।
+- `fix-bug` দিয়ে [Chaos](../../skills/unreal-standards/references/physics-collision.md)-এ দুই কম্পোনেন্টের সংঘর্ষ ও ওভারল্যাপের সেটিংস তুলনা করুন। ম্যাপ বদলানোর আগে [World Partition](../../skills/unreal-standards/references/world-partition.md)-এর সেল, Data Layers ও OFPA-এর বাহ্যিক প্যাকেজগুলো যাচাই করুন।
+- [Sequencer](../../skills/unreal-standards/references/sequencer.md)-এর অবজেক্ট বাইন্ডিং ও ক্যামেরা বদলের সময়ের সঙ্গে Movie Render Graph-এর আউটপুট ফ্রেমগুলো মিলিয়ে দেখুন।
+- চরিত্র আবার স্পন করার পর `trace-gameplay-ui` দিয়ে [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md)-এর ইনপুট রাউটিং ও MVVM-এর সাবস্ক্রিপশন মিলিয়ে দেখুন। `trace-animation` শুধু আপনার দেওয়া রেকর্ড থেকে [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) ও Control Rig পরীক্ষা করে। চলমান এডিটর থেকে রিগের তথ্য পড়ে না।
+- `plan` দিয়ে প্রথমে ইঞ্জিনের নিজস্ব অডিও অক্লুশন ব্যবস্থা যাচাই করুন। শব্দ পরোক্ষ পথে পৌঁছানোর প্রয়োজন হলে বিকল্প হিসেবে [Vercidium Audio](../../skills/plan/SKILL.md) বিবেচনা করুন।
+- `profile` দিয়ে [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen ও MegaLights বিশ্লেষণের জন্য একই পরিস্থিতিতে নেওয়া পারফরম্যান্স রেকর্ড দিন। রেন্ডার করতে কত সময় লাগে এবং দৃশ্যটি কেমন দেখায় তা আলাদাভাবে বিচার করুন।
+- `fix-bug` দিয়ে Landscape-এর কোন অংশ [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass)-এর আওতায় পড়ে আর স্যাম্পলার কোন অ্যাসেট ব্যবহার করে তা আলাদাভাবে দেখুন। হাতে বসানো গাছপালা ও PCG দিয়ে তৈরি গাছপালা আলাদা করে চিহ্নিত করুন। [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility)-এর বাইন্ডিং ও LOD যাচাই করুন।
+- পেইন্ট লেয়ারের ওজন আর ঘাসের মাস্ক মিলিয়ে দেখুন। বাতাসের প্রভাবের জন্য কত দূরত্বে [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind) বন্ধ হয় তা দেখুন।
+- [`editor-script`](../../skills/editor-script/SKILL.md) দিয়ে শুধু ম্যাটেরিয়াল গ্রাফের প্রস্তাবিত নোড বিন্যাস বা স্কেলার প্যারামিটারের ওভাররাইড পর্যালোচনা করুন। এটি ম্যাটেরিয়ালে কোনো পরিবর্তন করে না। একটি প্রিভিউও অসংরক্ষিত বা যাচাইবিহীন থাকলে পুরো ব্যাচ থেমে যায়।
+- `review` দিয়ে [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md)-এ মেশের পুনর্ব্যবহার, পুরোনো ফলাফল ও সংঘর্ষ পরীক্ষা করুন।
+- UE 5.9-এ শুধু স্পষ্টভাবে চালু করা প্লাগইনগুলো পর্যালোচনা করুন। [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md)-এর শ্রেণি Production। Mover, GameplayCameras, UnrealCanvas ও InputToolset-এর শ্রেণি Experimental। রানটাইমে কোনটি পাওয়া যাচ্ছে তার জন্য আলাদা প্রমাণ দরকার।
+- `validate-content` দিয়ে রেকর্ড থেকে সংলাপ, কোয়েস্ট ও [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references)-এর সংযোগগুলো যাচাই করুন। [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) কম্পাইল না করেই Blueprint-এর ১ থেকে ৩২টি অনুমোদিত পাথের তালিকা পরীক্ষা করে।
+- `package-game` ডিফল্টভাবে Development ব্যবহার করে। Win64 Shipping চাইলে তা স্পষ্টভাবে উল্লেখ করুন। গেমের বিল্ডের তথ্যসম্বলিত ফাইল (`receipt`) ও গেমটি চালু হওয়ার প্রমাণ আলাদাভাবে যাচাই করুন।
+- মাল্টিপ্লেয়ার যাচাই করতে সার্ভার ও দুই ক্লায়েন্টের জন্য তিনটি পৃথক প্রসেসের রেকর্ড দিন। সার্ভারটি গেমের জন্য আসলে কোন পোর্টে বাইন্ড করেছে তাও দেখান।
+
+দেখুন [Unreal-এ যাচাইয়ের ফলাফল](../../COMPATIBILITY.md#unreal-validation) এবং [Windows-এ Codex তালিকায় থাকা স্কিল পড়তে না পারলে করণীয়](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)।
 
 <a name="build"></a>
 

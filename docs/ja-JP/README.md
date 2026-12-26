@@ -192,7 +192,7 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:trace-animation <question>` | モンタージュを再生しても対象のボーンが動かない原因を、提供されたグラフやポーズの記録だけで調べます。エディタへの問い合わせやグラフのエクスポートは行いません。 |
 | `/ecu:inspect-material-shaders <question>` | 提供された記録だけをもとに、メッシュへのマテリアルの割り当て、パラメータのオーバーライド、グラフの接続を調べます。シェーダーの統計と GPU 処理時間の実測値を区別し、エディタや未保存のプレビューは変更しません。 |
 | `/ecu:trace-gameplay-ui <question>` | ゲームやエディタを変更せずに、UMG、Slate、CommonUI のフォーカス、入力の経路、コールバックの重複実行、誤った表示値を調べます。 |
-| `/ecu:fab <question>` | Fab の商品や販売者、自分のライブラリ内のアセットを検索します。ライセンスごとの価格と互換性を比較し、ダウンロードせずに記録からインポート状況を説明します。 |
+| `/ecu:fab <question>` | Fab の商品や販売者、自分のライブラリ内のアセットを検索します。ライセンスごとの価格と互換性を比較し、ダウンロードせずに記録からインポート状況を説明します。特定のコンテンツのインポートを依頼すると、設定を表示し、承認を得てからダウンロードを開始します。 |
 | `/ecu:fix-crash <symptom or report>` | クラッシュレポートとビルドを照合し、現象を再現して原因箇所の修正を検証します。 |
 | `/ecu:profile <scenario and metric>` | 同じ条件で繰り返し測定して比較し、判断に必要なデータが足りない箇所を示します。 |
 | `/ecu:upgrade-engine <current> to <target>` | まずファイルを変更せずに、互換性、ターゲットのビルド、復旧手順を評価します。 |
@@ -204,6 +204,27 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:fix-bug <what goes wrong>` | まず失敗するテストでバグを再現し、最小限の修正を加えて効果を確認します。 |
 | `/ecu:refactor <what>` | 動作を保ちながら小さな単位でリファクタリングし、都度テストします。名前の変更には CoreRedirects を使います。 |
 | `/ecu:refactor-clean [scope]` | 使われていないコードや不要になったファイルを根拠とともに示し、承認された項目だけを削除します。 |
+
+### Unreal の記録を使った調査
+
+問題が起きたときの操作と時刻を添えて、関連するログ、アセットのパス、キャプチャを共有してください。
+
+- [Fab](../../skills/unreal-mcp/references/fab-install.md) からのインポートは、所有済みまたは無料のコンテンツを指定した場合に限ります。対象プロジェクトと形式を確認し、プレビューを承認してからダウンロードします。エディタでインポートが完了したら結果を確かめ、今回のインポートで新しく作成された未保存のパッケージだけを一覧で確認し、保存を別途承認します。一括保存はしません。
+- `fix-bug` で [Chaos](../../skills/unreal-standards/references/physics-collision.md) のコリジョン応答とオーバーラップイベントの設定を両方のコンポーネントで比較します。マップを切り替える前に、[World Partition](../../skills/unreal-standards/references/world-partition.md) のセル、Data Layers、OFPA の外部アクターパッケージを確認します。
+- Landscape の調査では、`fix-bug` で [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) の適用範囲とサンプラーが実際に参照するアセットを別々に確認します。手作業で配置したフォリッジと PCG で生成したものを区別し、[Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) のバインディングと現在の LOD も調べます。
+- ペイントレイヤーのウェイトと草のマスクを見比べます。風で草木が揺れなくなる場合は、[WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind) が無効になる距離を確認します。
+- `fix-bug` で [Sequencer](../../skills/unreal-standards/references/sequencer.md) のバインディングとカメラカットのタイミングを Movie Render Graph の出力と照合します。リスポーン後は `trace-gameplay-ui` で [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) の入力経路と MVVM で購読している通知を確認します。
+- `trace-animation` は提供された記録だけを使って [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) と Control Rig を調べます。起動中のエディタからリグを読み取ることはありません。
+- 音の伝わり方を `plan` で検討する際は、まずエンジン標準のオクルージョンを評価します。音の回り込みも必要なら、[Vercidium Audio](../../skills/plan/SKILL.md) を比較対象に加えます。
+- `profile` には同じ条件で取得したキャプチャを渡します。[Nanite](../../skills/unreal-standards/references/rendering-lighting.md)、Lumen、MegaLights の描画負荷と見た目を分けて評価します。
+- [`editor-script`](../../skills/editor-script/SKILL.md) ではノードの配置案やスカラーパラメータのオーバーライド案を確認するだけで、マテリアルへの書き込みは行いません。未保存または未検証のプレビューが 1 件でもあると、バッチ全体を停止します。
+- `review` で [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md) のメッシュの再利用、古い処理結果の混入、コリジョンを確認します。
+- 明示的に有効にしたプラグインだけを確認します。UE 5.9 では [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) は Production、Mover、GameplayCameras、UnrealCanvas、InputToolset は Experimental です。実行時に利用できるかどうかは別途確認します。
+- `validate-content` で記録をもとに会話、クエスト、[StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) の参照先を調べます。[`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) では、承認済みのパスを 1–32 件含む Blueprint の一覧をコンパイルせずに確認できます。
+- `package-game` の既定の構成は Development です。`Win64 Shipping` が必要な場合は明示してください。今回の Game ターゲットのビルドレシートとゲームの起動記録は別々に確認します。
+- マルチプレイの検証には、サーバー用の 1 プロセスとクライアント用の 2 プロセスそれぞれの記録と、サーバーが実際にバインドしたゲーム用ポート番号を提示してください。
+
+[Unreal での検証範囲](../../COMPATIBILITY.md#unreal-validation)と [Windows で Codex が一覧に表示されたスキルを読み取れない場合の対処方法](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)も参照してください。
 
 <a name="build"></a>
 

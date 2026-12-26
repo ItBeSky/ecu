@@ -192,7 +192,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-animation <question>` | 仅根据你提供的图表或姿势记录，排查动画蒙太奇播放时目标骨骼仍不动的原因。不查询编辑器，也不从中导出图表。 |
 | `/ecu:inspect-material-shaders <question>` | 仅根据你提供的记录，追踪网格体绑定的材质、参数覆盖值和材质图中的连接。区分着色器统计数据与实测的 GPU 耗时。不更改编辑器状态或未保存的预览。 |
 | `/ecu:trace-gameplay-ui <question>` | 排查 UMG、Slate 和 CommonUI 中的焦点、输入路由、回调重复执行和数值显示错误等问题，不更改游戏或编辑器的状态。 |
-| `/ecu:fab <question>` | 搜索 Fab 商品、卖家和个人库中的资源，比较不同许可证的价格和资源兼容性，并根据现有记录说明导入状态，无需下载文件。 |
+| `/ecu:fab <question>` | 搜索 Fab 商品、卖家和个人库中的资源，比较不同许可证的价格和资源兼容性，并根据现有记录说明导入状态，无需下载文件。明确要求导入指定内容时，ECU 会先展示导入选项，经你确认后才开始下载。 |
 | `/ecu:fix-crash <symptom or report>` | 核对崩溃报告与构建版本，复现问题，并验证针对性修复。 |
 | `/ecu:profile <scenario and metric>` | 用相同条件重复测量并比较结果，标出证据不足的结论。 |
 | `/ecu:upgrade-engine <current> to <target>` | 先以只读方式评估兼容性、目标构建和回退方案。 |
@@ -204,6 +204,27 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:fix-bug <what goes wrong>` | 先用失败的测试复现缺陷，再用最小的改动修复并验证。 |
 | `/ecu:refactor <what>` | 在保持行为不变的前提下分步重构，每步都要测试。重命名时使用 CoreRedirects。 |
 | `/ecu:refactor-clean [scope]` | 找出无用代码和遗留文件，列出依据，只删除你批准的内容。 |
+
+### 用 Unreal 记录排查问题
+
+请随问题附上相关日志、资源路径或采集数据，并注明出现问题的时间和当时的操作。
+
+- 从 [Fab](../../skills/unreal-mcp/references/fab-install.md) 导入时，只能指定你已拥有或可免费获取的内容。核对目标项目和格式，确认预览后再下载。编辑器完成导入后，请先核实结果，再核对本次导入新建且尚未保存的包，单独批准只保存清单中的包，切勿全部保存。
+- 用 `fix-bug` 对照两个组件的 [Chaos](../../skills/unreal-standards/references/physics-collision.md) 碰撞响应和重叠事件设置。切换地图前，先核对 [World Partition](../../skills/unreal-standards/references/world-partition.md) 单元格、Data Layers 和 OFPA 外部 Actor 包。
+- 排查 Landscape 时，用 `fix-bug` 分别检查 [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) 的覆盖范围和采样器实际引用的资源。区分手动放置的植被和 PCG 生成的植被，并核对 [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) 绑定和当前 LOD。
+- 对比绘制图层的权重和草地遮罩。如果植被不再随风摆动，请检查 [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind) 的禁用距离。
+- 用 `fix-bug` 将 [Sequencer](../../skills/unreal-standards/references/sequencer.md) 的对象绑定和镜头切换时机与 Movie Render Graph 的输出逐帧对照。角色重生后，用 `trace-gameplay-ui` 核对 [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) 输入路由和 MVVM 订阅。
+- `trace-animation` 只根据你提供的记录检查 [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) 和 Control Rig，不会从正在运行的编辑器读取 Rig 数据。
+- 用 `plan` 规划音效时，先评估引擎自带的声音遮挡功能。若需模拟间接传播路径，可再比较 [Vercidium Audio](../../skills/plan/SKILL.md)。
+- 为 `profile` 提供相同条件下采集的数据，分别评估 [Nanite](../../skills/unreal-standards/references/rendering-lighting.md)、Lumen 和 MegaLights 的渲染开销与画面效果。
+- 对于材质，[`editor-script`](../../skills/editor-script/SKILL.md) 只审查拟议的节点布局或标量参数覆盖值，不会写入材质。只要有一项预览未保存或未经验证，整个批次就会停止。
+- 用 `review` 检查 [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md) 的网格体复用、过期结果和碰撞设置。
+- 只检查明确启用的插件。UE 5.9 将 [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) 标为 Production，将 Mover、GameplayCameras、UnrealCanvas 和 InputToolset 标为 Experimental。运行时是否可用需要另行核实。
+- 用 `validate-content` 根据记录核对对话、任务和 [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) 中的引用。用 [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) 检查含 1–32 条已批准路径的蓝图清单，无需编译。
+- `package-game` 默认使用 Development。如需 `Win64 Shipping`，请明确指定。核对本次 Game 目标的构建回执，再单独检查游戏启动记录。
+- 验证多人游戏时，请提供一个服务器进程和两个客户端进程各自的记录，以及服务器实际绑定的游戏端口。
+
+参阅 [Unreal 验证范围](../../COMPATIBILITY.md#unreal-validation)和 [Windows 上 Codex 能列出技能却无法读取时的排查方法](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)。
 
 <a name="build"></a>
 

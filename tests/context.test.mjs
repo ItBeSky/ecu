@@ -155,7 +155,40 @@ test('audit counts the generated catalog and attributes shared reads once per re
   const { skills, agents, guides, current, perReader } = auditContext(files);
   assert.equal(Object.keys(skills).length, files.filter((f) => f.path.endsWith('/SKILL.md')).length);
   assert.equal(Object.keys(agents).length, 4);
-  assert.equal(Object.keys(guides).length, 32);
+  assert.equal(Object.keys(guides).length, 41);
+  const readsRendering = (reader) => reader.guides.includes('rendering-lighting.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsRendering(skills[name])), ['profile']);
+  assert.ok(!Object.values(agents).some(readsRendering));
+  const readsGeometry = (reader) => reader.guides.includes('geometry-script.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsGeometry(skills[name])).sort(), [
+    'editor-script', 'plan', 'review',
+  ]);
+  assert.ok(!Object.values(agents).some(readsGeometry));
+  const readsLandscape = (reader) => reader.guides.includes('landscape-foliage.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsLandscape(skills[name])).sort(), [
+    'editor-script', 'fix-bug', 'profile',
+  ]);
+  assert.ok(!Object.values(agents).some(readsLandscape));
+  const readsRigging = (reader) => reader.guides.includes('animation-rigging.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsRigging(skills[name])).sort(), [
+    'fix-bug', 'trace-animation',
+  ]);
+  assert.ok(!Object.values(agents).some(readsRigging));
+  const readsPartition = (reader) => reader.guides.includes('world-partition.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsPartition(skills[name])).sort(), [
+    'diagnose-missing-assets', 'fix-bug', 'review-level-switches',
+  ]);
+  assert.ok(!Object.values(agents).some(readsPartition));
+  const readsSequencer = (reader) => reader.guides.includes('sequencer.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsSequencer(skills[name])).sort(), [
+    'editor-script', 'fix-bug',
+  ]);
+  assert.ok(!Object.values(agents).some(readsSequencer));
+  const readsPhysics = (reader) => reader.guides.includes('physics-collision.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsPhysics(skills[name])).sort(), [
+    'fix-bug', 'review',
+  ]);
+  assert.ok(!Object.values(agents).some(readsPhysics));
   const readsRdg = (reader) => reader.guides.includes('rdg-shaders.md');
   assert.deepEqual(Object.keys(skills).filter((name) => readsRdg(skills[name])).sort(), [
     'plan', 'review', 'unreal-standards',
@@ -203,11 +236,14 @@ test('audit counts the generated catalog and attributes shared reads once per re
   for (const name of ['trace-animation', 'trace-gameplay-ui', 'blueprint', 'add-replicated-feature']) {
     assert.ok(!skills[name].guides.some((ref) => /^gameplay-(abilities|tags)\.md$/.test(ref)), name);
   }
-  for (const name of ['trace-gameplay-ui', 'fix-bug', 'unreal-mcp', 'unreal-standards']) {
+  for (const name of ['trace-gameplay-ui', 'fix-bug', 'unreal-mcp', 'unreal-standards', 'plan', 'review']) {
     assert.ok(skills[name]?.guides.includes('gameplay-ui.md'), name);
   }
   assert.ok(skills['unreal-mcp'].guides.includes('fab.md'));
   assert.ok(!skills['unreal-standards'].guides.includes('fab.md'));
+  const readsInstall = (reader) => reader.guides.includes('fab-install.md');
+  assert.deepEqual(Object.keys(skills).filter((name) => readsInstall(skills[name])).sort(), ['fab', 'unreal-mcp']);
+  assert.ok(!Object.values(agents).some(readsInstall));
   assert.ok(skills['fix-bug'].guides.includes('npc-ai.md'));
   assert.ok(skills.profile.guides.includes('niagara.md'));
   assert.ok(skills.plan.guides.includes('save-games.md'));
@@ -254,7 +290,13 @@ for (const [target, generate, prefix] of [
 ]) {
   test(target + ' separates gameplay focus at the press from eligibility and dispatch', () => {
     const path = prefix + 'unreal-standards/references/gameplay-ui.md';
-    const guide = generate(root).find((file) => file.path === path)?.content;
+    const docs = new Map(generate(root).map((file) => [file.path, file.content]));
+    const guide = docs.get(path);
+    const link = target === 'portable' ? '<skills>/' + path.slice('skills/'.length) : '<ecu>/' + path;
+    for (const name of ['trace-gameplay-ui', 'plan', 'review']) {
+      assert.ok(docs.get(prefix + name + '/SKILL.md')?.includes(link), name);
+    }
+    assert.match(guide, /UE_MVVM_SET_PROPERTY_VALUE/);
     const input = guide?.split('## Follow one input')[1]?.split('## ')[0];
     assert.ok(input, 'The generated gameplay UI guide must include the input trace');
     assert.match(input, /focus at the press.*unknown/i);

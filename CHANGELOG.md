@@ -9,6 +9,35 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-26
+
+### Added
+
+- Review material layout and instance override proposals from supplied records in `editor-script`. An unsaved or unverified preview blocks the entire batch.
+- Use `profile` to separate lighting differences from GPU costs in existing Nanite, virtual shadow map, Lumen, MegaLights and MetaHuman records.
+- Review Geometry Scripting cuts for pooled mesh reuse, stale worker results, surface attributes and collision. The module checker now flags Runtime links to `GeometryScriptingEditor` and `ModelingComponentsEditorOnly`.
+- Check a project-relative Blueprint compile list against up to 32 approved object paths with `check-evidence.mjs`. The check reads the list without launching Unreal.
+- Review dialogue and quest references with `validate-content`. Check the target table, row and StateTree identity without triggering pending compilation.
+- Verify an explicitly requested Win64 Shipping archive with `package-game`. Check the game receipt separately from the launcher and report missing startup evidence.
+- Check dedicated server and two-client runs against distinct processes and the bound game port. Keep shared editor sessions safe during timeout cleanup.
+- Review explicitly enabled UE 5.9 plugins from supplied records. Separate Mutable from Experimental plugins and identify which input paths a simulation can verify.
+- Diagnose Landscape paint, runtime virtual textures, grass, foliage wind and Groom binding issues from supplied records. Distinguish manual placements from PCG output and binding failures from visible hair loss.
+- Trace CommonUI input configuration and MVVM subscriptions across respawn with `trace-gameplay-ui`. Review existing widget binding reports alongside live source records.
+- Compare native Unreal occlusion with optional Vercidium Audio for material transmission and indirect sound paths in `plan`. Native-only projects keep a native approach.
+- Trace IK Retargeter chains, root motion and Control Rig output from supplied records with `trace-animation` or `fix-bug`. Check whether Experimental UAF integrations ran before attributing a pose change to them.
+- Diagnose Sequencer timing, camera bindings and Movie Render Graph teardown from supplied records with `fix-bug` or `editor-script` before changing a sequence.
+- Diagnose missing World Partition actors from supplied streaming, Data Layer and HLOD records. Check external packages for unsaved work and incomplete submissions before a map switch or reload.
+- Diagnose Unreal collision responses, missing overlap events and trace misses from supplied records with `fix-bug` or `review`. Check what the evidence supports before recommending changes to Chaos physics.
+- Ask `fab` to preview an owned or free content import into a specific Unreal project. After you approve the exact selection, ECU can request the download and help verify what arrived. Saving new unsaved packages requires separate approval of the exact list. Searches, comparisons and status reports stay read-only.
+
+### Changed
+
+- Expanded the English README and all 17 translations with Unreal diagnostic examples, Fab save approvals and Win64 Shipping checks. Added guide locations, troubleshooting steps and the limits of the UE 5.9 checks.
+
+### Fixed
+
+- Isolated Windows Codex evaluations can retain the configured sandbox and check each required instruction file once before spending model quota.
+
 ## [0.8.1] - 2026-12-25
 
 ### Changed
@@ -410,7 +439,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.9.0
 [0.8.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.1
 [0.8.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.0
 [0.7.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.7.0

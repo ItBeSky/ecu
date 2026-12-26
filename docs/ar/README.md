@@ -192,7 +192,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-animation <question>` | يعتمد فقط على المخططات أو سجلات وضعيات العظام التي توفّرها لتشخيص سبب عدم تحرّك العظام المعنيّة رغم تشغيل المونتاج. لا يستعلم من المحرّر ولا يصدّر منه أي مخطط. |
 | `/ecu:inspect-material-shaders <question>` | يفحص ربط المواد بالمجسّمات وتوصيلات المخطط ويحدّد أيّ قيم موروثة استُبدلت بقيم محلية، اعتمادًا على السجلات التي توفّرها فقط. يميّز بين إحصاءات المظلّلات وزمن التنفيذ المقاس على وحدة معالجة الرسومات (GPU). لا يغيّر حالة المحرّر أو المعاينة. |
 | `/ecu:trace-gameplay-ui <question>` | يتتبّع التركيز وتوجيه الإدخال وتكرار استدعاء دوال ردّ النداء والقيم المعروضة بشكل خاطئ في واجهات اللعب المبنية باستخدام UMG وSlate وCommonUI، من دون تغيير اللعبة أو المحرّر. |
-| `/ecu:fab <question>` | يبحث عن المنتجات والبائعين في Fab وعن الأصول في مكتبتك. يقارن أسعار التراخيص ومدى التوافق ويشرح حالة الاستيراد المسجّلة دون تنزيل أي ملفات. |
+| `/ecu:fab <question>` | يبحث عن المنتجات والبائعين في Fab وعن الأصول في مكتبتك. يقارن أسعار التراخيص ومدى التوافق ويشرح حالة الاستيراد المسجّلة دون تنزيل أي ملفات. عند طلب استيراد محتوى محدد، يعرض التفاصيل أولًا وينتظر موافقتك قبل التنزيل. |
 | `/ecu:fix-crash <symptom or report>` | مطابقة بيانات الانهيار مع النسخة المبنية وإعادة إنتاج العطل |
 | `/ecu:profile <scenario and metric>` | مقارنة قياسات أداء قابلة للتكرار |
 | `/ecu:upgrade-engine <current> to <target>` | فحص التوافق والتخطيط لترقية آمنة للمحرك |
@@ -204,6 +204,27 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:fix-bug <what goes wrong>` | إعادة إنتاج الخلل باختبار والتحقق من الإصلاح |
 | `/ecu:refactor <what>` | إعادة تنظيم الشفرة مع الحفاظ على السلوك |
 | `/ecu:refactor-clean [scope]` | حذف الشفرة التي تأكد عدم استخدامها بعد الموافقة فقط |
+
+### استخدام سجلات Unreal
+
+أرفق بطلبك السجلات ذات الصلة وحدّد المشهد أو الأصل المعني ووقت ظهور المشكلة.
+
+- حدّد بالاسم ما تريد استيراده من [Fab](../../skills/unreal-mcp/references/fab-install.md) واقتصر على المحتوى الذي تملكه أو المتاح مجانًا. أكّد المشروع والصيغة ووافق على المعاينة قبل التنزيل. بعد أن يُنهي المحرّر الاستيراد، تحقّق من النتيجة وامنح موافقة منفصلة على حفظ الحزم الجديدة غير المحفوظة التي تحدّدها من عملية الاستيراد هذه دون سواها.
+- استخدم `fix-bug` لمقارنة إعدادات التصادم والتداخل في [Chaos](../../skills/unreal-standards/references/physics-collision.md) على كلا المكوّنين. قبل تبديل الخريطة، راجع خلايا [World Partition](../../skills/unreal-standards/references/world-partition.md) وطبقات Data Layers وحزم OFPA الخارجية.
+- قارن ارتباطات العناصر وتوقيت تبديل الكاميرات في [Sequencer](../../skills/unreal-standards/references/sequencer.md) بالإطارات التي أنتجها Movie Render Graph.
+- بعد عودة الشخصية إلى اللعب، استخدم `trace-gameplay-ui` لمقارنة توجيه الإدخال في [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) باشتراكات MVVM. يفحص `trace-animation` إعدادات [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) وControl Rig من السجلات المقدّمة فقط، من دون قراءة بيانات الهيكل الحركي من المحرّر مباشرةً.
+- ابدأ في `plan` بتقييم حجب الصوت المدمج في المحرّك. إذا احتجت إلى مسارات صوتية غير مباشرة، فادرس خيار [Vercidium Audio](../../skills/plan/SKILL.md).
+- أرفق بطلب `profile` تسجيلات أداء جُمعت في ظروف متطابقة لتحليل [Nanite](../../skills/unreal-standards/references/rendering-lighting.md) وLumen وMegaLights. قيّم تكلفة التصيير والمظهر كلًّا على حدة.
+- في `fix-bug`، افحص تغطية [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) على سطح Landscape وتحقّق بشكل مستقل من الأصل الذي تستخدمه وحدة أخذ العينات. ميّز النباتات الموضوعة يدويًا عن تلك التي ولّدها PCG، وراجع ربط [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) ومستوى التفاصيل (LOD).
+- قارن وزن طبقة الطلاء بقناع العشب، وتحقّق من المسافة التي يتوقف عندها تأثير الرياح عبر [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind).
+- استخدم [`editor-script`](../../skills/editor-script/SKILL.md) لمراجعة الترتيب المقترح لعُقد المادّة أو القيم البديلة للمعاملات القياسية فقط. لا يُعدّل الأمر المواد، وتتوقّف الدفعة بأكملها إذا بقيت أي معاينة غير محفوظة أو لم يُتحقّق منها.
+- اطلب من `review` فحص إعادة استخدام المجسّمات والنتائج القديمة والتصادم في [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md).
+- في UE 5.9، راجع الإضافات المفعّلة صراحةً فقط. تصنيف [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) هو Production، وتصنيف Mover وGameplayCameras وUnrealCanvas وInputToolset هو Experimental. تحقّق من توفّر كل إضافة وقت التشغيل من سجلات منفصلة.
+- استخدم `validate-content` لمراجعة روابط الحوارات والمهام و[StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) من السجلات. يفحص [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) قائمة تضم من 1 إلى 32 مسارًا معتمدًا لأصول Blueprint من دون تجميعها.
+- يستخدم `package-game` إعداد Development افتراضيًا. اطلب Win64 Shipping صراحةً وتحقّق من ملف بيانات بناء اللعبة (`receipt`). ثم تحقّق من بدء تشغيل اللعبة بشكل مستقل.
+- للتحقّق من اللعب الجماعي، أرفق سجلات ثلاث عمليات مستقلة، واحدة للخادم واثنتين لعميلين مختلفين، وحدّد منفذ اللعبة الذي ارتبط به الخادم فعليًا.
+
+راجع [نتائج التحقّق في Unreal](../../COMPATIBILITY.md#unreal-validation) و[حلّ مشكلة تعذّر قراءة مهارة مدرجة في Codex على Windows](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows).
 
 <a name="build"></a>
 
