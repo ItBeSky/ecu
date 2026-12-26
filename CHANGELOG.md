@@ -9,6 +9,8 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-26
+
 ### Added
 
 - Review material layout and instance override proposals from supplied records in `editor-script`. An unsaved or unverified preview blocks the entire batch.
@@ -437,7 +439,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.9.0
 [0.8.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.1
 [0.8.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.0
 [0.7.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.7.0
