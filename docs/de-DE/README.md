@@ -205,6 +205,27 @@ Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 | `/ecu:refactor <what>` | Strukturiert den Code in kleinen, getesteten Schritten um und bewahrt sein Verhalten. Verwendet bei Umbenennungen CoreRedirects. |
 | `/ecu:refactor-clean [scope]` | Findet ungenutzten Code und überflüssige Dateien, begründet die Auswahl und entfernt nur, was du freigibst. |
 
+### Mit Aufzeichnungen aus Unreal arbeiten
+
+Gib ECU die passenden Protokolle, Messdaten und Asset-Pfade und beschreibe, was du erwartet und was du beobachtet hast.
+
+- Nenne für den Import aus [Fab](../../skills/unreal-mcp/references/fab-install.md) nur Inhalte, die du besitzt oder die kostenlos sind. Bestätige Projekt und Format und gib die Vorschau vor dem Download frei. Prüfe den Import, sobald der Editor fertig ist. Gib das Speichern separat und nur für die einzeln benannten, neu importierten und noch ungespeicherten Pakete frei.
+- Vergleiche mit `fix-bug` die Kollisions- und Überlappungseinstellungen beider Komponenten in [Chaos](../../skills/unreal-standards/references/physics-collision.md). Prüfe vor einem Kartenwechsel die Zellen von [World Partition](../../skills/unreal-standards/references/world-partition.md), die Data Layers und die externen OFPA-Pakete.
+- Gleiche die Objektbindungen und Schnittzeitpunkte in [Sequencer](../../skills/unreal-standards/references/sequencer.md) mit der Ausgabe von Movie Render Graph ab.
+- Vergleiche nach dem Respawn mit `trace-gameplay-ui` die Eingabeweiterleitung in [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) und die MVVM-Abonnements.
+- Prüfe mit `plan` zuerst die integrierte Audio-Okklusion. Für indirekte Schallwege kommt optional [Vercidium Audio](../../skills/plan/SKILL.md) infrage.
+- Lass `trace-animation` [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) und Control Rig ausschließlich anhand deiner Aufzeichnungen prüfen. Lies das Rig nicht im laufenden Editor aus.
+- Nutze für `profile` Aufzeichnungen von [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen und MegaLights unter gleichen Bedingungen. Beurteile Rechenaufwand und Bildqualität getrennt.
+- Prüfe mit `fix-bug` bei Landscape die [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass)-Abdeckung und welche RVT der Sampler liest. Unterscheide von Hand platzierte Vegetation von PCG-Ergebnissen. Kontrolliere bei [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) die Bindung ans Mesh und die Detailstufe (LOD).
+- Vergleiche die Malgewichte mit der Grasmaske. Prüfe bei Wind, ab welcher Entfernung [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind) abgeschaltet wird.
+- Lass [`editor-script`](../../skills/editor-script/SKILL.md) nur vorgeschlagene Anordnungen im Materialgraphen oder Überschreibungen skalarer Parameter prüfen. Eine ungespeicherte oder ungeprüfte Vorschau blockiert den gesamten Stapel. Materialien bleiben unverändert.
+- Prüfe mit `review` bei [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md) die Wiederverwendung von Meshes, veraltete Ergebnisse und die Kollision.
+- Berücksichtige in UE 5.9 nur ausdrücklich aktivierte Plugins. [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) ist als Production eingestuft, Mover, GameplayCameras, UnrealCanvas und InputToolset als Experimental. Prüfe die Verfügbarkeit zur Laufzeit separat.
+- Prüfe mit `validate-content` anhand der Aufzeichnungen die Verknüpfungen in Dialogen, Quests und [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references). [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) prüft eine Liste mit 1 bis 32 freigegebenen Blueprint-Pfaden, ohne zu kompilieren.
+- `package-game` verwendet standardmäßig `Development`. Fordere `Win64 Shipping` ausdrücklich an. Prüfe den Build-Nachweis des Spiels (`.target`) und den Spielstart getrennt. Dokumentiere im Mehrspielermodus die drei getrennten Prozesse für den Server und die beiden Clients sowie den tatsächlich gebundenen Spielport.
+
+[Validierung in Unreal](../../COMPATIBILITY.md#unreal-validation) · [Wenn Codex unter Windows einen Skill anzeigt, aber nicht lesen kann](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)
+
 <a name="build"></a>
 
 ## Projekt oder Plugin kompilieren
