@@ -205,6 +205,27 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:refactor <what>` | 分步重構，每一步都執行測試，確保行為不變。重新命名時使用 CoreRedirects。 |
 | `/ecu:refactor-clean [scope]` | 找出未使用的程式碼和殘留檔案，列出依據，只移除你核准的項目。 |
 
+### 用 Unreal 紀錄釐清問題
+
+請附上相關的記錄檔、資產路徑或擷取資料，並說明問題發生的時間及當時的操作。
+
+- 從 [Fab](../../skills/unreal-mcp/references/fab-install.md) 匯入時，只能指定你已擁有或可免費取得的內容。確認目標專案和格式，核准預覽後再下載。編輯器完成匯入後，請先核對結果，再核對這次匯入所建立且尚未儲存的套件，另行核准只儲存清單中的套件，避免全部儲存。
+- 用 `fix-bug` 比對兩個元件的 [Chaos](../../skills/unreal-standards/references/physics-collision.md) 碰撞回應與重疊事件設定。切換地圖前，先核對 [World Partition](../../skills/unreal-standards/references/world-partition.md) 網格單元、Data Layers 和 OFPA 外部 Actor 套件。
+- 釐清 Landscape 問題時，用 `fix-bug` 分別檢查 [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) 的涵蓋範圍和取樣器實際參照的資產。區分手動放置與 PCG 產生的植被，並核對 [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) 綁定和目前的 LOD。
+- 比對繪製圖層的權重和草地遮罩。若植被不再隨風擺動，請檢查停用 [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind) 的距離。
+- 用 `fix-bug` 將 [Sequencer](../../skills/unreal-standards/references/sequencer.md) 的物件綁定與鏡頭切換時機逐格對照 Movie Render Graph 的輸出。角色重生後，用 `trace-gameplay-ui` 比對 [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) 輸入傳遞路徑與 MVVM 訂閱紀錄。
+- `trace-animation` 僅依據你提供的紀錄檢查 [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) 和 Control Rig，不會從執行中的編輯器讀取 Rig 資料。
+- 用 `plan` 規劃音效時，先評估引擎內建的聲音遮蔽功能。若需模擬間接傳播路徑，可再評估 [Vercidium Audio](../../skills/plan/SKILL.md)。
+- 請提供在相同條件下擷取的資料，讓 `profile` 分別評估 [Nanite](../../skills/unreal-standards/references/rendering-lighting.md)、Lumen 和 MegaLights 的算繪成本與畫面效果。
+- 對於材質，[`editor-script`](../../skills/editor-script/SKILL.md) 僅檢視提議的節點配置或純量參數覆寫值，不會寫入材質。只要有一項預覽尚未儲存或未經驗證，整批作業就會停止。
+- 用 `review` 檢查 [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md) 如何重複使用網格、有無採用過期結果，以及碰撞設定是否正確。
+- 只檢查明確啟用的外掛程式。UE 5.9 將 [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) 標為 Production，將 Mover、GameplayCameras、UnrealCanvas 和 InputToolset 標為 Experimental。執行階段能否使用須另行確認。
+- 用 `validate-content` 依據紀錄核對對話、任務與 [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) 中的參照。用 [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) 檢查包含 1–32 筆已核准路徑的藍圖清單，無須編譯。
+- `package-game` 預設使用 Development。若需要 `Win64 Shipping`，請明確指定。請核對本次 Game 目標的建置回執，另行檢查遊戲啟動紀錄。
+- 驗證多人遊戲時，請提供一個伺服器處理序與兩個用戶端處理序各自的紀錄，以及伺服器實際繫結的遊戲連接埠。
+
+請參閱 [Unreal 驗證範圍](../../COMPATIBILITY.md#unreal-validation)和 [Windows 上 Codex 能列出技能卻無法讀取時的排解方式](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows)。
+
 <a name="build"></a>
 
 ## 建置專案或外掛程式

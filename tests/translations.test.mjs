@@ -146,3 +146,24 @@ for (const file of pages.slice(1)) {
     }
   });
 }
+
+test('localized workflows cover Unreal diagnostics, explicit Shipping and the verification guides', () => {
+  const topics = [
+    '../../skills/unreal-mcp/references/fab-install.md',
+    'Chaos', 'World Partition', 'Data Layers', 'OFPA', 'Sequencer', 'Movie Render Graph',
+    'CommonUI', 'MVVM', 'Vercidium Audio', 'IK Retargeter', 'Control Rig', 'Nanite', 'Lumen',
+    'MegaLights', 'Landscape', 'RVT', 'PCG', 'WPO', 'Groom', 'editor-script', 'Geometry Scripting',
+    'Mutable', 'Mover', 'GameplayCameras', 'UnrealCanvas', 'InputToolset',
+    'StateTree', 'check-evidence.mjs', 'Win64 Shipping',
+    '../../COMPATIBILITY.md#unreal-validation',
+    '../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows',
+  ];
+  const missing = [];
+  for (const file of pages.slice(1)) {
+    const workflows = read(file).split('<a name="workflows"></a>')[1].split('<a name="build"></a>')[0];
+    const guidance = workflows.split('\n### ').slice(1).join('\n');
+    const gaps = topics.filter((topic) => !guidance.includes(topic));
+    if (gaps.length) missing.push({ file, gaps });
+  }
+  assert.deepEqual(missing, []);
+});

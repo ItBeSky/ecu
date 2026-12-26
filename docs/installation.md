@@ -140,6 +140,26 @@ For [Fab comparisons](../skills/fab/SKILL.md), check that `/Skills/Project/ECU/e
 
 For [approved Fab content imports](../skills/unreal-mcp/references/fab-install.md), also check for `fab-install.md` beside `fab.md`. The editor must expose the native installation tool with write access. A successful offline check establishes file availability only.
 
+### Check a diagnostic guide
+
+A command can appear in the client while its guide is missing or comes from an older copy. In the Unreal project layout, match the entry under `Skills/ECU/ecu-<command>/SKILL.md` to the files below under `Skills/ECU/ecu-unreal-standards/references/`. Other clients use the same guide names under their own standards folder. Check only the guide your question needs.
+
+| For this question | Entry | Guide |
+| --- | --- | --- |
+| Collision or a missing overlap | `fix-bug` | `physics-collision.md` |
+| Actor visibility or external packages | `diagnose-missing-assets` | `world-partition.md` |
+| Camera cuts or Movie Render Graph | `fix-bug` | `sequencer.md` |
+| Retargeting or Control Rig | `trace-animation` | `animation-rigging.md` |
+| Lighting changes and GPU cost | `profile` | `rendering-lighting.md` |
+| Landscape, foliage or Groom binding | `fix-bug` | `landscape-foliage.md` |
+| Material layout or override proposal | `editor-script` | `materials.md` |
+| Geometry Scripting | `review` | `geometry-script.md` |
+| UE 5.9 plugin opt-ins | `review` | `opt-in-plugins.md` |
+
+These reviews use the records you provide. If access fails, [identify the active installation](troubleshooting.md#find-the-copy-a-client-might-be-using) before trying again. For an Unreal project, substitute the entry name above for `fab` in the focused Doctor command. Keep the current sandbox settings if [a Windows read fails](troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows).
+
+### Check or update the whole project bundle
+
 ```sh
 node cli/ecu.mjs doctor --unreal --project "path/to/project" --offline
 node cli/ecu.mjs status --unreal --project "path/to/project" --offline

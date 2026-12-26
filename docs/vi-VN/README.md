@@ -205,6 +205,27 @@ Bảng dưới đây liệt kê 42 quy trình theo cú pháp Claude Code. Thay `
 | `/ecu:refactor <what>` | Tổ chức lại mã mà vẫn giữ nguyên hành vi |
 | `/ecu:refactor-clean [scope]` | Chỉ xóa mã đã xác nhận là không dùng sau khi được phê duyệt |
 
+### Dùng bản ghi từ Unreal để chẩn đoán sự cố
+
+Hãy cho biết thời điểm xảy ra sự cố, thao tác bạn đang thực hiện và gửi kèm nhật ký, đường dẫn tài nguyên hoặc dữ liệu đo liên quan.
+
+- Khi nhập từ [Fab](../../skills/unreal-mcp/references/fab-install.md), hãy nêu rõ tên nội dung bạn đã sở hữu hoặc có thể lấy miễn phí. Chỉ tải xuống sau khi xác nhận dự án đích, định dạng và phê duyệt bản xem trước. Khi trình biên tập nhập xong, hãy kiểm tra kết quả và xác định các gói mới tạo trong lần nhập này mà bạn chưa lưu, rồi phê duyệt riêng danh sách này. Không dùng lệnh lưu tất cả.
+- Dùng `fix-bug` để so sánh thiết lập phản hồi va chạm và sự kiện chồng lấn của [Chaos](../../skills/unreal-standards/references/physics-collision.md) trên cả hai thành phần. Trước khi chuyển bản đồ, hãy kiểm tra các ô [World Partition](../../skills/unreal-standards/references/world-partition.md), Data Layers và các gói Actor bên ngoài theo cơ chế OFPA.
+- Khi chẩn đoán Landscape bằng `fix-bug`, hãy kiểm tra riêng vùng phủ của [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) và tài nguyên mà bộ lấy mẫu thực sự tham chiếu. Phân biệt cây cối đặt thủ công với cây cối do PCG tạo ra, đồng thời kiểm tra liên kết [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) và LOD đang dùng.
+- Đối chiếu trọng số của lớp đã tô với mặt nạ cỏ. Nếu cây không còn lay động theo gió, hãy kiểm tra khoảng cách tắt [WPO](../../skills/unreal-standards/references/landscape-foliage.md#surviving-instances-and-wind).
+- Dùng `fix-bug` để đối chiếu các đối tượng được liên kết và thời điểm chuyển góc máy trong [Sequencer](../../skills/unreal-standards/references/sequencer.md) với đầu ra của Movie Render Graph. Sau khi nhân vật hồi sinh, dùng `trace-gameplay-ui` để kiểm tra đường đi của dữ liệu đầu vào trong [CommonUI](../../skills/unreal-standards/references/gameplay-ui.md) và các đăng ký nhận thông báo trong MVVM.
+- `trace-animation` chỉ kiểm tra [IK Retargeter](../../skills/unreal-standards/references/animation-rigging.md) và Control Rig dựa trên bản ghi bạn cung cấp, không đọc trực tiếp dữ liệu rig trong trình biên tập đang chạy.
+- Khi thiết kế âm thanh bằng `plan`, hãy đánh giá tính năng mô phỏng vật cản âm thanh có sẵn của Unreal trước. Nếu cần mô phỏng đường truyền âm gián tiếp, bạn có thể xem xét thêm [Vercidium Audio](../../skills/plan/SKILL.md).
+- Cung cấp cho `profile` dữ liệu thu được trong cùng điều kiện để đánh giá riêng chi phí kết xuất và hiệu ứng hình ảnh của [Nanite](../../skills/unreal-standards/references/rendering-lighting.md), Lumen và MegaLights.
+- Với vật liệu, [`editor-script`](../../skills/editor-script/SKILL.md) chỉ rà soát đề xuất bố trí nút hoặc ghi đè tham số vô hướng, không ghi thay đổi vào vật liệu. Chỉ cần một bản xem trước chưa lưu hoặc chưa xác minh là cả lô sẽ dừng.
+- Dùng `review` để kiểm tra cách tái sử dụng lưới, việc dùng kết quả đã lỗi thời và thiết lập va chạm trong [Geometry Scripting](../../skills/unreal-standards/references/geometry-script.md).
+- Chỉ xem xét những plugin được bật rõ ràng trong cấu hình. UE 5.9 xếp [Mutable](../../skills/unreal-standards/references/opt-in-plugins.md) vào nhóm Production, còn Mover, GameplayCameras, UnrealCanvas và InputToolset thuộc nhóm Experimental. Hãy xác minh riêng khả năng sử dụng khi chạy.
+- Dùng `validate-content` để kiểm tra các liên kết trong hội thoại, nhiệm vụ và [StateTree](../../skills/unreal-standards/references/build-and-test.md#cross-asset-references) dựa trên bản ghi. [`check-evidence.mjs`](../../skills/unreal-standards/references/blueprints.md#review-a-headless-compile) kiểm tra danh sách Blueprint gồm 1–32 đường dẫn đã được phê duyệt mà không cần biên dịch.
+- `package-game` mặc định dùng cấu hình Development. Nếu cần `Win64 Shipping`, hãy yêu cầu rõ cấu hình này. Kiểm tra riêng tệp biên nhận của đích Game trong lần biên dịch đó và nhật ký khởi động trò chơi.
+- Để xác minh chế độ nhiều người chơi, hãy cung cấp nhật ký riêng của một tiến trình máy chủ và hai tiến trình máy khách độc lập, kèm số cổng trò chơi mà máy chủ thực sự đã liên kết.
+
+Xem thêm [phạm vi xác minh trong Unreal](../../COMPATIBILITY.md#unreal-validation) và [cách xử lý khi Codex liệt kê được kỹ năng nhưng không đọc được trên Windows](../troubleshooting.md#codex-lists-a-skill-but-cannot-read-it-on-windows).
+
 <a name="build"></a>
 
 ## Biên dịch dự án hoặc plugin

@@ -83,6 +83,8 @@ Run `node cli/ecu.mjs doctor --unreal --project "path/to/project" --skill review
 
 Match the actor and map in both records. A dirty flag alone cannot identify the changed property. If the affected packages are unknown or the proposed load cannot explicitly fail on unsaved changes, keep the switch pending. Reloading the same map can lose work. Never reload it to obtain a comparison.
 
+For World Partition, match the actor GUID and external package to the same editor snapshot. A hidden Data Layer or unloaded cell can leave a valid file on disk. Check saved state and source control submission separately before deciding whether a map switch is safe.
+
 ## An ability is listed but activation is unclear
 
 For project skills, run `node cli/ecu.mjs doctor --unreal --project "path/to/project" --skill trace-ability --offline`. For other clients, [check the active copy](#find-the-copy-a-client-might-be-using). If the [ability guide](../skills/unreal-standards/references/gameplay-abilities.md) or a required [tag guide](../skills/unreal-standards/references/gameplay-tags.md) is unavailable, report the gap and stop with the supplied records.
@@ -97,6 +99,8 @@ Compare the playback receiver with the animation instance driving the visible me
 
 The skill stops before editor discovery. A UE 5.9 graph read can create temporary nodes and restore the dirty flag afterward, even for an already loaded asset. Use existing screenshots, exports or logs. Do not trigger a new export to fill the gap.
 
+For an IK Rig or Control Rig question, supply the chain endpoints, mapping and pose records you already have. In a [UE 5.9 check](../COMPATIBILITY.md#unreal-validation), reading a bone attached a controller to the loaded rig even though the package stayed clean. Keep diagnosis offline.
+
 ## Material inspection is missing or stops early
 
 Ask for [material inspection](../skills/inspect-material-shaders/SKILL.md) explicitly. Use `$ecu:inspect-material-shaders` for the Codex plugin or `$ecu-inspect-material-shaders` for shared portable skills. The [optional safety instruction](installation.md#optional-material-safety-instruction) guides the agent before selection and leaves this command manual.
@@ -105,11 +109,15 @@ For project skills, check the installation separately with `node cli/ecu.mjs doc
 
 If the guide is available but the answer is inconclusive, supply the smallest existing record that distinguishes the possibilities. For a brightness mismatch, match the parameter write to the instance bound to the visible slot in that frame. For an unsaved preview, a clean package cannot establish which pins are connected. Leave the preview intact.
 
+For a material layout or scalar override request, `editor-script` returns a proposal only. An unsaved preview or an unknown preview state blocks the entire batch, including an override on a different target. Leave pending work intact. A future review needs fresh records for every affected preview.
+
 ## A gameplay UI trace stops at an unknown step
 
 For project skills, run `node cli/ecu.mjs doctor --unreal --project "path/to/project" --skill trace-gameplay-ui --offline`. For other clients, [check the active copy](#find-the-copy-a-client-might-be-using). If the [guide](../skills/unreal-standards/references/gameplay-ui.md) is missing, use only supplied records.
 
 Match the player, widget instance and time. If focus is known but the recipient is unclear, look for an existing dispatch record for that press. A replay cannot reconstruct it. For a wrong value, check which instance last wrote the field.
+
+After respawn, compare the MVVM subscription at the time of the event with the source that sent it. An equal-value setter can return silently while a separate broadcast remains possible. The displayed number alone cannot identify the last writer. For CommonUI, compare the requested mode with the router's applied mode. A missing router log leaves the applied mode unknown.
 
 During Play In Editor (PIE), UE 5.9 can log play-mode errors while `AssetToolset.IsDirty` returns `false`. Leave package state unknown. Use existing checks from outside play when available. Never stop play to check.
 
@@ -122,9 +130,17 @@ For an explicit import request, check for [the installation guide](../skills/unr
 - **Download reported but content missing.** A file choice starts no transfer. An editor handoff leaves completion pending. An existing transfer needs no second request. Check the matching import result, asset path and class. For content already in the project, use [local asset diagnosis](#a-missing-asset-diagnosis-stops-early).
 - **Import finished but no files appeared in Content.** UE 5.9 folder searches can miss unsaved packages. Copies in `Saved/Autosaves` are for recovery. Ask ECU to verify the approved import against the log and exact package paths. Review the list of new unsaved packages before approving a separate save. Avoid downloading the item again.
 
+## A package or multiplayer run has incomplete evidence
+
+For an explicitly requested [Win64 Shipping build](../skills/unreal-standards/references/build-and-test.md#verify-win64-shipping), follow the Game receipt through staging to the archived game binary. The launcher at the archive root can be a different executable. If the binary is stale or its identity is uncertain, stop before launch. An exit code alone leaves map startup unverified.
+
+For [multiplayer](../skills/unreal-standards/references/networking.md#multiplayer-evidence), match the server and both clients by run, process and game port. A process starting does not establish that the server was listening. Keep missing joins or replication results open. Never close a shared editor to recover a timed-out check.
+
 ## Enhanced Input errors at startup
 
 On UE 5.9, a packaged game can load its intended map and still log `Null player input` when refreshing input modes. Check the class of the local controller's player input in the failing build. A legacy object can exist while the Enhanced Input subsystem reports no compatible input. Compare the controller override and packaged default with the intended input system. See [startup diagnosis](../skills/unreal-standards/references/enhanced-input.md#diagnose-startup-errors).
+
+When reviewing plugin readiness, separate changes at startup from later tool lookups. One UE 5.9 editor startup created `Config/DefaultInput.ini` before the lookup began. Use existing initialization logs and file comparisons. A registered tool alone cannot prove that a session preserved project files or that a client may invoke it.
 
 ## Portable skills missing or listed twice
 

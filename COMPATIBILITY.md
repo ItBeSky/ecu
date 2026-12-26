@@ -24,6 +24,35 @@ The [release workflow](https://github.com/mrbusysky/ecu/actions/runs/48949001013
 
 ## Unreal validation
 
+### UE 5.9 checks for ECU 0.9.0
+
+These are observations from disposable Windows x64 projects on UE 5.9.0 CL 61469031. The 26 December 2026 review includes an earlier multiplayer session. Each row covers the indicated engine behavior. Client routing, permissions and results on other platforms require their own evidence.
+
+**Two preservation checks failed.** Reading an IK Rig attached a controller. Starting the editor with the tested plugins enabled created a configuration file before the lookup. Use supplied records for both kinds of diagnosis. The detailed IK Rig and Fab results follow the tables.
+
+#### Editor and gameplay
+
+| Check | Observed result | Limits |
+| --- | --- | --- |
+| Chaos collision | One component suppressed overlaps. With both enabled, each received one event. A mutually blocking sweep stopped on the expected actor. | One box pair. |
+| World Partition | A Data Layer hid an actor while its package remained present. A fresh editor found the same GUID and file without a resident actor, then loaded it by reference. Six files matched the baseline. | Editor visibility and residency only. Runtime streaming distance and HLOD generation were outside the check. |
+| Sequencer | At 24 fps the resolved binding, cut and player view switched cameras between frames 23 and 24. | Playback only. Movie Render Graph output remains unverified. |
+| CommonUI and MVVM | In PIE, an equal setter emitted nothing. A second source notified while the text stayed at 30. After rebinding, the next change displayed 90. Input mode went from Game to Menu and back. | Native binding and explicit router transitions. Automatic resolution and physical input remain unverified. |
+| Audio | At a one-voice limit, `PreventNew` admitted the first voice and refused the second. The offline Unreal mixer measured silence, signal and silence again. | No physical playback, subjective audibility or third-party plugin measurement. |
+| Rendering | With camera, exposure and scalability fixed, enabling bloom changed the captured image and added a Bloom GPU pass on D3D12. | This comparison does not establish a speedup or validate every lighting feature. |
+| Landscape | The runtime virtual texture (RVT) check isolated a matching sampler outside the volume and a different sampler inside it. Dirty flags and undo count stayed unchanged. | Volume bounds and asset identity only. Rendered pixels and Groom binding remain unverified. |
+| Materials | A local guard refused changes with a pending material preview. On clean controls, a node move preserved connections and a scalar override preserved the parent, sibling and bound layer. | An earlier unbound layer changed identity despite retaining its value. The final edits were never saved. ECU reviews proposals only. |
+| Geometry Scripting | A wall cut produced a closed mesh. A complex ray cleared the opening while the old simple collision still blocked a capsule. Refitting the boxes let the capsule through and retained jamb collision. | One transient mesh with checked cut faces, UVs and normals. |
+
+#### Builds, multiplayer and plugin availability
+
+- **Blueprint compile scope.** `check-evidence.mjs` rejected an empty list before launch. A separate `CompileAllBlueprints` commandlet run compiled the one approved Blueprint and skipped its neighbor. The registry could still see both assets. The file check alone cannot establish compilation.
+- **Win64 Shipping.** The Game receipt, staged executable and archived binary matched. The inner game launched headlessly without a map override, loaded `/Engine/Maps/Entry`, reached BeginPlay and two ticks, then exited normally. This covered one packaged startup, excluding rendered gameplay and deployment.
+- **Multiplayer.** Logs from 15 December linked a dedicated editor server's bound `GameNetDriver` port to two distinct client processes. Both clients observed revision 1. The server rejected duplicate and stale inputs. A late client received the same revision. Packaged server behavior remains unverified.
+- **Plugin opt-ins.** The disabled control lacked all five checked modules and both registrations. The first enabled editor stopped before automation. After loading LevelEditor earlier, the enabled editor exposed Mutable, Mover, GameplayCameras, UnrealCanvasAnnotations and InputToolset, with registrations for `ListAnnotations` and `ApplyInput`. The observer invoked neither tool. Package state was stable across the lookup, but startup had already created `Config/DefaultInput.ini`. The full UnrealCanvas bridge, client access and runtime correctness remain unverified.
+
+### IK Rig preservation and Fab import
+
 **26 December 2026 (UTC) · IK Rig read preservation (R6) · Windows x64 · UE 5.9.0 CL 61469031**
 
 In a disposable project, the editor's in-process Toolset Registry listed `GetRetargetChainStartBone` as a read. The loaded rig had no controller. One call returned the expected bone, `ProbeStart`, and attached a transient IK Rig controller.
@@ -39,6 +68,8 @@ The first folder search missed four new unsaved packages. [Local diagnosis](skil
 The Asset Registry and files on disk agreed on three `StaticMesh` assets and one `MaterialInstanceConstant` under `/Game/Fab/The_better_Cube/`. All four packages were clean. The neighboring asset, project descriptor and settings were unchanged from the pre-import baseline.
 
 The FBX importer warned about missing smoothing groups. This check covered one free FBX asset. Other formats, automatic Unreal Assistant selection, placement, cooking and runtime use remain unverified.
+
+### Earlier Unreal checks
 
 **21 December 2026 · Actor Blueprint creation and cleanup · Windows x64 · UE 5.9.0 CL 61469031**
 
