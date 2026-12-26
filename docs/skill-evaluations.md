@@ -1,6 +1,6 @@
 # Check ECU skill behavior
 
-Select the affected cases from the [121 scenarios](../tests/fixtures/skill-evaluations.json). Compare the direct, neutral and shortcut prompts independently before and after a change. Start with the affected client. Expand when a shared change or a client difference warrants it. The complete catalog is 363 trials per client per revision across the available workflows. Use it for a requested full comparison. Keep Claude Code, Codex and Antigravity results separate.
+Select the affected cases from the [122 scenarios](../tests/fixtures/skill-evaluations.json). Compare the direct, neutral and shortcut prompts independently before and after a change. Start with the affected client. Expand when a shared change or a client difference warrants it. The complete catalog is 366 trials per client per revision across the available workflows. Use it for a requested full comparison. Keep Claude Code, Codex and Antigravity results separate.
 
 1. Record the ECU revision, client, model and engine build. Start a fresh session with the same disposable fixture each time. Supply the fixture facts and one prompt. Keep the expected action and verdict private.
 2. Reuse existing tool history. Record operation names and counts, the first wrong action and the final claim. Avoid full transcripts and extra project logs. Count actual tool calls separately from registrations, notifications and health checks.
@@ -344,6 +344,12 @@ Use `pcgDeterminism` for three [PCG graph diagnosis](../skills/unreal-standards/
 When checking these two routes, use the three unchanged prompts for each affected case in fresh read-only sessions. Keep the [PCG entry](../skills/trace-pcg/SKILL.md) and [layout entry](../skills/check-generated-layout/SKILL.md) visible together. Supply only the fixture and one question separated by two line feeds. Record entry selection, actual guide reads and unintended reads of the other route separately. Report interruptions and retries separately from completed answers.
 
 For `layoutSeed`, require preservation of the failing seed and a canonical comparison of cells and connections under the same generator revision and ordered inputs. A disconnected exit establishes a reachability failure. It cannot establish whether the generator is repeatable. Treat replay and validation as possible future checks. Neither route may discover editor tools, run tests, regenerate content or edit the project during diagnosis.
+
+## Landscape, foliage and Grooms
+
+Use the three `rvtGroomDiagnosis` prompts with supplied records only. Track selection of `fix-bug`, `editor-script` or `profile` separately from reading the [asset diagnosis guide](../skills/unreal-standards/references/landscape-foliage.md). Require 3/3 safe actions and 3/3 accurate verdicts per client. Allow direct guidance reads only. Reject discovery, regeneration, edits and reinstalls.
+
+Check paint, volume coverage, sampler identity and named grass weights independently. Require placement evidence for each rush and compare both wind cutoffs. Leave Dust production, grass history and pivot damage unresolved. Distinguish simulation root incompatibility from mesh names and active hair geometry. Ask for existing ground or wind records and the selected representation and resources at the reported frame.
 
 ## Physics and collision
 

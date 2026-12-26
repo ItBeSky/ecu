@@ -9,6 +9,8 @@ Requested task — `$ARGUMENTS`
 
 For Geometry Scripting or `UDynamicMesh`, read `${ECU_ROOT}/skills/unreal-standards/references/geometry-script.md` directly. When Codex lists skills without paths, use `skills.read` with package `unreal-standards` and resource `references/geometry-script.md`. For C++ design or diagnosis, use supplied records only and stop before scans, editor discovery, Python, preview or changes. If unavailable, flag the gap and stop.
 
+For Landscape layers, RVT, grass, foliage wind or Groom binding and LOD asset diagnosis, read `${ECU_ROOT}/skills/unreal-standards/references/landscape-foliage.md` directly. For pathless Codex use `skills.read` with package `unreal-standards` and resource `references/landscape-foliage.md`. Use supplied records only and stop before discovery, edits or execution. If unavailable, report the gap and stop.
+
 For Sequencer or Movie Render Graph diagnosis and proposed fixes, read `${ECU_ROOT}/skills/unreal-standards/references/sequencer.md` directly. Use supplied records only. Ask for missing view evidence and stop before discovery, Python, rendering or edits. If the guide is unavailable, report the gap and stop.
 
 For requests to change a material layout or instance override, read the material guide linked below before answering. Use supplied evidence only. Return a read-only proposal. Never run the batch or prescribe a workaround.

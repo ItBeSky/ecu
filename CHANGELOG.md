@@ -19,6 +19,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 - Verify an explicitly requested Win64 Shipping archive with `package-game`. Check the game receipt separately from the launcher and report missing startup evidence.
 - Check dedicated server and two-client runs against distinct processes and the bound game port. Keep shared editor sessions safe during timeout cleanup.
 - Review explicitly enabled UE 5.9 plugins from supplied records. Separate Mutable from Experimental plugins and identify which input paths a simulation can verify.
+- Diagnose Landscape paint, runtime virtual textures, grass, foliage wind and Groom binding issues from supplied records. Distinguish manual placements from PCG output and binding failures from visible hair loss.
 - Trace CommonUI input configuration and MVVM subscriptions across respawn with `trace-gameplay-ui`. Review existing widget binding reports alongside live source records.
 - Compare native Unreal occlusion with optional Vercidium Audio for material transmission and indirect sound paths in `plan`. Native-only projects keep a native approach.
 - Trace IK Retargeter chains, root motion and Control Rig output from supplied records with `trace-animation` or `fix-bug`. Check whether Experimental UAF integrations ran before attributing a pose change to them.
