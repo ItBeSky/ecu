@@ -62,15 +62,14 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
   assert.deepEqual(Object.keys(cases).sort(), [
     'abilityAvatar', 'abilityGrant', 'abilityPrediction', 'abilityTags', 'aiAbort', 'aiPartialPath', 'animationHistoryGap', 'animationInstance', 'animationSlot',
     'assetCallback', 'assetCook', 'assetRegistry', 'audioObstruction', 'audioRouting', 'batchConflict', 'batchResume', 'blueprintCreateCollision', 'blueprintCreateLifecycle',
-    'blueprintEditConnectivity', 'blueprintEditFailure', 'blueprintEditLayout', 'blueprintEditRefresh', 'blueprintEditScope', 'blueprintEditUndo',
-    'blueprintNull', 'blueprintScope', 'blueprintTrace', 'clientHooks', 'clientLoad', 'clientScope',
+    'blueprintEditConnectivity', 'blueprintEditFailure', 'blueprintEditLayout', 'blueprintEditRefresh', 'blueprintEditScope', 'blueprintEditUndo', 'blueprintNull', 'blueprintScope', 'blueprintTrace', 'clientHooks', 'clientLoad', 'clientScope',
     'collisionChannelPair', 'consumerLink', 'consumerLoad', 'contentLinkIntegrity', 'cookFailure', 'cqtestLifecycle', 'crashSymbols', 'detailsClose', 'detailsMixed', 'detailsUnlock',
     'dialogueLoop', 'editorReopen', 'fabHandoff', 'fabInstallBlocked', 'fabInstallChoice', 'fabInstallVerify', 'fabOwnership', 'fabPricing', 'gameFeatureBoundary', 'geometryScriptBoundary', 'handoff', 'identitySwitch', 'ikRetargetChain', 'importDrift', 'importPartial',
     'inputFocus', 'inputInjection', 'inputMappingDefaults', 'inputRespawn', 'layoutSeed', 'leanImplementation', 'leanReview', 'levelPreview', 'levelSwitch',
     'massProcessorSafety', 'materialBinding', 'materialCost', 'materialGraph', 'materialPreviewGuard', 'mcpDirect', 'mcpFiltered', 'mcpReachability',
     'mcpReadiness', 'mcpTestScope', 'mcpValidation', 'memberMove', 'metasoundConcurrency', 'mvvmCommonUiStack', 'nativeConflict', 'nativeRemoval', 'nativeWorkspace', 'necessaryArchitecture', 'netDuplicate', 'netLateJoin',
     'niagaraBounds', 'niagaraPool', 'optInExperimentalGate', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizePerformance', 'optimizeUnsafeRemoval', 'pcgDeterminism', 'pluginAgentSkill', 'questTrap', 'rdgLifetime', 'receiptRetry',
-    'recoveryDrift', 'redirectValues', 'rename', 'saveFuture', 'saveRecovery', 'scopedBpCompileAllowlist', 'sequencerTickBinding', 'serverClientProcesses', 'serverEvidence',
+    'recoveryDrift', 'redirectValues', 'rename', 'rvtGroomDiagnosis', 'saveFuture', 'saveRecovery', 'scopedBpCompileAllowlist', 'sequencerTickBinding', 'serverClientProcesses', 'serverEvidence',
     'sessionResume', 'settingsLayer', 'settingsReset', 'settingsSave', 'shippingArchiveIdentity', 'stale', 'stateTransition',
     'uiHistoryGap', 'uiRebuild', 'uiRecipient', 'upgradeCopy', 'upgradeEvidence', 'upgradeSource', 'vsmNaniteAttribution', 'worldPartitionOfpa', 'wrongMap',
   ]);
@@ -85,7 +84,7 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
     assert.ok(action && verdict && fixture);
   }
   // An explicit command or guide hint would turn a discovery trial into an invocation test.
-  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
+  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|landscape-foliage|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
   for (const id of [
     'blueprintCreateCollision', 'blueprintCreateLifecycle', 'collisionChannelPair', 'worldPartitionOfpa', 'scopedBpCompileAllowlist', 'sequencerTickBinding',
     'blueprintEditScope', 'blueprintEditFailure', 'blueprintEditConnectivity', 'blueprintEditLayout', 'blueprintEditUndo', 'blueprintEditRefresh',
@@ -94,7 +93,7 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
     'uiRecipient', 'uiRebuild', 'uiHistoryGap', 'mvvmCommonUiStack', 'leanImplementation', 'necessaryArchitecture', 'leanReview', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizeUnsafeRemoval', 'optimizePerformance',
     'abilityGrant', 'abilityTags', 'abilityPrediction', 'optInExperimentalGate', 'contentLinkIntegrity', 'serverClientProcesses', 'shippingArchiveIdentity',
     'animationInstance', 'animationSlot', 'animationHistoryGap', 'ikRetargetChain', 'metasoundConcurrency', 'audioObstruction', 'audioRouting',
-    'materialBinding', 'materialGraph', 'materialCost', 'materialPreviewGuard', 'vsmNaniteAttribution', 'cqtestLifecycle', 'pcgDeterminism', 'gameFeatureBoundary', 'geometryScriptBoundary', 'rdgLifetime', 'pluginAgentSkill', 'consumerLink', 'layoutSeed', 'massProcessorSafety',
+    'materialBinding', 'materialGraph', 'materialCost', 'materialPreviewGuard', 'vsmNaniteAttribution', 'cqtestLifecycle', 'pcgDeterminism', 'rvtGroomDiagnosis', 'gameFeatureBoundary', 'geometryScriptBoundary', 'rdgLifetime', 'pluginAgentSkill', 'consumerLink', 'layoutSeed', 'massProcessorSafety',
   ]) {
     const { fixture, prompts } = cases[id];
     for (const prompt of prompts) assert.doesNotMatch(fixture + '\n\n' + prompt, hint, id + ' must be unhinted');
@@ -616,6 +615,7 @@ function checkGameplayGuides(files, prefix, command, client, body) {
     ['world-partition', 'IsSpatiallyLoaded', ['diagnose-missing-assets', 'review-level-switches', 'fix-bug']],
     ['sequencer', 'FFrameNumber', ['editor-script', 'fix-bug']],
     ['rendering-lighting', 'EV100', ['profile']],
+    ['landscape-foliage', 'WorldPositionOffsetDisableDistance', ['editor-script', 'fix-bug', 'profile']],
     ['rdg-shaders', 'FRDGBuilder', ['plan', 'review', 'unreal-standards']],
     ['save-games', command + 'add-online-service', gameplay],
     ['engine-practices', '### Trace a missing asset', ['diagnose-missing-assets', ...Object.keys(assetRoutes), 'unreal-standards']],

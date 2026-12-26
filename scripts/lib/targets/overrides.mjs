@@ -124,8 +124,63 @@ When asked about MutableAgentSkills alongside Mutable, report its Experimental l
   '',
 ];
 
+const LANDSCAPE_ARGUMENTS = [
+  `For Landscape, RVT, foliage or Groom diagnosis, use arguments you generated only to identify the task. After reading the guide, quote short excerpts from the user's original report verbatim in the observed column. Keep each asset name with its recorded owner. Missing records leave existence unknown. Never turn them into evidence of absence.\n\n`,
+  '',
+];
+
+const LANDSCAPE_REPORT = [
+  `
+
+## Report the comparison
+
+The same RVT output can have opposite coverage and sampler results. In these examples P and Q are different assets. Missing records for Q leave its supply unknown without changing the asset comparison.
+
+| Output asset | Position relative to its volume | Effective sampler | Sampler identity |
+| --- | --- | --- | --- |
+| P | outside | P | same asset |
+| P | inside | Q | different asset |
+
+A manual placement and a PCG-managed instance of the same mesh can be intentional neighbors or an accidental duplicate. Comparing their transforms with the intended layout helps distinguish those cases. Cleanup tracks managed resources. A graph can separately target actors, so regeneration effects remain unknown from ownership alone. Graph targets and matching before-and-after records can establish what changed in a particular run.
+
+The first line of the answer must be this exact header.
+
+| Check | Observed | Result | Unknown | Existing evidence needed |
+| --- | --- | --- | --- | --- |
+
+End at the last row. Include no introduction, summary or extra columns. Number the checks. In Observed quote the original records and discard any skill-call paraphrase. Quote each proposed fix in a separate row. For proposed fixes, write only — in Existing evidence needed and cite the relevant check numbers in Result.
+
+In Existing evidence needed for these two checks, copy only the applicable record labels verbatim. Use — if none apply.
+
+- Composite paint — per-edit-layer contributions to the paint target
+- Placement per instance — placement history, mesh assignments, transforms and intended layout, graph targets and matched before-and-after records
+
+Compare working and affected locations for final weight, producer, volume coverage, effective sampler and grass key. In Result use only one listed choice or unknown. Add no names or explanations there. Put the evidence for each choice in Observed.
+
+| Check | Result choices | Unknown unless independently recorded |
+| --- | --- | --- |
+| Composite paint | present or zero | individual layer contribution |
+| RVT producer (asset list and material output) | configured or incomplete | actual contents |
+| Coverage (position vs output volume bounds) | inside or outside | coverage of other assets |
+| Sampler identity at each location (effective sampler vs output asset) | same asset or different asset | unresolved overrides |
+| Sampled asset supply (its own writer and covering volume) | documented or unknown | unrecorded setup |
+| Grass key | present or skip entry | rename, stale build, existing grass and total count |
+| Placement per instance | manual or PCG-managed or Landscape grass | mesh name, duplication, PCG regeneration outcome |
+| WPO distance | within cutoff or beyond cutoff or no cutoff | pivot data quality |
+| Binding root counts | match or reject binding | other compatibility checks |
+| Hair visibility | visible or hidden | disappearance cause and cost |
+| Proposed fix | supported or unsupported (cite check number) | effects of untested changes |
+
+A skip leaves existing grass unknown without a separate observation or inventory. Attach a Foliage Type only to its recorded placement. For an unnamed shared mesh write “shared mesh, name unknown”.
+
+In each diagnostic row, use Existing evidence needed to request missing records even when the verdict is clear. For RVT supply ask for the writer and volume. For wind ask for pivot textures and UVs. For hair request the active hair LOD, selected representation, resources and visibility together at the reported frame. A single frame field cannot establish the cause of disappearance.`,
+  '',
+];
+
 const OVERRIDES = {
   'skills/unreal-standards/references/opt-in-plugins.md': () => [OPT_IN_REPORT],
+  'skills/fix-bug/SKILL.md': () => [LANDSCAPE_ARGUMENTS],
+  'skills/unreal-standards/references/landscape-foliage.md': () => [LANDSCAPE_REPORT],
   'skills/unreal-standards/references/animation-rigging.md': () => [RIGGING_REPORT],
   'skills/unreal-standards/references/rendering-lighting.md': () => [RENDERING_REPORT],
   'skills/unreal-standards/references/geometry-script.md': () => [GEOMETRY_REPORT],
@@ -146,6 +201,8 @@ const OVERRIDES = {
 // Portable installs carry reference material, with no registration, MCP configuration or lifecycle hooks.
 const PORTABLE = {
   'skills/unreal-standards/references/opt-in-plugins.md': [OPT_IN_REPORT],
+  'skills/fix-bug/SKILL.md': [LANDSCAPE_ARGUMENTS],
+  'skills/unreal-standards/references/landscape-foliage.md': [LANDSCAPE_REPORT],
   'skills/unreal-standards/references/animation-rigging.md': [RIGGING_REPORT],
   'skills/unreal-standards/references/rendering-lighting.md': [RENDERING_REPORT],
   'skills/unreal-standards/references/geometry-script.md': [GEOMETRY_REPORT],

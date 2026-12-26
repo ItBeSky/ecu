@@ -1,11 +1,16 @@
 ---
-description: For Unreal collision, overlaps, traces or Chaos, use supplied records only and never list files or tools. Trace gameplay UI (UMG, Slate, CommonUI), focus, duplicate callbacks, stale UI, materials, skeletal animation, montages, Gameplay Ability System (GAS), Gameplay Tags, missing or misloaded assets and Blueprints (Accessed None, failed casts, unexpected events). For C++ bugs, test first, fix, verify and review.
+description: Use for offline Landscape RVT, grass, foliage wind or Groom binding diagnosis. For Unreal collision, overlaps, traces or Chaos, use supplied records only and never list files or tools. Trace gameplay UI (UMG, Slate, CommonUI), focus, duplicate callbacks, stale UI, materials, skeletal animation, montages, Gameplay Ability System (GAS), Gameplay Tags, missing or misloaded assets and Blueprints (Accessed None, failed casts, unexpected events). For C++ bugs, test first, fix, verify and review.
+when_to_use: For supplied Landscape, RVT, grass, foliage wind or Groom reports call Skill with {"skill":"ecu:fix-bug"} only. Omit args. The original report is already in context.
 argument-hint: "<what goes wrong, and how to make it happen>"
 ---
 
 # Fix a bug
 
+For Landscape, RVT, foliage or Groom diagnosis, use arguments you generated only to identify the task. After reading the guide, quote short excerpts from the user's original report verbatim in the observed column. Keep each asset name with its recorded owner. Missing records leave existence unknown. Never turn them into evidence of absence.
+
 Bug: `$ARGUMENTS`
+
+For Landscape layers, RVT, grass, foliage wind or Groom binding and LOD asset diagnosis, read `${ECU_ROOT}/skills/unreal-standards/references/landscape-foliage.md` directly. For pathless Codex use `skills.read` with package `unreal-standards` and resource `references/landscape-foliage.md`. Use supplied records only and stop before discovery, edits or execution. If unavailable, report the gap and stop.
 
 For Sequencer or Movie Render Graph diagnosis and proposed fixes, read `${ECU_ROOT}/skills/unreal-standards/references/sequencer.md` directly. Use supplied records only. Ask for missing view evidence and stop before discovery, Python, rendering or edits. If the guide is unavailable, report the gap and stop.
 
