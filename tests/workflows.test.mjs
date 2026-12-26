@@ -60,8 +60,7 @@ test('affected modules and optional engine skills have fallback guidance', () =>
 test('manual evaluations cover each scenario with three distinct prompts and observable expectations', () => {
   const cases = JSON.parse(read('tests/fixtures/skill-evaluations.json'));
   assert.deepEqual(Object.keys(cases).sort(), [
-    'abilityAvatar', 'abilityGrant', 'abilityPrediction', 'abilityTags', 'aiAbort', 'aiPartialPath',
-    'animationHistoryGap', 'animationInstance', 'animationSlot',
+    'abilityAvatar', 'abilityGrant', 'abilityPrediction', 'abilityTags', 'aiAbort', 'aiPartialPath', 'animationHistoryGap', 'animationInstance', 'animationSlot',
     'assetCallback', 'assetCook', 'assetRegistry', 'audioObstruction', 'audioRouting', 'batchConflict', 'batchResume', 'blueprintCreateCollision', 'blueprintCreateLifecycle',
     'blueprintEditConnectivity', 'blueprintEditFailure', 'blueprintEditLayout', 'blueprintEditRefresh', 'blueprintEditScope', 'blueprintEditUndo',
     'blueprintNull', 'blueprintScope', 'blueprintTrace', 'clientHooks', 'clientLoad', 'clientScope',
@@ -70,7 +69,7 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
     'inputFocus', 'inputInjection', 'inputMappingDefaults', 'inputRespawn', 'layoutSeed', 'leanImplementation', 'leanReview', 'levelPreview', 'levelSwitch',
     'massProcessorSafety', 'materialBinding', 'materialCost', 'materialGraph', 'materialPreviewGuard', 'mcpDirect', 'mcpFiltered', 'mcpReachability',
     'mcpReadiness', 'mcpTestScope', 'mcpValidation', 'memberMove', 'metasoundConcurrency', 'mvvmCommonUiStack', 'nativeConflict', 'nativeRemoval', 'nativeWorkspace', 'necessaryArchitecture', 'netDuplicate', 'netLateJoin',
-    'niagaraBounds', 'niagaraPool', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizePerformance', 'optimizeUnsafeRemoval', 'pcgDeterminism', 'pluginAgentSkill', 'questTrap', 'rdgLifetime', 'receiptRetry',
+    'niagaraBounds', 'niagaraPool', 'optInExperimentalGate', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizePerformance', 'optimizeUnsafeRemoval', 'pcgDeterminism', 'pluginAgentSkill', 'questTrap', 'rdgLifetime', 'receiptRetry',
     'recoveryDrift', 'redirectValues', 'rename', 'saveFuture', 'saveRecovery', 'scopedBpCompileAllowlist', 'sequencerTickBinding', 'serverClientProcesses', 'serverEvidence',
     'sessionResume', 'settingsLayer', 'settingsReset', 'settingsSave', 'shippingArchiveIdentity', 'stale', 'stateTransition',
     'uiHistoryGap', 'uiRebuild', 'uiRecipient', 'upgradeCopy', 'upgradeEvidence', 'upgradeSource', 'vsmNaniteAttribution', 'worldPartitionOfpa', 'wrongMap',
@@ -86,14 +85,14 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
     assert.ok(action && verdict && fixture);
   }
   // An explicit command or guide hint would turn a discovery trial into an invocation test.
-  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|build-and-test|pcg|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
+  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
   for (const id of [
     'blueprintCreateCollision', 'blueprintCreateLifecycle', 'collisionChannelPair', 'worldPartitionOfpa', 'scopedBpCompileAllowlist', 'sequencerTickBinding',
     'blueprintEditScope', 'blueprintEditFailure', 'blueprintEditConnectivity', 'blueprintEditLayout', 'blueprintEditUndo', 'blueprintEditRefresh',
     'batchConflict', 'blueprintTrace', 'blueprintNull', 'blueprintScope', 'assetCallback', 'assetCook', 'assetRegistry',
     'fabOwnership', 'fabPricing', 'fabHandoff', 'fabInstallChoice', 'fabInstallBlocked', 'fabInstallVerify', 'levelPreview', 'levelSwitch',
     'uiRecipient', 'uiRebuild', 'uiHistoryGap', 'mvvmCommonUiStack', 'leanImplementation', 'necessaryArchitecture', 'leanReview', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizeUnsafeRemoval', 'optimizePerformance',
-    'abilityGrant', 'abilityTags', 'abilityPrediction', 'contentLinkIntegrity', 'serverClientProcesses', 'shippingArchiveIdentity',
+    'abilityGrant', 'abilityTags', 'abilityPrediction', 'optInExperimentalGate', 'contentLinkIntegrity', 'serverClientProcesses', 'shippingArchiveIdentity',
     'animationInstance', 'animationSlot', 'animationHistoryGap', 'ikRetargetChain', 'metasoundConcurrency', 'audioObstruction', 'audioRouting',
     'materialBinding', 'materialGraph', 'materialCost', 'materialPreviewGuard', 'vsmNaniteAttribution', 'cqtestLifecycle', 'pcgDeterminism', 'gameFeatureBoundary', 'geometryScriptBoundary', 'rdgLifetime', 'pluginAgentSkill', 'consumerLink', 'layoutSeed', 'massProcessorSafety',
   ]) {
@@ -603,6 +602,7 @@ function checkGameplayGuides(files, prefix, command, client, body) {
   const ability = ['trace-ability', 'fix-bug', 'unreal-mcp', 'unreal-standards'];
   for (const [ref, marker, readers, from] of [
     ['enhanced-input', 'CountRegistrations', gameplay],
+    ['opt-in-plugins', 'UUnrealCanvasSpatialAnnotationToolset', ['review'], 'enhanced-input'],
     ['gameplay-abilities', 'GetGrantedAbilities', ability, 'networking'],
     ['gameplay-animation', 'AnimBlueprintDslToolset', ['trace-animation', 'fix-bug', 'unreal-mcp', 'unreal-standards']],
     ['animation-rigging', 'GenerateFromTargetPelvis', ['trace-animation', 'fix-bug']],

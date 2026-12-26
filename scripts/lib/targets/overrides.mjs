@@ -109,7 +109,23 @@ Even for a proposed shortcut, give a separate finding and required action for ea
   '',
 ];
 
+const OPT_IN_REPORT = [
+  `
+
+## Report by target
+
+Use one table per target. In rows and summaries, separate direct .uproject opt-ins from those listed in an active parent .uplugin. Count only distinct requested features with qualifying opt-ins. Omit any parent used solely as a reference path and any excluded companion from the total. Give each opted-in plugin a row with its UE 5.9 label (Production or Experimental), project readiness, observed result and missing evidence. Request existing records only. Never recommend new captures or logging.
+
+Even in a short checklist, explain why InputToolset action injection cannot verify menu controls. A gameplay handler log confirms only that the handler ran. Report key mapping, window focus and viewport UI routing (including CommonUI) as known bypasses. Check menu dispatch separately. Other PIE processes are unreachable by this injection. In the InputToolset row, always mark physical devices (including gamepads) unverified without independent evidence.
+
+Even in a short checklist, put compilation and the streaming budget under Mutable. For a queued compile without a result, report “Completion unknown” even in summaries. Compare peak memory with its memory budget and LOD streaming time with its time budget. Put prediction and rollback under Mover only, including in headings and summaries. Its standalone liaison is non-networked and cannot validate either. In the GameplayCameras row, attribute only logged fields to each player. A transition log alone cannot show that the logged player was unaffected. Without follow-up evidence, report “Issue status unknown.” For an excluded target, keep “No qualifying opt-in. Runtime enablement unknown.” unchanged throughout the report, including the final summary.
+
+When asked about MutableAgentSkills alongside Mutable, report its Experimental label even without an opt-in. Exclude only its project readiness. Distinguish missing entries from disabled ones without proposing settings changes. A disabled parent removes that reference path only for plugins listed in its .uplugin. Keep unlisted plugins separate. Leave each child’s runtime state unknown without independent evidence. A logged transition alone cannot establish success. With missing records, leave execution and outcome unknown. Never infer from missing records that a child is inactive or an issue is unaddressed.`,
+  '',
+];
+
 const OVERRIDES = {
+  'skills/unreal-standards/references/opt-in-plugins.md': () => [OPT_IN_REPORT],
   'skills/unreal-standards/references/animation-rigging.md': () => [RIGGING_REPORT],
   'skills/unreal-standards/references/rendering-lighting.md': () => [RENDERING_REPORT],
   'skills/unreal-standards/references/geometry-script.md': () => [GEOMETRY_REPORT],
@@ -129,6 +145,7 @@ const OVERRIDES = {
 
 // Portable installs carry reference material, with no registration, MCP configuration or lifecycle hooks.
 const PORTABLE = {
+  'skills/unreal-standards/references/opt-in-plugins.md': [OPT_IN_REPORT],
   'skills/unreal-standards/references/animation-rigging.md': [RIGGING_REPORT],
   'skills/unreal-standards/references/rendering-lighting.md': [RENDERING_REPORT],
   'skills/unreal-standards/references/geometry-script.md': [GEOMETRY_REPORT],

@@ -9,7 +9,7 @@ import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const expectedFiles = [
   'README.md', 'SOURCE.txt', 'animation-rigging.md', 'asset-naming.md', 'backend-services.md', 'blueprint-authoring.md', 'blueprints.md', 'build-and-test.md', 'coding-standard.md', 'editor-extensions.md', 'engine-practices.md',
-  'enhanced-input.md', 'game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'gameplay-ui.md', 'geometry-script.md', 'git-workflow.md', 'mass-entity.md', 'materials.md', 'modularity.md', 'networking.md', 'niagara.md', 'npc-ai.md', 'online-services.md', 'pcg.md', 'physics-collision.md', 'platforms.md',
+  'enhanced-input.md', 'game-features.md', 'gameplay-abilities.md', 'gameplay-animation.md', 'gameplay-tags.md', 'gameplay-ui.md', 'geometry-script.md', 'git-workflow.md', 'mass-entity.md', 'materials.md', 'modularity.md', 'networking.md', 'niagara.md', 'npc-ai.md', 'online-services.md', 'opt-in-plugins.md', 'pcg.md', 'physics-collision.md', 'platforms.md',
   'plugin-packaging.md', 'plugin-structure.md', 'python.md', 'rdg-shaders.md', 'rendering-lighting.md', 'save-games.md', 'security.md', 'sequencer.md', 'ue6-readiness.md', 'world-partition.md',
 ];
 const install = (args) =>
@@ -94,6 +94,8 @@ test('ordinary C++ keeps core and security guidance without loading specialty gu
   const dir = path.join(root, '.claude', 'rules', 'ecu');
   const read = (name) => fs.readFileSync(path.join(dir, name + '.md'), 'utf8');
   const paths = (name) => read(name).split('---')[1];
+  // A project path alone cannot prove plugin enablement. Only an explicit guide read matches.
+  assert.equal(paths('opt-in-plugins').trim(), 'paths:\n  - ".claude/rules/ecu/opt-in-plugins.md"');
   for (const name of ['README', 'security', 'coding-standard']) assert.match(paths(name), /"\*\*\/\*\.\{h,hpp,cpp,inl/);
   for (const name of ['backend-services', 'blueprint-authoring', 'blueprints', 'networking', 'online-services', 'editor-extensions', 'enhanced-input', 'game-features', 'gameplay-abilities', 'gameplay-animation', 'gameplay-tags', 'gameplay-ui', 'mass-entity', 'materials', 'save-games', 'npc-ai', 'niagara', 'pcg', 'python', 'rdg-shaders']) {
     assert.doesNotMatch(paths(name), /"\*\*\/\*\.\{h,hpp,cpp,inl/);

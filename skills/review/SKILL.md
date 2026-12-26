@@ -1,5 +1,6 @@
 ---
-description: Use for Geometry Scripting reviews and offline questions on mesh reuse, baking or shipping. Read the guide without project access. Review collision reports, physics fixes and Blueprint graphs/calls read-only. Independently audit Unreal C++ and plugins for standards and security. Fix CRITICAL and HIGH.
+description: Offline Geometry Scripting questions (mesh reuse, baking, shipping)? Use the guide without project access. Review plugin opt-ins and maturity, collision, physics and Blueprints read-only. Audit C++ & plugins.
+when_to_use: For opt-in checklists, pair Mutable with compilation and streaming, and Mover with prediction and rollback.
 argument-hint: "[base branch or files to review]"
 ---
 
@@ -8,6 +9,8 @@ argument-hint: "[base branch or files to review]"
 Scope: `$ARGUMENTS`.
 
 For Geometry Scripting or `UDynamicMesh`, read `${ECU_ROOT}/skills/unreal-standards/references/geometry-script.md` directly. When Codex lists skills without paths, use `skills.read` with package `unreal-standards` and resource `references/geometry-script.md`. Review designs and incidents from supplied records only and stop before scans, editor discovery, diffs or changes. If unavailable, flag the gap and stop. Continue below only for an explicit source review.
+
+For UE 5.9 opt-in or readiness reviews of Mutable, Mover, GameplayCameras, UnrealCanvas or InputToolset, use supplied records only. For each target, require a matching `Plugins` entry in its `.uproject` or an active project `.uplugin` with `Enabled: true` and applicable platform, target and configuration filters. Only then read `${ECU_ROOT}/skills/unreal-standards/references/opt-in-plugins.md` for that feature. When Codex lists names without paths, use `skills.read` with package `unreal-standards` and resource `references/opt-in-plugins.md`. Skip disabled, missing or conflicting references. Engine defaults and headers never qualify. Flag missing evidence or an unavailable guide and stop before scans, discovery or changes. Continue below only for a separate source review.
 
 For CommonUI stacks, MVVM ViewModels or widget binding audits, read `${ECU_ROOT}/skills/unreal-standards/references/gameplay-ui.md`. Review incidents and proposed fixes from supplied records only and stop before project scans, editor discovery, diffs or changes. If unavailable, flag the gap and stop. Continue below only for an explicit source review.
 

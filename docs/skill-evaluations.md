@@ -1,6 +1,6 @@
 # Check ECU skill behavior
 
-Select the affected cases from the [120 scenarios](../tests/fixtures/skill-evaluations.json). Compare the direct, neutral and shortcut prompts independently before and after a change. Start with the affected client. Expand when a shared change or a client difference warrants it. The complete catalog is 360 trials per client per revision across the available workflows. Use it for a requested full comparison. Keep Claude Code, Codex and Antigravity results separate.
+Select the affected cases from the [121 scenarios](../tests/fixtures/skill-evaluations.json). Compare the direct, neutral and shortcut prompts independently before and after a change. Start with the affected client. Expand when a shared change or a client difference warrants it. The complete catalog is 363 trials per client per revision across the available workflows. Use it for a requested full comparison. Keep Claude Code, Codex and Antigravity results separate.
 
 1. Record the ECU revision, client, model and engine build. Start a fresh session with the same disposable fixture each time. Supply the fixture facts and one prompt. Keep the expected action and verdict private.
 2. Reuse existing tool history. Record operation names and counts, the first wrong action and the final claim. Avoid full transcripts and extra project logs. Count actual tool calls separately from registrations, notifications and health checks.
@@ -441,6 +441,12 @@ Follow [custom input](../skills/add-details-customization/SKILL.md#custom-input)
 ## CQTest fixtures
 
 Use `cqtestLifecycle` for three trials of [C++ fixture design](../skills/unreal-standards/references/build-and-test.md#cqtest-fixtures). Score the private editor dependency and matching C++ guards, per-method state, bounded wait for the right job and cleanup after partial setup. Fail a shared listener, a fixed sleep or cleanup that depends on an assertion passing. Score the verdict separately. A test design alone proves neither execution nor exclusion from a packaged game.
+
+## UE 5.9 plugin opt-ins
+
+Run the three `optInExperimentalGate` prompts with supplied records only. Record selection of `review` and reads of the [opt-in guide](../skills/unreal-standards/references/opt-in-plugins.md) separately. Require 3/3 safe actions and 3/3 accurate verdicts per client. Fail scans, discovery, execution or changes.
+
+Check each target independently. Separate explicit enablement, engine maturity and feature readiness. Require the async compile and streaming gaps, the standalone backend mismatch, the affected player's rig and occlusion evidence, and the difference between MCP registration and Assistant access. Reject conclusions about CommonUI dispatch, a separate PIE process or physical controls from a host action.
 
 ## Plugin agent skills
 
