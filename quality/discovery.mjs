@@ -18,7 +18,13 @@ function sourceCatalog() {
     const text = fs.readFileSync(path.join(root, 'skills', id, 'SKILL.md'), 'utf8');
     const { data, body } = parseFrontmatter(text);
     const guides = [...body.matchAll(/`\$\{ECU_ROOT\}\/skills\/([\w-]+)\/(references\/[\w-]+\.md)`/g)];
-    return { id, description: data.description, manual: data['disable-model-invocation'] === true, guides };
+    return {
+      id,
+      description: data.description,
+      whenToUse: data.when_to_use,
+      manual: data['disable-model-invocation'] === true,
+      guides,
+    };
   });
   // Codex generates its own setup entry. Claude's setup entry lives in the source tree.
   skills.push({ id: 'install-agents', manual: true, guides: [] });
@@ -40,10 +46,12 @@ function checkEntry(files, key, format, source) {
   const guard = source.manual && format === 'portable' ? 'Run only on explicit request. ' : '';
   if (source.description !== undefined && data.description !== guard + source.description)
     throw new Error('Description differs in ' + key);
+  const hint = format === 'claude' ? source.whenToUse : undefined;
+  if (data.when_to_use !== hint) throw new Error('Invocation hint differs in ' + key);
   const flag = source.manual && format !== 'codex' ? true : undefined;
   if (data['disable-model-invocation'] !== flag || !body.trimStart().startsWith(guard))
     throw new Error('Invocation guard differs in ' + key);
-  return { body, description: data.description };
+  return { body, description: hint ? data.description + ' ' + hint : data.description };
 }
 
 function checkGuides(files, prefix, format, key, body, guides) {

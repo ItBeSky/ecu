@@ -44,7 +44,7 @@ Use an authorized test session. Repeat two respawns and one menu open/close cycl
 | Check | Evidence to report |
 | --- | --- |
 | Injected action | Record handler calls and the observed state change. `InjectInputForAction` bypasses the physical key mapping. |
-| Simulated key | If the connected editor exposes `InputToolset.ApplyInput`, inspect its schema and target world first. Use a key entry and check the mapped action, handler and resulting state. UE 5.9 simulation bypasses window focus and viewport UI routing and cannot target a separate Play In Editor process. |
+| Simulated key | Only for a target explicitly enabling InputToolset in its `.uproject` or active `.uplugin`, see `${ECU_ROOT}/skills/unreal-standards/references/opt-in-plugins.md` for `InputToolset.ApplyInput` limits. For authorized simulation, verify the available schema, world and player. Check the key, mapped action, handler and resulting state. |
 | Physical device | In the focused game window, test each requested keyboard or controller binding through the real menu transition. Record which devices, players and modes passed, failed or remain unverified. |
 
 Use the existing build and test workflows for a requested fix. A passing handler test, asset validation or successful build cannot establish device coverage.

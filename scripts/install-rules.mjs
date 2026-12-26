@@ -26,6 +26,8 @@ const RULE_PATHS = new Map([
   ['security.md', [...COMMON, PYTHON]],
   ['coding-standard.md', [CPP]],
   ['plugin-structure.md', BUILD],
+  // Only an explicit guide read can match. File paths cannot establish descriptor opt-in.
+  ['opt-in-plugins.md', ['.claude/rules/ecu/opt-in-plugins.md']],
   ['plugin-packaging.md', ['**/*.uplugin', '**/FilterPlugin.ini']],
   ['modularity.md', BUILD],
   ['build-and-test.md', [...BUILD, '**/Tests/**/*', '**/*Test.cpp', '**/*Spec.cpp']],
