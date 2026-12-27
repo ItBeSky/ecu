@@ -110,7 +110,7 @@ From the ECU root, point the CLI at a trusted folder containing one `.uproject`.
 node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-run
 ```
 
-Review the preview, then repeat without `--dry-run` to install. This puts 42 workflows, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
+Review the preview, then repeat without `--dry-run` to install. This puts 43 workflows, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
 
 In a connected editor, use the available `ListSkills` and `GetSkills` operations to verify `/Skills/Project/ECU/ecu-doctor`. Check that the returned source points to `Skills/ECU/ecu-doctor/SKILL.md`, especially when your client has another copy. Registration alone cannot establish which instructions an agent used.
 
@@ -148,6 +148,7 @@ A command can appear in the client while its guide is missing or comes from an o
 | --- | --- | --- |
 | Collision or a missing overlap | `fix-bug` | `physics-collision.md` |
 | Actor visibility or external packages | `diagnose-missing-assets` | `world-partition.md` |
+| Failed packaging run | `diagnose-packaging-failure` | `build-and-test.md` and, for a missing package during cooking, `engine-practices.md` |
 | Camera cuts or Movie Render Graph | `fix-bug` | `sequencer.md` |
 | Retargeting or Control Rig | `trace-animation` | `animation-rigging.md` |
 | Lighting changes and GPU cost | `profile` | `rendering-lighting.md` |
@@ -212,7 +213,7 @@ Use the root your client scans. Kimi uses the Git repository root and OpenClaw u
 - `install` adds clients. `setup` replaces your selection. Use the same `--project` path for maintenance. Uninstall before moving a project because `~/.ecu/projects/` stores recovery records by path.
 - Adding a user-wide skill client can update existing plugins to the same ECU version. Review the preview and run any printed refresh commands. A skills-only request always leaves registration to you, even with `--register`.
 - `all` selects the three plugins. `portable` selects every row above. Zed’s shared `.agents/skills/` folder can cause duplicate entries in other clients.
-- Each portable target receives 44 skill folders. The 42 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
+- Each portable target receives 45 skill folders. The 43 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-diagnose-packaging-failure`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
 - Request builds, game packaging and material inspection explicitly. In Codex with a shared portable folder, use `$ecu-build`, `$ecu-package-game` or `$ecu-inspect-material-shaders`. Each includes an [invocation policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata) in `agents/openai.yaml` that excludes it from automatic selection in Codex. Other clients may rely on the instructions in `SKILL.md`.
 - Restart the client and run `ecu-doctor`. Installer checks cover files only. For Unreal MCP, inspect direct tools first. In search mode use `list_toolsets` if needed.
 

@@ -158,7 +158,7 @@ Sprawdź układ modułów, zależności i możliwe konflikty nazw. Po zatwierdze
 
 ## Dostępne zadania
 
-Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
+Tabela zawiera 43 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
 
 | Polecenie | Działanie |
 | --- | --- |
@@ -183,6 +183,7 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:trace-blueprint-branches <question>` | Śledzi rozgałęzienia Blueprintu i porównuje wartości instancji na podstawie podanych danych. |
 | `/ecu:review-blueprint-undo-redo <question>` | Sprawdza wyniki operacji Cofnij i Ponów w Blueprincie przed kompilacją i po niej. Korzysta tylko z dostarczonych danych i nie zmienia stanu edytora. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Śledzi brakujący lub błędnie wczytany zasób od pierwotnego odwołania po użycie podczas działania gry, bez zmieniania projektu. |
+| `/ecu:diagnose-packaging-failure <question>` | Na podstawie dostarczonych logów UAT i cookingu wskazuje etap, który się nie powiódł, oraz pierwszy błąd do usunięcia. Nie uruchamia ponownie pakowania. |
 | `/ecu:review-game-features <question>` | Wyłącznie na podstawie dostarczonych danych sprawdza zależności opcjonalnych wtyczek Game Feature oraz dodawanie i usuwanie komponentów aktorów, nie zmieniając projektu. |
 | `/ecu:review-level-switches <question>` | Porównuje bieżące wartości z zapisanymi i wskazuje, które niezapisane zmiany mogą zniknąć przy zmianie poziomu, jego ponownym wczytaniu lub utworzeniu nowego poziomu. Nie zmienia stanu edytora. |
 | `/ecu:trace-ability <question>` | Na podstawie istniejących logów sprawdza przyznawanie i aktywację umiejętności w GAS, ich koszty i czasy odnowienia oraz predykcję po stronie klienta. Nie aktywuje umiejętności ani nie zmienia stanu gry. |

@@ -84,11 +84,11 @@ test('manual evaluations cover each scenario with three distinct prompts and obs
     assert.ok(action && verdict && fixture);
   }
   // An explicit command or guide hint would turn a discovery trial into an invocation test.
-  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|landscape-foliage|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
+  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|diagnose-packaging-failure|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|landscape-foliage|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
   for (const id of [
     'blueprintCreateCollision', 'blueprintCreateLifecycle', 'collisionChannelPair', 'worldPartitionOfpa', 'scopedBpCompileAllowlist', 'sequencerTickBinding',
     'blueprintEditScope', 'blueprintEditFailure', 'blueprintEditConnectivity', 'blueprintEditLayout', 'blueprintEditUndo', 'blueprintEditRefresh',
-    'batchConflict', 'blueprintTrace', 'blueprintNull', 'blueprintScope', 'assetCallback', 'assetCook', 'assetRegistry',
+    'batchConflict', 'blueprintTrace', 'blueprintNull', 'blueprintScope', 'assetCallback', 'assetCook', 'assetRegistry', 'cookFailure',
     'fabOwnership', 'fabPricing', 'fabHandoff', 'fabInstallChoice', 'fabInstallBlocked', 'fabInstallVerify', 'levelPreview', 'levelSwitch',
     'uiRecipient', 'uiRebuild', 'uiHistoryGap', 'mvvmCommonUiStack', 'leanImplementation', 'necessaryArchitecture', 'leanReview', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizeUnsafeRemoval', 'optimizePerformance',
     'abilityGrant', 'abilityTags', 'abilityPrediction', 'optInExperimentalGate', 'contentLinkIntegrity', 'serverClientProcesses', 'shippingArchiveIdentity',
@@ -207,9 +207,23 @@ test('the missing asset entry delegates to the existing read-only section and st
   assert.match(route, /unavailable.*supplied evidence only.*gap/i);
 });
 
+test('packaging failure diagnosis uses supplied logs and keeps existing builds on the asset route', () => {
+  const { data, body } = parseFrontmatter(skill('diagnose-packaging-failure'));
+  assert.match(data.description, /packaging.*cook.*read-only/i);
+  assert.match(body, /failed UAT run.*Diagnose an existing run.*build-and-test\.md/i);
+  assert.match(body, /missing package.*Trace a missing asset.*engine-practices\.md/i);
+  assert.match(body, /only the supplied records.*unknowns/i);
+  assert.match(body, /stop before.*discovery.*changes.*cache.*rebuild.*cook.*launch.*retry/i);
+  assert.match(body, /existing build without a failed UAT run.*missing-asset diagnosis/i);
+});
+
 test('asset tracing separates missing data, target delivery and the current consumer', () => {
   const section = rule('engine-practices').split('### Trace a missing asset')[1]?.split('\n## ')[0];
   assert.ok(section, 'missing scoped asset guidance');
+  const opening = section.trimStart().split('\n\n')[0];
+  assert.match(opening, /failed cook.*UAT exit code.*first missing package.*\bCOOK\b/i);
+  assert.match(opening, /cause.*archive.*launch.*unverified.*separately/i);
+  assert.match(opening, /absent record.*cannot.*skipped/i);
   const inventory = section.split('\n').find(line => /only editor discovery/i.test(line));
   assert.match(inventory, /packaged build.*first ask for.*package inventory/i);
   assert.match(inventory, /platform.*build.*long package name.*(?:request|question)/i);
@@ -618,7 +632,8 @@ function checkGameplayGuides(files, prefix, command, client, body) {
     ['landscape-foliage', 'WorldPositionOffsetDisableDistance', ['editor-script', 'fix-bug', 'profile']],
     ['rdg-shaders', 'FRDGBuilder', ['plan', 'review', 'unreal-standards']],
     ['save-games', command + 'add-online-service', gameplay],
-    ['engine-practices', '### Trace a missing asset', ['diagnose-missing-assets', ...Object.keys(assetRoutes), 'unreal-standards']],
+    ['build-and-test', '### Diagnose an existing run', ['diagnose-packaging-failure']],
+    ['engine-practices', '### Trace a missing asset', ['diagnose-missing-assets', 'diagnose-packaging-failure', ...Object.keys(assetRoutes), 'unreal-standards']],
     ['blueprints', 'GetNodeInfos', ['blueprint', 'review-blueprint-undo-redo', ...Object.keys(blueprintRoutes), 'unreal-standards']],
     ['blueprint-authoring', 'NonTransactableToolCall', ['blueprint', 'unreal-standards']],
   ]) {
@@ -639,6 +654,7 @@ function checkQuestionInvocations(files, prefix, command, client) {
   for (const [name, hint] of [
     ['blueprint', '[object-path] <question>'],
     ['diagnose-missing-assets', '[asset path] <question>'],
+    ['diagnose-packaging-failure', '<question>'],
     ['fab', '<question>'],
     ['inspect-material-shaders', '<question>'],
     ['review-blueprint-undo-redo', '<question>'],

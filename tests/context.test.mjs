@@ -49,6 +49,9 @@ test('discovery covers every layout and separates setup and explicit actions fro
     .map((name) => 'ecu:' + name)
     .filter((name) => !codex.manualOnly.includes(name))
     .sort();
+  for (const name of ['diagnose-missing-assets', 'diagnose-packaging-failure']) {
+    assert.equal(eligible.filter((n) => n === 'ecu:' + name).length, 1, name);
+  }
   for (const catalog of Object.values(catalogs)) {
     assert.deepEqual(
       catalog.namesOnly.map((n) => n.replace(/^ecu-/, 'ecu:')),
