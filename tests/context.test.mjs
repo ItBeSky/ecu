@@ -69,6 +69,7 @@ test('discovery covers every layout and separates setup and explicit actions fro
     assert.ok(mass, 'Mass and Smart Object diagnosis must be eligible for discovery');
     assert.match(mass, /Mass Entity.*Mass-to-Actor.*Smart Object.*supplied records/i);
     assert.match(descriptions.get('profile'), /material.*shader|shader.*material/i);
+    assert.match(descriptions.get('test'), /playthrough.*game restart.*assess inventory restoration from supplied records only/i);
   }
 });
 
