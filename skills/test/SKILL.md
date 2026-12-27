@@ -1,5 +1,5 @@
 ---
-description: Run a plugin's Unreal automation tests - in the open editor through the Unreal MCP, or headless with UnrealEditor-Cmd - and report each result.
+description: Run a plugin's Unreal automation tests - in the open editor through the Unreal MCP, or headless with UnrealEditor-Cmd - and report each result. For playthrough reviews spanning a game restart, assess inventory restoration from supplied records only.
 argument-hint: "[test filter, e.g. MyTool or MyTool.Editor.Naming]"
 ---
 
