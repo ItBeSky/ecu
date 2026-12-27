@@ -100,6 +100,20 @@ To opt in, copy the paragraph once into an instruction file your client loads be
 
 The instruction cannot block tools or client startup checks. If the agent lacks the [RDG guide](../skills/unreal-standards/references/rdg-shaders.md) path, supply it directly. After an update or rollback, compare your copy with the installed template if present. Your copy survives uninstall. To opt out, remove only the paragraph you added.
 
+## Optional Details panel instruction
+
+The [Details panel instruction](../templates/DetailsPanelCustomization.md.tmpl) asks the agent to read a relevant project skill before answering questions about the Unreal Editor Details panel. ECU ships the template without creating or changing your project's `AGENTS.md`.
+
+| Installation | Template location |
+| --- | --- |
+| Checkout, unpacked archive or managed plugin | `templates/DetailsPanelCustomization.md.tmpl` under the ECU root |
+| Portable skills, including optional bundles | `ecu-unreal-standards/templates/DetailsPanelCustomization.md.tmpl` under the active skills folder |
+| Unreal project skills | `Skills/ECU/ecu-unreal-standards/templates/DetailsPanelCustomization.md.tmpl` under the project root |
+
+To opt in, copy the sentence once into the project root's `AGENTS.md` if your client loads it at startup. Preserve existing rules and resolve any conflicts first. Start a fresh session and check that the instruction appears once. The instruction guides skill selection but cannot guarantee a read. Check the session's file reads to confirm which skill the agent used.
+
+ECU leaves your copy in place during updates, rollback and uninstall. To opt out, remove only the sentence you added.
+
 ## Unreal project skills
 
 Use this optional installation when an agent needs ECU through UE 5.9's Markdown skill registry. Check that `node cli/ecu.mjs help` lists `install --unreal` before you start. A checkout can include features that the published CLI with the same version lacks. If the option is missing, switch to a checkout or release that includes it.
