@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { execute } from '../cli/ecu.mjs';
 import { portable, targets, clients as registry } from '../cli/targets.mjs';
 import { detectClient } from '../cli/clients.mjs';
-import { payload, snapshot } from '../cli/files.mjs';
+import { layout, payload, snapshot } from '../cli/files.mjs';
+import { activate, inspect } from '../cli/storage.mjs';
 import { sourceAgents, sourceSkills } from '../scripts/lib/targets/common.mjs';
 import { parseFrontmatter } from '../scripts/lib/targets/text.mjs';
 import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
@@ -143,8 +144,73 @@ test('adding portable skills across versions reports refresh steps only for chan
 const skills = sourceSkills(root)
   .filter((name) => name !== 'install-rules')
   .map((name) => 'ecu-' + name);
-const manualActions = ['ecu-build', 'ecu-inspect-material-shaders', 'ecu-package-game'];
+const manualActions = [
+  'ecu-add-details-customization',
+  'ecu-build',
+  'ecu-inspect-material-shaders',
+  'ecu-package-game',
+];
 const policyPath = 'agents/openai.yaml';
+
+function previousDetailsInstall(t) {
+  const { home, project, local } = lab(t);
+  const paths = layout(home, project);
+  const base = path.join(project, '.agents/skills');
+  const legacy = 'ecu-add-details-customization';
+  const canonical = 'ecu-details-panel-customization';
+  const entry = (name) => path.join(base, name, 'SKILL.md');
+  const policy = path.join(base, legacy, policyPath);
+  // Reconstruct the previous layout with one automatic entry and no legacy policy.
+  const prior = snapshot(root, ['zed']);
+  const key = (name) => 'zed/skills/' + name + '/SKILL.md';
+  const previousText = (name) =>
+    Buffer.from(prior.files[key(name)], 'base64').toString().replaceAll(canonical, legacy);
+  const original = previousText(prior.files[key(canonical)] ? canonical : legacy);
+  prior.files[key(legacy)] = Buffer.from(original).toString('base64');
+  const caller = 'ecu-new-editor-plugin';
+  prior.files[key(caller)] = Buffer.from(previousText(caller)).toString('base64');
+  delete prior.files[key(canonical)];
+  delete prior.files['zed/skills/' + legacy + '/' + policyPath];
+  activate(paths, inspect(paths), prior, {});
+  return { local, paths, policy, original, oldFile: entry(legacy), newFile: entry(canonical) };
+}
+
+test('Details upgrade keeps the explicit command and rollback restores one automatic entry', async (t) => {
+  const { local, paths, policy, original, oldFile, newFile } = previousDetailsInstall(t);
+  const before = inspect(paths).state.current;
+  const preview = await local('update', '--dry-run');
+  assert.ok(!fs.existsSync(newFile) && !fs.existsSync(policy));
+  assert.deepEqual((await local('update')).changes, preview.changes);
+  assert.match(fs.readFileSync(oldFile, 'utf8'), /disable-model-invocation: true/);
+  assert.equal(fs.readFileSync(policy, 'utf8'), 'policy:\n  allow_implicit_invocation: false\n');
+  assert.match(fs.readFileSync(newFile, 'utf8'), /## Inspector targets/);
+  assert.deepEqual((await local('update', '--dry-run')).changes, []);
+  await local('rollback');
+  const restored = inspect(paths);
+  assert.equal(restored.state.current, before);
+  assert.deepEqual(restored.problems, []);
+  assert.equal(fs.readFileSync(oldFile, 'utf8'), original);
+  assert.ok(!fs.existsSync(newFile) && !fs.existsSync(policy));
+});
+
+for (const conflict of ['edited legacy', 'unmanaged destination']) {
+  test('Details upgrade stops before writing over an ' + conflict + ' entry', async (t) => {
+    const { local, paths, policy, original, oldFile, newFile } = previousDetailsInstall(t);
+    const edited = conflict === 'edited legacy';
+    const file = edited ? oldFile : newFile;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, 'local instructions');
+    const state = fs.readFileSync(paths.state);
+    for (const flags of [['--dry-run'], []]) {
+      await assert.rejects(local('update', ...flags), edited ? /Locally modified/ : /Refusing unmanaged/);
+      assert.deepEqual(fs.readFileSync(paths.state), state);
+      assert.equal(fs.readFileSync(file, 'utf8'), 'local instructions');
+      assert.ok(!fs.existsSync(policy));
+      if (edited) assert.ok(!fs.existsSync(newFile));
+      else assert.equal(fs.readFileSync(oldFile, 'utf8'), original);
+    }
+  });
+}
 
 test('Unreal project delivery is opt-in and independent of client installs', async (t) => {
   const { project, home, run, local } = lab(t);

@@ -16,6 +16,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 ### Fixed
 
 - Improve discovery of inventory restoration checks when reviewing supplied playthrough records across a game restart.
+- Rename the Details panel workflow to `details-panel-customization` so clients can identify it by name when descriptions are hidden. The previous command, `add-details-customization`, remains available on explicit request with the same arguments.
 
 ## [0.9.0] - 2026-12-26
 

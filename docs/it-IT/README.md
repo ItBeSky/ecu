@@ -168,7 +168,8 @@ Questi 43 flussi di lavoro usano la sintassi di Claude Code. Sostituisci `/ecu:`
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Mostra le modifiche, aggiunge un modulo Editor o Runtime e aggiorna il descrittore del plugin. |
 | `/ecu:add-menu-button <where> <label>` | Aggiunge un’azione al menu Strumenti, alla barra degli strumenti o al menu del Content Browser. |
 | `/ecu:add-editor-tab <Name>` | Crea una scheda ancorabile con un pannello Slate e una voce di menu per aprirla. |
-| `/ecu:add-details-customization <Type>` | Personalizza il pannello Dettagli dopo aver verificato se bastano i metadati di UPROPERTY. |
+| `/ecu:details-panel-customization <Type>` | Personalizza il pannello Dettagli dopo aver verificato se bastano i metadati di UPROPERTY. |
+| `/ecu:add-details-customization <Type>` | Nome precedente di `details-panel-customization`. Solo su richiesta esplicita. |
 | `/ecu:add-settings-page <what>` | Aggiunge preferenze personali in Editor Preferences o valori predefiniti condivisi in Project Settings. |
 | `/ecu:add-asset-type <Name>` | Definisce un tipo di asset con la sua classe, la definizione, la factory e il prefisso per il nome. |
 | `/ecu:add-commandlet <Name>` | Crea un’attività in batch senza interfaccia grafica. Per impostazione predefinita ne simula l’esecuzione. |
