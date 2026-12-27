@@ -371,6 +371,10 @@ for (const [target, generate, prefix] of [
     assert.match(recovery, /compare transaction history before unlock.*after synchronization/i);
     assert.match(recovery, /no transaction was added.*no property value changed/i);
     assert.match(recovery, /history record is missing.*keep edits blocked.*recovery as unverified/i);
+    const report = inspector.split('\n').find((line) => /report.*targets/i.test(line)) ?? '';
+    assert.match(report, /stale.*synchronized targets.*name or ID/i);
+    assert.match(report, /before unlock.*after synchronization.*queue length.*undo count.*property values/i);
+    assert.match(report, /missing fields.*unknown/i);
     assert.match(details, /Shift\+Tab.*OnUserMovedFocus/);
     assert.match(details, /OnCleared.*second/i);
   });
