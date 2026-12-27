@@ -158,7 +158,7 @@ Confira a estrutura dos módulos, as dependências e os possíveis conflitos de 
 
 ## Fluxos de trabalho
 
-Estes 42 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
+Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
 
 | Comando | Função |
 | --- | --- |
@@ -183,6 +183,7 @@ Estes 42 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por
 | `/ecu:trace-blueprint-branches <question>` | Rastreia as ramificações do Blueprint e compara os valores das instâncias com base nos dados fornecidos. |
 | `/ecu:review-blueprint-undo-redo <question>` | Verifica os resultados de desfazer e refazer no Blueprint antes e depois da compilação, usando apenas os registros fornecidos, sem alterar o estado do editor. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Rastreia um recurso ausente ou carregado incorretamente desde a referência de origem até o uso em tempo de execução, sem alterar o projeto. |
+| `/ecu:diagnose-packaging-failure <question>` | Identifica a etapa que falhou e o primeiro erro a corrigir nos logs de UAT e de cooking fornecidos, sem repetir o empacotamento. |
 | `/ecu:review-game-features <question>` | Verifica as dependências dos plugins opcionais de Game Feature e como os componentes são adicionados aos atores e removidos deles, usando apenas os registros fornecidos, sem alterar o projeto. |
 | `/ecu:review-level-switches <question>` | Compara os valores atuais com os salvos e indica quais alterações não salvas podem ser perdidas ao trocar de nível, recarregá-lo ou criar um novo. Mantém o estado do editor intacto. |
 | `/ecu:trace-ability <question>` | Analisa os registros existentes para identificar problemas na concessão e ativação de habilidades, nos custos, nos tempos de recarga e na predição do cliente no GAS, sem ativar habilidades nem alterar o estado do jogo. |

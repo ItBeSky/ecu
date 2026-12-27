@@ -9,6 +9,10 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- `diagnose-packaging-failure` explains failed Unreal packaging runs from supplied logs without rerunning them. It keeps the cause and later stages unverified when the logs leave them open.
+
 ## [0.9.0] - 2026-12-26
 
 ### Added
