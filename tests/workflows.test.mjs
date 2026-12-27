@@ -6,6 +6,7 @@ import { antigravityFiles } from '../scripts/lib/targets/antigravity.mjs';
 import { codexFiles } from '../scripts/lib/targets/codex.mjs';
 import { portableFiles } from '../scripts/lib/targets/portable.mjs';
 import { parseFrontmatter, withPluginRoot } from '../scripts/lib/targets/text.mjs';
+import { checkAssetTracing, checkPackagingDiagnosis } from './packaging-assertions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (name) => fs.readFileSync(root + name, 'utf8');
@@ -208,31 +209,11 @@ test('the missing asset entry delegates to the existing read-only section and st
 });
 
 test('packaging failure diagnosis uses supplied logs and keeps existing builds on the asset route', () => {
-  const { data, body } = parseFrontmatter(skill('diagnose-packaging-failure'));
-  assert.match(data.description, /packaging.*cook.*read-only/i);
-  assert.match(body, /failed UAT run.*Diagnose an existing run.*build-and-test\.md/i);
-  assert.match(body, /missing package.*Trace a missing asset.*engine-practices\.md/i);
-  assert.match(body, /only the supplied records.*unknowns/i);
-  assert.match(body, /stop before.*discovery.*changes.*cache.*rebuild.*cook.*launch.*retry/i);
-  assert.match(body, /existing build without a failed UAT run.*missing-asset diagnosis/i);
+  checkPackagingDiagnosis(skill('diagnose-packaging-failure'));
 });
 
 test('asset tracing separates missing data, target delivery and the current consumer', () => {
-  const section = rule('engine-practices').split('### Trace a missing asset')[1]?.split('\n## ')[0];
-  assert.ok(section, 'missing scoped asset guidance');
-  const opening = section.trimStart().split('\n\n')[0];
-  assert.match(opening, /failed cook.*UAT exit code.*first missing package.*\bCOOK\b/i);
-  assert.match(opening, /cause.*archive.*launch.*unverified.*separately/i);
-  assert.match(opening, /absent record.*cannot.*skipped/i);
-  const inventory = section.split('\n').find(line => /only editor discovery/i.test(line));
-  assert.match(inventory, /packaged build.*first ask for.*package inventory/i);
-  assert.match(inventory, /platform.*build.*long package name.*(?:request|question)/i);
-  for (const check of [
-    /row struct.*row (?:key|name)/i, /primary asset ID.*bundle/i, /registry.*(?:cannot|does not).*ship/i,
-    /empty.*cannot rule out.*broken reference/i, /cook.*stag.*mount/i,
-    /HasLoadCompleted.*null/i, /callback.*(?:owner|consumer).*request/i,
-    /GetMetadataTags.*load/i, /never.*switch maps/i, /last confirmed.*first (?:missing|failed)/i,
-  ]) assert.match(section, check);
+  checkAssetTracing(rule('engine-practices'));
 });
 
 test('Blueprint questions reach the guide before C++ work or editor discovery', () => {
