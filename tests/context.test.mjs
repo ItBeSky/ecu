@@ -325,10 +325,12 @@ for (const [target, generate, prefix] of [
     assert.match(inspector, /lock changes.*discard/i);
     assert.match(inspector, /BroadcastElementSelectionChanged/);
     assert.match(inspector, /other.*draft/i);
-    assert.match(
-      inspector,
-      /after unlock.*before [^.\n]*fresh edit[^.\n]*target identities[^.\n]*transaction history [^.\n]*unchanged/i,
-    );
+    const recovery = inspector.match(/before accepting a fresh edit.*/i)?.[0];
+    assert.ok(recovery, 'Require a recovery check before accepting a fresh edit');
+    assert.match(recovery, /recheck target identities/i);
+    assert.match(recovery, /compare transaction history before unlock.*after synchronization/i);
+    assert.match(recovery, /no transaction was added.*no property value changed/i);
+    assert.match(recovery, /history record is missing.*keep edits blocked.*recovery as unverified/i);
     assert.match(details, /Shift\+Tab.*OnUserMovedFocus/);
     assert.match(details, /OnCleared.*second/i);
   });
