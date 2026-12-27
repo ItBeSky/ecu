@@ -360,12 +360,13 @@ for (const target of ['zed', 'unreal']) {
     const { home, project, local } = lab(t);
     const material = 'templates/MaterialInspection.md.tmpl';
     const rdg = 'templates/RDGInspection.md.tmpl';
-    const files = [material, rdg];
+    const details = 'templates/DetailsPanelCustomization.md.tmpl';
+    const files = [material, rdg, details];
     const source = copyCheckout(home, ...files);
     const current = Object.fromEntries(
       files.map((file) => [file, fs.readFileSync(path.join(root, file), 'utf8')]),
     );
-    // Neither previous checkout shipped RDG. Only Zed had the original material paragraph.
+    // The older checkouts shipped only the original material paragraph for Zed.
     const previous = {};
     if (target === 'zed') {
       previous[material] = current[material].trimEnd().split('\n\n', 1)[0] + '\n';
@@ -401,7 +402,7 @@ for (const target of ['zed', 'unreal']) {
     check(current);
     // Only the project owner opts in, leaving the other project without an instruction file.
     if (instructions) {
-      instructions = rules + current[material] + '\n' + current[rdg];
+      instructions = rules + files.map((file) => current[file]).join('\n');
       fs.writeFileSync(owner, instructions);
     }
     for (const file of files) {

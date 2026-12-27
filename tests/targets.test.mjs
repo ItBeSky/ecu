@@ -95,6 +95,11 @@ test('safety templates ship once per layout without embedding their instructions
   const rdgBytes = fs.readFileSync(path.join(ROOT, rdg));
   assert.equal(digest(rdgBytes), '6a682cbeb95200cd4013ddf84d21f5b2a56cbd492e28feebe3c23b7497ad5ef0');
   check(rdg, rdgBytes, rdgBytes.toString('utf8').trimEnd().split('. '));
+
+  const details = 'templates/DetailsPanelCustomization.md.tmpl';
+  const detailsBytes = fs.readFileSync(path.join(ROOT, details));
+  assert.equal(digest(detailsBytes), 'f5ad48999cfcdbd25b9f5ded46feb2f495d2d40653b0157b1a315f62774634df');
+  check(details, detailsBytes, [detailsBytes.toString('utf8').trimEnd()]);
 });
 
 test('rendered project commands select only the intended client, including archive conversions', () => {
