@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import net from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
 
@@ -73,30 +72,58 @@ test('the edit guard also blocks turning warnings off', (t) => {
   assert.match(result.stderr, /turns checks off/);
 });
 
-/** A loopback port that nothing listens on (bound, then released). */
-function closedPort() {
-  return new Promise((resolve) => {
-    const server = net.createServer().listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
+// A closed Windows port can time out before reporting refusal. Control fetch only in the hook process.
+function mcpHook(t, outcome) {
+  const url = 'http://127.0.0.1:8000/mcp';
+  const root = project(t, { mcp: { mcpServers: { 'unreal-mcp': { type: 'http', url } } } });
+  const fixture = path.join(root, 'probe.cjs');
+  fs.writeFileSync(fixture, `
+    globalThis.fetch = async (url, { signal }) => {
+      if (process.env.PROBE_OUTCOME === 'timeout') await require('node:events').once(signal, 'abort');
+      require('node:fs').appendFileSync(__filename + '.calls', url);
+      signal.throwIfAborted();
+      throw new TypeError('fetch failed', { cause: { code: 'ECONNREFUSED' } });
+    };
+  `);
+  const env = {
+    CLAUDE_PROJECT_DIR: root, CLAUDE_PLUGIN_DATA: root, ECU_IN_EDITOR: '0', PROBE_OUTCOME: outcome,
+    NODE_OPTIONS: '--require="' + fixture.replaceAll('\\', '/') + '"',
+  };
+  return (script, input, expectProbe = true) => {
+    fs.writeFileSync(fixture + '.calls', '');
+    const result = run('hooks/scripts/' + script, [], { input, env });
+    // A skipped probe must not pass the timeout case just because both allow the call.
+    assert.equal(fs.readFileSync(fixture + '.calls', 'utf8'), expectProbe ? url : '', script);
+    return result;
+  };
+}
+
+for (const outcome of ['refused', 'timeout']) {
+  test('the MCP health hook handles ' + outcome + ' without inferring editor state', (t) => {
+    const hook = mcpHook(t, outcome);
+    const start = hook('session-start.mjs', '{}');
+    assert.equal(start.status, 0, start.stderr);
+    const context = JSON.parse(start.stdout).hookSpecificOutput.additionalContext;
+    const health = hook('mcp-health.mjs', JSON.stringify({ tool_name: 'mcp__unreal-mcp__call_tool', tool_input: {} }));
+    assert.doesNotMatch(context + health.stderr, /isn't running|open-editor|editor is (?:open|closed)/i);
+    if (outcome === 'refused') {
+      assert.match(context, /not reachable \(connection refused\)/);
+      assert.equal(health.status, 2);
+      assert.match(health.stderr, /refused/i);
+    } else {
+      assert.match(context, /inconclusive/i);
+      assert.doesNotMatch(context, /not reachable|refused/i);
+      assert.equal(health.status, 0);
+      assert.equal(health.stderr, '');
+    }
   });
 }
 
-test('the MCP health hook blocks refused connections without inferring editor state', async (t) => {
-  const port = await closedPort();
-  const root = project(t, { mcp: { mcpServers: { 'unreal-mcp': { type: 'http', url: `http://127.0.0.1:${port}/mcp` } } } });
-  const call = JSON.stringify({ tool_name: 'mcp__unreal-mcp__call_tool', tool_input: {} });
-  const start = run('hooks/scripts/session-start.mjs', [], { input: '{}', env: { CLAUDE_PROJECT_DIR: root, ECU_IN_EDITOR: '0' } });
-  assert.equal(start.status, 0, start.stderr);
-  assert.match(JSON.parse(start.stdout).hookSpecificOutput.additionalContext, /not reachable \(connection refused\)/);
-  const closed = run('hooks/scripts/mcp-health.mjs', [], { input: call, env: { CLAUDE_PROJECT_DIR: root } });
-  assert.equal(closed.status, 2);
-  assert.match(closed.stderr, /refused/i);
-  assert.doesNotMatch(closed.stderr, /isn't running|open-editor|editor is closed/i);
+test('the MCP health hook skips unrelated tools and malformed input without probing', (t) => {
+  const hook = mcpHook(t, 'refused');
   const other = JSON.stringify({ tool_name: 'Read', tool_input: {} });
-  assert.equal(run('hooks/scripts/mcp-health.mjs', [], { input: other, env: { CLAUDE_PROJECT_DIR: root } }).status, 0);
-  assert.equal(run('hooks/scripts/mcp-health.mjs', [], { input: 'nope' }).status, 0);
+  assert.equal(hook('mcp-health.mjs', other, false).status, 0);
+  assert.equal(hook('mcp-health.mjs', 'nope', false).status, 0);
 });
 
 test('the Stop hook asks Claude to remove debug output it added this session', (t) => {
