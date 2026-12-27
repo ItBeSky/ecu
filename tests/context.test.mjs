@@ -325,6 +325,10 @@ for (const [target, generate, prefix] of [
     assert.match(inspector, /lock changes.*discard/i);
     assert.match(inspector, /BroadcastElementSelectionChanged/);
     assert.match(inspector, /other.*draft/i);
+    assert.match(
+      inspector,
+      /after unlock.*before [^.\n]*fresh edit[^.\n]*target identities[^.\n]*transaction history [^.\n]*unchanged/i,
+    );
     assert.match(details, /Shift\+Tab.*OnUserMovedFocus/);
     assert.match(details, /OnCleared.*second/i);
   });
