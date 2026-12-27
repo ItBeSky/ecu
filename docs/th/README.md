@@ -168,7 +168,8 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | ดูตัวอย่างก่อนเพิ่มโมดูล Editor หรือ Runtime แล้วอัปเดตไฟล์คำอธิบายปลั๊กอิน |
 | `/ecu:add-menu-button <where> <label>` | เพิ่มคำสั่งในเมนู Tools แถบเครื่องมือ หรือเมนูคลิกขวาใน Content Browser |
 | `/ecu:add-editor-tab <Name>` | สร้างแท็บ Slate ที่ยึดกับหน้าต่างได้ พร้อมรายการเมนูสำหรับเปิดแท็บ |
-| `/ecu:add-details-customization <Type>` | ตรวจสอบว่าข้อมูลกำกับของ UPROPERTY เพียงพอหรือไม่ ก่อนปรับแต่งแผง Details |
+| `/ecu:details-panel-customization <Type>` | ตรวจสอบว่าข้อมูลกำกับของ UPROPERTY เพียงพอหรือไม่ ก่อนปรับแต่งแผง Details |
+| `/ecu:add-details-customization <Type>` | ชื่อเดิมของ `details-panel-customization` ใช้เมื่อระบุชื่อนี้โดยตรงเท่านั้น |
 | `/ecu:add-settings-page <what>` | เพิ่มการตั้งค่าส่วนตัวใน Editor Preferences หรือค่าเริ่มต้นที่ใช้ร่วมกันใน Project Settings |
 | `/ecu:add-asset-type <Name>` | กำหนดประเภทแอสเซ็ต คลาสสำหรับสร้างแอสเซ็ต และคำนำหน้าชื่อ |
 | `/ecu:add-commandlet <Name>` | สร้างงานประมวลผลแบบกลุ่มโดยไม่มีส่วนติดต่อผู้ใช้ ค่าเริ่มต้นจะแสดงตัวอย่างเท่านั้น |

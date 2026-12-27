@@ -168,7 +168,8 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | 預覽並新增 Editor 或 Runtime 模組，同步更新外掛程式描述檔。 |
 | `/ecu:add-menu-button <where> <label>` | 在工具選單、工具列或內容瀏覽器的快顯選單中新增項目。 |
 | `/ecu:add-editor-tab <Name>` | 使用 Slate 建立可停駐的分頁，並加入開啟該分頁的選單項目。 |
-| `/ecu:add-details-customization <Type>` | 先確認 UPROPERTY 中繼資料能否滿足需求，再視需要自訂詳細資料面板。 |
+| `/ecu:details-panel-customization <Type>` | 先確認 UPROPERTY 中繼資料能否滿足需求，再視需要自訂詳細資料面板。 |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization` 的舊名稱，僅在明確要求時使用。 |
 | `/ecu:add-settings-page <what>` | 在 Editor Preferences 中新增個人偏好設定，或在 Project Settings 中新增團隊共用的預設值。 |
 | `/ecu:add-asset-type <Name>` | 建立自訂資產類別、資產定義與工廠，並指定命名前綴。 |
 | `/ecu:add-commandlet <Name>` | 建立不需要圖形介面的批次作業，預設僅預覽。 |

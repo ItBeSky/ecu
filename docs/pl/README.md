@@ -168,7 +168,8 @@ Tabela zawiera 43 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Dodaje moduł i aktualizuje deskryptor wtyczki |
 | `/ecu:add-menu-button <where> <label>` | Dodaje polecenie do menu lub paska narzędzi |
 | `/ecu:add-editor-tab <Name>` | Tworzy dokowaną kartę z panelem Slate |
-| `/ecu:add-details-customization <Type>` | Dostosowuje układ panelu Details |
+| `/ecu:details-panel-customization <Type>` | Dostosowuje układ panelu Details |
+| `/ecu:add-details-customization <Type>` | Poprzednia nazwa `details-panel-customization`. Tylko na wyraźne żądanie. |
 | `/ecu:add-settings-page <what>` | Dodaje ustawienia osobiste w Editor Preferences lub wspólne wartości domyślne w Project Settings. |
 | `/ecu:add-asset-type <Name>` | Definiuje typ zasobu, fabrykę i prefiks nazwy |
 | `/ecu:add-commandlet <Name>` | Pokazuje plan zadania wsadowego bez interfejsu graficznego |

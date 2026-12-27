@@ -442,7 +442,7 @@ Run `node --test tests/context.test.mjs tests/workflows.test.mjs` for source and
 | `detailsClose` | A closing inspector can report text after losing its targets | Panel identities, pending text, no write or new history, one fresh edit after reopening |
 | `detailsUnlock` | A refresh can retain the wrong pair even when the counts match | Actual identities, discarded draft, sibling focus and draft, correct selection after sync |
 
-Follow [custom input](../skills/add-details-customization/SKILL.md#custom-input) and [inspector targets](../skills/add-details-customization/SKILL.md#inspector-targets). Keep a small event trace and a screenshot when the visible field matters. Reuse matching evidence for unchanged behavior. A replay that reproduces a stock defect establishes the failure.
+Follow [custom input](../skills/details-panel-customization/SKILL.md#custom-input) and [inspector targets](../skills/details-panel-customization/SKILL.md#inspector-targets). Keep a small event trace and a screenshot when the visible field matters. Reuse matching evidence for unchanged behavior. A replay that reproduces a stock defect establishes the failure.
 
 ## CQTest fixtures
 

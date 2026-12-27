@@ -168,7 +168,8 @@ Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Mostra as alterações, adiciona um módulo do tipo Editor ou Runtime e atualiza o descritor do plugin. |
 | `/ecu:add-menu-button <where> <label>` | Adiciona uma ação ao menu Ferramentas, à barra de ferramentas ou ao menu do Navegador de Conteúdo. |
 | `/ecu:add-editor-tab <Name>` | Cria uma aba acoplável com um painel do Slate e uma opção de menu para abri-la. |
-| `/ecu:add-details-customization <Type>` | Personaliza o painel Detalhes após verificar se os metadados de UPROPERTY são suficientes. |
+| `/ecu:details-panel-customization <Type>` | Personaliza o painel Detalhes após verificar se os metadados de UPROPERTY são suficientes. |
+| `/ecu:add-details-customization <Type>` | Nome anterior de `details-panel-customization`. Usado apenas mediante solicitação explícita. |
 | `/ecu:add-settings-page <what>` | Adiciona preferências pessoais em Editor Preferences ou valores padrão compartilhados em Project Settings. |
 | `/ecu:add-asset-type <Name>` | Cria um tipo de ativo com classe, definição, fábrica e prefixo de nome. |
 | `/ecu:add-commandlet <Name>` | Cria uma tarefa em lote sem interface gráfica. Por padrão, simula a execução. |

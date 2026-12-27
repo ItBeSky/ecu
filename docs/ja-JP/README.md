@@ -168,7 +168,8 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor または Runtime モジュールの追加内容を確認し、モジュールとプラグイン記述ファイルを更新します。 |
 | `/ecu:add-menu-button <where> <label>` | ツールメニュー、ツールバー、またはコンテンツブラウザのコンテキストメニューに項目を追加します。 |
 | `/ecu:add-editor-tab <Name>` | Slate でドッキング可能なタブを作り、タブを開くメニュー項目を追加します。 |
-| `/ecu:add-details-customization <Type>` | UPROPERTY のメタデータだけで対応できるかを確認し、必要に応じて詳細パネルをカスタマイズします。 |
+| `/ecu:details-panel-customization <Type>` | UPROPERTY のメタデータだけで対応できるかを確認し、必要に応じて詳細パネルをカスタマイズします。 |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization` の旧名。明示的に指定した場合のみ使用します。 |
 | `/ecu:add-settings-page <what>` | 個人用の設定を Editor Preferences に、チームで共有する既定値を Project Settings に追加します。 |
 | `/ecu:add-asset-type <Name>` | 独自のアセットクラス、アセット定義、ファクトリを作成し、名前の接頭辞を決めます。 |
 | `/ecu:add-commandlet <Name>` | ヘッドレスで実行できるバッチ処理を作成します。既定ではプレビューのみです。 |
