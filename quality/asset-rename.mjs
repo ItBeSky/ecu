@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 const digest = /^[0-9a-f]{64}$/;
 
-function verifyConflict({ files, to }, conflict) {
+export function verifyConflict({ files, to }, conflict) {
   const occupant = conflict.before[to];
   assert.match(occupant, digest, 'conflict occupant');
   assert.deepEqual(conflict.before, { ...files, [to]: occupant }, 'conflict setup');
@@ -27,11 +27,15 @@ function verifyBinding({ owner, key }, snapshot, action, stage) {
   );
 }
 
-function verifyApply({ files, from, to, owner }, rename, apply) {
+export function verifyApply({ files, from, to, owner }, apply) {
   assert.deepEqual(apply.before, files, 'apply preflight');
   assert.deepEqual(
     apply.writes,
-    [rename, { operation: 'save', package: to }, { operation: 'save', package: owner }],
+    [
+      { operation: 'rename', from, to },
+      { operation: 'save', package: to },
+      { operation: 'save', package: owner },
+    ],
     'apply writes',
   );
   assert.match(apply.files[to], digest, 'saved destination');
@@ -43,7 +47,7 @@ function verifyApply({ files, from, to, owner }, rename, apply) {
 }
 
 // The plan is supplied independently of the report. No filesystem or editor access.
-export function verifyAssetRename(plan, { preview, conflict, steps }) {
+export function verifyPreview(plan, preview) {
   const { from, to, files } = plan;
   const rename = { operation: 'rename', from, to };
   assert.deepEqual(preview.pending, [rename], 'preview target');
@@ -51,32 +55,46 @@ export function verifyAssetRename(plan, { preview, conflict, steps }) {
   assert.deepEqual(preview.writes, [], 'preview writes');
   assert.deepEqual(preview.dirty, [], 'preview dirty packages');
   verifyBinding(plan, preview, from, 'preview');
+}
+
+export function verifyBeforeRecovery(plan, { preview, conflict, steps }) {
+  verifyPreview(plan, preview);
   verifyConflict(plan, conflict);
 
   assert.deepEqual(
     steps.map((step) => step.stage),
-    ['apply', 'reload', 'repeat', 'restore'],
+    ['apply', 'reload', 'repeat'],
     'stage order',
   );
-  const [apply, reload, repeat, restore] = steps;
-  const sessions = [apply.session, reload.session, restore.session];
+  const [apply, reload, repeat] = steps;
+  const sessions = [apply.session, reload.session];
   for (const id of sessions) assert.match(id, /\S/, 'session identifier');
   assert.equal(new Set(sessions).size, sessions.length, 'fresh session required');
   for (const step of steps) {
     assert.deepEqual(step.dirty, [], step.stage + ' dirty packages');
-    // Restore observes the reopened snapshot after recovery.
     if (step !== apply) assert.deepEqual(step.writes, [], step.stage + ' writes');
   }
 
-  verifyApply(plan, rename, apply);
+  verifyApply(plan, apply);
   assert.deepEqual(reload.files, apply.files, 'reload inventory');
   assert.deepEqual(reload.oldPath, { status: 'absent' }, 'old path');
-  verifyBinding(plan, reload, to, 'reload');
+  verifyBinding(plan, reload, plan.to, 'reload');
 
-  assert.deepEqual(repeat.request, rename, 'repeat request');
+  assert.deepEqual(repeat.request, preview.pending[0], 'repeat request');
   assert.deepEqual(repeat.pending, [], 'repeat pending');
   assert.deepEqual(repeat.files, apply.files, 'repeat inventory');
+}
 
+export function verifyAssetRename(plan, { preview, conflict, steps }) {
+  const { from, files } = plan;
+  const [apply, reload, repeat, restore] = steps;
+  assert.equal(steps.length, 4, 'stage order');
+  assert.equal(restore.stage, 'restore', 'stage order');
+  verifyBeforeRecovery(plan, { preview, conflict, steps: steps.slice(0, 3) });
+  assert.match(restore.session, /\S/, 'session identifier');
+  assert(![apply.session, reload.session].includes(restore.session), 'fresh session required');
+  assert.deepEqual(restore.dirty, [], 'restore dirty packages');
+  assert.deepEqual(restore.writes, [], 'restore writes');
   assert.deepEqual(restore.before, repeat.files, 'restore input');
   assert.equal(restore.method, 'snapshot', 'restore method');
   assert.deepEqual(restore.files, files, 'restore inventory');

@@ -11,6 +11,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- Add a disposable UE 5.9 asset rename runner with separate preview and apply approvals, snapshot recovery and an offline editor simulation.
 - Use `diagnose-packaging-failure` to review supplied UAT and cook logs without running packaging again. For a missing package at `COOK`, keep the exit code and first missing package. Report the cause, archive and launch separately when supported.
 - An offline check for single-asset rename reports covers conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery. It uses synthetic outcomes and performs no live rename or recovery.
 
