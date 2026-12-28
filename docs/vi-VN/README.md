@@ -168,8 +168,9 @@ Bảng dưới đây liệt kê 43 quy trình theo cú pháp Claude Code. Thay `
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Thêm mô-đun và cập nhật tệp mô tả |
 | `/ecu:add-menu-button <where> <label>` | Thêm thao tác vào trình đơn hoặc thanh công cụ |
 | `/ecu:add-editor-tab <Name>` | Tạo thẻ Slate có thể neo vào cửa sổ |
-| `/ecu:details-panel-customization <Type>` | Tùy chỉnh bảng Details |
-| `/ecu:add-details-customization <Type>` | Tên cũ của `details-panel-customization`. Chỉ dùng khi được yêu cầu rõ ràng. |
+| `/ecu:details-panel-customization-and-review <Type>` | Tùy chỉnh hoặc rà soát bảng Details |
+| `/ecu:details-panel-customization <Type>` | Tên cũ của `details-panel-customization-and-review`. Chỉ dùng khi được yêu cầu rõ ràng. |
+| `/ecu:add-details-customization <Type>` | Tên cũ của `details-panel-customization-and-review`. Chỉ dùng khi được yêu cầu rõ ràng. |
 | `/ecu:add-settings-page <what>` | Thêm tùy chọn cá nhân vào Editor Preferences hoặc giá trị mặc định dùng chung vào Project Settings. |
 | `/ecu:add-asset-type <Name>` | Định nghĩa loại tài nguyên, lớp tạo tài nguyên và tiền tố tên |
 | `/ecu:add-commandlet <Name>` | Xem trước tác vụ hàng loạt không cần giao diện |

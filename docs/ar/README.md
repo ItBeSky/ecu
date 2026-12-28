@@ -168,8 +168,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | إضافة وحدة وتحديث ملف الوصف |
 | `/ecu:add-menu-button <where> <label>` | إضافة إجراء إلى قائمة أو شريط أدوات |
 | `/ecu:add-editor-tab <Name>` | إنشاء علامة تبويب Slate قابلة للإرساء |
-| `/ecu:details-panel-customization <Type>` | تخصيص لوحة Details |
-| `/ecu:add-details-customization <Type>` | الاسم السابق للأمر `details-panel-customization`. يلزم طلبه صراحةً. |
+| `/ecu:details-panel-customization-and-review <Type>` | تخصيص لوحة Details أو مراجعتها |
+| `/ecu:details-panel-customization <Type>` | الاسم السابق للأمر `details-panel-customization-and-review`. يلزم طلبه صراحةً. |
+| `/ecu:add-details-customization <Type>` | الاسم السابق للأمر `details-panel-customization-and-review`. يلزم طلبه صراحةً. |
 | `/ecu:add-settings-page <what>` | الإعدادات الشخصية في Editor Preferences والقيم الافتراضية المشتركة في Project Settings |
 | `/ecu:add-asset-type <Name>` | تعريف نوع أصل ومصنع لإنشائه وبادئة لتسميته |
 | `/ecu:add-commandlet <Name>` | معاينة معالجة دفعة من المهام دون واجهة رسومية |

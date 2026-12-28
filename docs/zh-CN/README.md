@@ -168,8 +168,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | 预览并添加 Editor 或 Runtime 模块，同步更新插件描述文件。 |
 | `/ecu:add-menu-button <where> <label>` | 向工具菜单、工具栏或内容浏览器的上下文菜单添加入口。 |
 | `/ecu:add-editor-tab <Name>` | 用 Slate 创建可停靠的选项卡，并添加打开该选项卡的菜单项。 |
-| `/ecu:details-panel-customization <Type>` | 先判断 UPROPERTY 元数据是否够用，再按需定制细节面板。 |
-| `/ecu:add-details-customization <Type>` | `details-panel-customization` 的旧名称，仅在明确请求时使用。 |
+| `/ecu:details-panel-customization-and-review <Type>` | 先判断 UPROPERTY 元数据是否够用，再定制或审查细节面板。 |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review` 的旧名称，仅在明确请求时使用。 |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review` 的旧名称，仅在明确请求时使用。 |
 | `/ecu:add-settings-page <what>` | 在 Editor Preferences 中添加个人偏好设置，或在 Project Settings 中添加团队共享的默认值。 |
 | `/ecu:add-asset-type <Name>` | 创建自定义资产类、资产定义和工厂，并指定命名前缀。 |
 | `/ecu:add-commandlet <Name>` | 创建无需图形界面的批处理任务，默认只预览。 |

@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Request: `$ARGUMENTS`
 
-Read `${ECU_ROOT}/skills/details-panel-customization/SKILL.md` and follow it with the original request unchanged. Keep the caller's scope, restrictions and approvals. If the file is unavailable, stop and report the missing workflow.
+Read `${ECU_ROOT}/skills/details-panel-customization-and-review/SKILL.md` and follow it with the original request unchanged. Keep the caller's scope, restrictions and approvals. If the file is unavailable, stop and report the missing workflow.

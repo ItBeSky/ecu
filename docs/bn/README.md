@@ -168,8 +168,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | মডিউল যোগ করে প্লাগইনের ডেসক্রিপ্টর হালনাগাদ করে |
 | `/ecu:add-menu-button <where> <label>` | মেনু বা টুলবারে একটি অ্যাকশন যোগ করে |
 | `/ecu:add-editor-tab <Name>` | ডক করা যায় এমন একটি Slate ট্যাব তৈরি করে |
-| `/ecu:details-panel-customization <Type>` | Details প্যানেল প্রয়োজনমতো সাজায় |
-| `/ecu:add-details-customization <Type>` | `details-panel-customization`-এর আগের নাম। সরাসরি অনুরোধ করলেই চলে। |
+| `/ecu:details-panel-customization-and-review <Type>` | Details প্যানেল প্রয়োজনমতো সাজায় বা পর্যালোচনা করে |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review`-এর আগের নাম। সরাসরি অনুরোধ করলেই চলে। |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review`-এর আগের নাম। সরাসরি অনুরোধ করলেই চলে। |
 | `/ecu:add-settings-page <what>` | ব্যক্তিগত সেটিংসের জন্য Editor Preferences এবং সবার জন্য প্রযোজ্য ডিফল্ট মানের জন্য Project Settings ব্যবহার করে |
 | `/ecu:add-asset-type <Name>` | অ্যাসেটের ধরন, ফ্যাক্টরি ও নামের প্রিফিক্স নির্ধারণ করে |
 | `/ecu:add-commandlet <Name>` | গ্রাফিক্যাল ইন্টারফেস ছাড়া চলবে এমন ব্যাচ কাজের পরিকল্পনা দেখায় |

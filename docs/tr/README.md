@@ -168,8 +168,9 @@ Aşağıdaki 43 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Modül ekler ve eklenti tanım dosyasını günceller |
 | `/ecu:add-menu-button <where> <label>` | Menüye veya araç çubuğuna bir işlem ekler |
 | `/ecu:add-editor-tab <Name>` | Sabitlenebilir bir Slate sekmesi oluşturur |
-| `/ecu:details-panel-customization <Type>` | Details panelini özelleştirir |
-| `/ecu:add-details-customization <Type>` | `details-panel-customization` komutunun önceki adı. Yalnızca açıkça istendiğinde kullanılır. |
+| `/ecu:details-panel-customization-and-review <Type>` | Details panelini özelleştirir veya inceler |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review` komutunun önceki adı. Yalnızca açıkça istendiğinde kullanılır. |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review` komutunun önceki adı. Yalnızca açıkça istendiğinde kullanılır. |
 | `/ecu:add-settings-page <what>` | Kişisel ayarları Editor Preferences bölümüne, ortak varsayılan değerleri Project Settings bölümüne ekler. |
 | `/ecu:add-asset-type <Name>` | Varlık türünü, fabrikasını ve ad önekini tanımlar |
 | `/ecu:add-commandlet <Name>` | Grafik arayüzü olmadan çalışacak bir toplu işlemi önizler |
