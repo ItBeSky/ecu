@@ -25,7 +25,9 @@ require(hashlib.sha256(payload).hexdigest() == os.getenv("ECU_RENAME_REQUEST"), 
 request = json.loads(payload)
 stage = request["stage"]
 ticket = os.getenv("ECU_RENAME_TICKET")
-require(ticket and ticket == request["ticket"] and Path(request["project"]) == project
+require(ticket, "Missing fixture ticket")
+requested_project = Path(request["project"])
+require(ticket == request["ticket"] and requested_project.is_absolute() and requested_project.resolve() == project
         and stage == root.name and not (root / "result.json").exists(), "Invalid fixture request")
 content = root / "Content"
 source = "/Game/Input/Actions/IA_MouseLook"

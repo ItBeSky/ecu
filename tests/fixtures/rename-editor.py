@@ -8,14 +8,15 @@ import sys
 from types import SimpleNamespace as NS
 
 fault, project, *args = sys.argv[1:]
-root = Path.cwd()
+# Windows can pass an 8.3 spelling of the temporary directory to the child process.
+root = Path.cwd().resolve()
 stage = root.name
 assert root.parent.parent.name.startswith("ecu-v6-offline-")
-assert Path(project) == root / "RenameLab.uproject"
+assert Path(project).is_absolute() and Path(project).resolve() == root / "RenameLab.uproject"
 script = Path(next(a[8:] for a in args if a.startswith("-script=")))
 assert script.resolve() == root / "commandlet.py"
 log = Path(next(a[8:] for a in args if a.startswith("-abslog=")))
-assert log == root / "Editor.log"
+assert log.is_absolute() and log.resolve() == root / "Editor.log"
 src = "/Game/Input/Actions/IA_MouseLook"
 dst = src + "_V6"
 owner = "/Game/Input/IMC_MouseLook"
@@ -124,6 +125,17 @@ sys.modules["unreal"] = NS(
 )
 if fault == "missing-ticket":
     os.environ.pop("ECU_RENAME_TICKET", None)
+if fault in ("project-alias", "wrong-project"):
+    # Provide a matching digest so this tests project identity independently of request integrity.
+    request = root / "request.json"
+    data = json.loads(request.read_bytes())
+    folder = root / "Content"
+    if fault == "project-alias":
+        folder = folder / ".."
+    data["project"] = str(folder / "RenameLab.uproject")
+    payload = json.dumps(data).encode()
+    request.write_bytes(payload)
+    os.environ["ECU_RENAME_REQUEST"] = hashlib.sha256(payload).hexdigest()
 if fault == "changed-request" and stage == "apply":
     request = root / "request.json"
     data = json.loads(request.read_text())

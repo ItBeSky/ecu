@@ -109,8 +109,21 @@ test('snapshot drift after preview blocks the conflict setup and all subsequent 
   assert.deepEqual(f.calls, ['seed', 'preview']);
 });
 
+const missingTicket = /RuntimeError: Missing fixture ticket\r?\n?$/;
+
+test('a traceback from the fixtures directory is not a missing ticket', () => {
+  assert.doesNotMatch('  File "tests\\fixtures\\rename-editor.py", line 16\r\nAssertionError\r\n', missingTicket);
+});
+
+test('an equivalent absolute project path passes the preview guard', (t) => {
+  const f = fixture(t, 'project-alias');
+  f.preview();
+  assert.deepEqual(f.calls, ['seed', 'preview']);
+});
+
 for (const [fault, last, reason] of [
-  ['missing-ticket', 'seed', /fixture/i],
+  ['missing-ticket', 'seed', missingTicket],
+  ['wrong-project', 'seed', /RuntimeError: Invalid fixture request\r?\n?$/],
   ['soft-only', 'preview', /binding/i],
   ['extra-owner', 'preview', /referencer/i],
   ['dirty', 'conflict', /dirty/i],
