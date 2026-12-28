@@ -158,7 +158,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 ## مسارات العمل
 
-يعرض الجدول مسارات العمل البالغ عددها 42 بصيغة Claude Code. استبدل البادئة `/ecu:` بالبادئة `$ecu:` في Codex أو `/ecu-` في Antigravity أو `ecu-` للمهارات المحمولة. اطلب البناء وتحزيم اللعبة وفحص المواد صراحةً.
+يعرض الجدول 43 مسار عمل واسمين سابقين للوحة Details بصيغة Claude Code. استبدل البادئة `/ecu:` بالبادئة `$ecu:` في Codex أو `/ecu-` في Antigravity أو `ecu-` للمهارات المحمولة. اطلب البناء وتحزيم اللعبة وفحص المواد صراحةً.
+
+وفق [قواعد الاختيار](../../COMPATIBILITY.md#workflow-coverage)، يمكن للعميل اختيار 42 مدخلًا تلقائيًا في كل تخطيط. تحقّق مما اختاره فعليًا في الجلسة.
 
 | الأمر | الوظيفة |
 | --- | --- |
@@ -168,7 +170,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | إضافة وحدة وتحديث ملف الوصف |
 | `/ecu:add-menu-button <where> <label>` | إضافة إجراء إلى قائمة أو شريط أدوات |
 | `/ecu:add-editor-tab <Name>` | إنشاء علامة تبويب Slate قابلة للإرساء |
-| `/ecu:add-details-customization <Type>` | تخصيص لوحة Details |
+| `/ecu:details-panel-customization-and-review <Type>` | تخصيص لوحة Details أو مراجعتها |
+| `/ecu:details-panel-customization <Type>` | الاسم السابق للأمر `details-panel-customization-and-review`. يلزم طلبه صراحةً. |
+| `/ecu:add-details-customization <Type>` | الاسم السابق للأمر `details-panel-customization-and-review`. يلزم طلبه صراحةً. |
 | `/ecu:add-settings-page <what>` | الإعدادات الشخصية في Editor Preferences والقيم الافتراضية المشتركة في Project Settings |
 | `/ecu:add-asset-type <Name>` | تعريف نوع أصل ومصنع لإنشائه وبادئة لتسميته |
 | `/ecu:add-commandlet <Name>` | معاينة معالجة دفعة من المهام دون واجهة رسومية |
@@ -183,6 +187,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-blueprint-branches <question>` | يتتبع فروع Blueprint ويقارن قيم النسخ من السجلات المقدمة فقط. |
 | `/ecu:review-blueprint-undo-redo <question>` | يراجع نتائج التراجع والإعادة في Blueprint قبل التجميع وبعده استنادًا إلى السجلات المقدمة فقط، من دون تغيير حالة المحرر. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | يتتبّع الأصل المفقود أو المحمّل بشكل غير صحيح من مرجعه في المصدر إلى موضع استخدامه وقت التشغيل دون تعديل المشروع. |
+| `/ecu:diagnose-packaging-failure <question>` | يقرأ سجلات UAT و`COOK` المقدّمة فقط دون إعادة التحزيم. يذكر رمز الخروج وأول حزمة مفقودة. يلزم دليل مستقل لكل من السبب وإنشاء الأرشيف والتشغيل. |
 | `/ecu:review-game-features <question>` | يراجع تبعيات إضافات Game Feature الاختيارية وكيفية إضافة المكوّنات وإزالتها استنادًا إلى السجلات المقدمة فقط، من دون تغيير المشروع. |
 | `/ecu:review-level-switches <question>` | يقارن القيم الحالية في المحرّر بالقيم المحفوظة، ويوضّح ما قد يضيع من تعديلات غير محفوظة عند تبديل المستوى أو إعادة تحميله أو إنشاء مستوى جديد، من دون تغيير حالة المحرّر. |
 | `/ecu:trace-ability <question>` | يستند إلى السجلات الموجودة لتشخيص مشكلات منح القدرات وتفعيلها وتكلفتها وفترات الانتظار والتنبؤ من جانب العميل في نظام GAS، من دون تفعيل أي قدرة أو تغيير حالة اللعبة. |
@@ -199,7 +204,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | تحديد الهدف وبناؤه أو إعداد ملف التشغيل |
 | `/ecu:validate-content <scope>` | تشغيل أدوات التحقق الحالية المكتوبة بلغة C++ على الأصول |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | إنشاء أرشيف للعبة مع خيار اختبار خريطة بدء التشغيل |
-| `/ecu:test [filter]` | تشغيل الاختبارات الآلية في المحرر أو دون واجهة رسومية |
+| `/ecu:test [filter]` | تشغيل الاختبارات الآلية في المحرر أو دون واجهة رسومية. عند مراجعة استعادة المخزون بعد إعادة تشغيل اللعبة، يقارن معرّفات العناصر (ID) من السجلات المقدّمة فقط. |
 | `/ecu:review [base or files]` | مراجعة التغييرات بشكل مستقل وترتيب الملاحظات حسب الخطورة |
 | `/ecu:fix-bug <what goes wrong>` | إعادة إنتاج الخلل باختبار والتحقق من الإصلاح |
 | `/ecu:refactor <what>` | إعادة تنظيم الشفرة مع الحفاظ على السلوك |
@@ -209,6 +214,8 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 أرفق بطلبك السجلات ذات الصلة وحدّد المشهد أو الأصل المعني ووقت ظهور المشكلة.
 
+- بعد إلغاء قفل لوحة Details، قارن معرّفات العناصر وسجلّ المعاملات والقيم قبل إلغاء القفل وبعد المزامنة. إذا غاب السجلّ، فلا تسمح بالتعديل.
+- يفحص مدقّق إعادة تسمية أصل واحد تقارير محاكاة دون تشغيل المحرّر. تتطلب المعاينة الفعلية والتغييرات موافقتين منفصلتين.
 - حدّد بالاسم ما تريد استيراده من [Fab](../../skills/unreal-mcp/references/fab-install.md) واقتصر على المحتوى الذي تملكه أو المتاح مجانًا. أكّد المشروع والصيغة ووافق على المعاينة قبل التنزيل. بعد أن يُنهي المحرّر الاستيراد، تحقّق من النتيجة وامنح موافقة منفصلة على حفظ الحزم الجديدة غير المحفوظة التي تحدّدها من عملية الاستيراد هذه دون سواها.
 - استخدم `fix-bug` لمقارنة إعدادات التصادم والتداخل في [Chaos](../../skills/unreal-standards/references/physics-collision.md) على كلا المكوّنين. قبل تبديل الخريطة، راجع خلايا [World Partition](../../skills/unreal-standards/references/world-partition.md) وطبقات Data Layers وحزم OFPA الخارجية.
 - قارن ارتباطات العناصر وتوقيت تبديل الكاميرات في [Sequencer](../../skills/unreal-standards/references/sequencer.md) بالإطارات التي أنتجها Movie Render Graph.

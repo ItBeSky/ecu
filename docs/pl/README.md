@@ -158,7 +158,9 @@ Sprawdź układ modułów, zależności i możliwe konflikty nazw. Po zatwierdze
 
 ## Dostępne zadania
 
-Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
+Tabela przedstawia 43 procedury i dwie starsze nazwy polecenia panelu Details w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
+
+Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym układzie klient może automatycznie wybrać jedną z 42 pozycji. Sprawdź w sesji, którą wybrał.
 
 | Polecenie | Działanie |
 | --- | --- |
@@ -168,7 +170,9 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Dodaje moduł i aktualizuje deskryptor wtyczki |
 | `/ecu:add-menu-button <where> <label>` | Dodaje polecenie do menu lub paska narzędzi |
 | `/ecu:add-editor-tab <Name>` | Tworzy dokowaną kartę z panelem Slate |
-| `/ecu:add-details-customization <Type>` | Dostosowuje układ panelu Details |
+| `/ecu:details-panel-customization-and-review <Type>` | Dostosowuje lub sprawdza układ panelu Details |
+| `/ecu:details-panel-customization <Type>` | Poprzednia nazwa `details-panel-customization-and-review`. Tylko na wyraźne żądanie. |
+| `/ecu:add-details-customization <Type>` | Poprzednia nazwa `details-panel-customization-and-review`. Tylko na wyraźne żądanie. |
 | `/ecu:add-settings-page <what>` | Dodaje ustawienia osobiste w Editor Preferences lub wspólne wartości domyślne w Project Settings. |
 | `/ecu:add-asset-type <Name>` | Definiuje typ zasobu, fabrykę i prefiks nazwy |
 | `/ecu:add-commandlet <Name>` | Pokazuje plan zadania wsadowego bez interfejsu graficznego |
@@ -183,6 +187,7 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:trace-blueprint-branches <question>` | Śledzi rozgałęzienia Blueprintu i porównuje wartości instancji na podstawie podanych danych. |
 | `/ecu:review-blueprint-undo-redo <question>` | Sprawdza wyniki operacji Cofnij i Ponów w Blueprincie przed kompilacją i po niej. Korzysta tylko z dostarczonych danych i nie zmienia stanu edytora. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Śledzi brakujący lub błędnie wczytany zasób od pierwotnego odwołania po użycie podczas działania gry, bez zmieniania projektu. |
+| `/ecu:diagnose-packaging-failure <question>` | Czyta tylko dostarczone logi UAT i `COOK`. Podaje kod wyjścia i pierwszy brakujący pakiet bez ponownego pakowania. Przyczyna, utworzenie archiwum i uruchomienie gry wymagają osobnych dowodów. |
 | `/ecu:review-game-features <question>` | Wyłącznie na podstawie dostarczonych danych sprawdza zależności opcjonalnych wtyczek Game Feature oraz dodawanie i usuwanie komponentów aktorów, nie zmieniając projektu. |
 | `/ecu:review-level-switches <question>` | Porównuje bieżące wartości z zapisanymi i wskazuje, które niezapisane zmiany mogą zniknąć przy zmianie poziomu, jego ponownym wczytaniu lub utworzeniu nowego poziomu. Nie zmienia stanu edytora. |
 | `/ecu:trace-ability <question>` | Na podstawie istniejących logów sprawdza przyznawanie i aktywację umiejętności w GAS, ich koszty i czasy odnowienia oraz predykcję po stronie klienta. Nie aktywuje umiejętności ani nie zmienia stanu gry. |
@@ -199,7 +204,7 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Wybiera cel i uruchamia kompilację lub przygotowuje skrypt do jej uruchomienia |
 | `/ecu:validate-content <scope>` | Sprawdza zasoby za pomocą istniejących walidatorów C++ |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Tworzy archiwum gry i opcjonalnie sprawdza mapę startową |
-| `/ecu:test [filter]` | Uruchamia testy automatyczne w edytorze lub bez interfejsu graficznego |
+| `/ecu:test [filter]` | Uruchamia testy automatyczne w edytorze lub bez interfejsu graficznego. Przy ocenie odtworzenia ekwipunku po ponownym uruchomieniu gry porównuje identyfikatory (ID) przedmiotów wyłącznie na podstawie dostarczonych zapisów. |
 | `/ecu:review [base or files]` | Niezależnie ocenia zmiany i klasyfikuje problemy według wagi |
 | `/ecu:fix-bug <what goes wrong>` | Odtwarza błąd w teście i potwierdza skuteczność poprawki |
 | `/ecu:refactor <what>` | Zmienia strukturę kodu bez zmiany jego zachowania |
@@ -209,6 +214,8 @@ Tabela zawiera 42 polecenia w składni Claude Code. Zastąp prefiks `/ecu:` odpo
 
 Dołącz do pytania odpowiednie logi lub zrzuty i wskaż, w której scenie lub przy którym zasobie wystąpił problem oraz kiedy go zaobserwowano.
 
+- Porównaj identyfikatory obiektów, historię transakcji i wartości przed odblokowaniem panelu Details i po synchronizacji. Jeśli brakuje historii, pozostaw edycję zablokowaną.
+- Kontrola offline sprawdza symulowane raporty ze zmiany nazwy jednego zasobu. Uzyskaj osobną zgodę na podgląd w projekcie i na wprowadzenie zmian.
 - Podaj nazwę zasobu, który chcesz zaimportować z [Fab](../../skills/unreal-mcp/references/fab-install.md). Wybierz tylko zasób, który już masz lub który jest bezpłatny. Potwierdź projekt i format, a przed pobraniem zatwierdź podgląd. Gdy edytor zakończy import, sprawdź wynik. Wskaż nowe, niezapisane pakiety z tego importu i osobno zatwierdź zapis tylko tych pakietów.
 - Za pomocą `fix-bug` porównaj ustawienia kolizji i nakładania się obu komponentów w [Chaos](../../skills/unreal-standards/references/physics-collision.md). Przed zmianą mapy sprawdź komórki [World Partition](../../skills/unreal-standards/references/world-partition.md), warstwy Data Layers i zewnętrzne pakiety OFPA.
 - Porównaj powiązania obiektów i momenty przełączenia kamer w edytorze [Sequencer](../../skills/unreal-standards/references/sequencer.md) z klatkami wygenerowanymi przez Movie Render Graph.

@@ -158,7 +158,9 @@ Prüfe die Modulstruktur, die Abhängigkeiten und mögliche Namenskonflikte. Beg
 
 ## Arbeitsabläufe
 
-Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `/ecu:` in Codex durch `$ecu:`, in Antigravity durch `/ecu-` und bei portablen Skills durch `ecu-`. Fordere den Build, das Erstellen des Spielpakets und die Materialprüfung ausdrücklich an.
+Die Tabelle zeigt 43 Arbeitsabläufe und zwei ältere Befehlsnamen für das Details-Panel in der Syntax von Claude Code. Ersetze `/ecu:` in Codex durch `$ecu:`, in Antigravity durch `/ecu-` und bei portablen Skills durch `ecu-`. Fordere den Build, das Erstellen des Spielpakets und die Materialprüfung ausdrücklich an.
+
+Nach den [Auswahlregeln](../../COMPATIBILITY.md#workflow-coverage) kommen in jeder Variante 42 Einträge für die automatische Auswahl infrage. Prüfe in der Sitzung, welchen der Client tatsächlich gewählt hat.
 
 | Befehl | Funktion |
 | --- | --- |
@@ -168,7 +170,9 @@ Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Zeigt die geplanten Änderungen, fügt ein Editor- oder Runtime-Modul hinzu und aktualisiert den Plugin-Deskriptor. |
 | `/ecu:add-menu-button <where> <label>` | Ergänzt eine Aktion im Menü Tools, in der Werkzeugleiste oder im Menü des Content Browsers. |
 | `/ecu:add-editor-tab <Name>` | Erstellt eine andockbare Registerkarte mit einem Slate-Panel und einem Menüeintrag zum Öffnen. |
-| `/ecu:add-details-customization <Type>` | Passt das Details-Panel an und prüft zuvor, ob die Metadaten von UPROPERTY ausreichen. |
+| `/ecu:details-panel-customization-and-review <Type>` | Prüft, ob die Metadaten von UPROPERTY ausreichen, und passt das Details-Panel an oder überprüft es. |
+| `/ecu:details-panel-customization <Type>` | Früherer Name für `details-panel-customization-and-review`. Nur auf ausdrückliche Anfrage. |
+| `/ecu:add-details-customization <Type>` | Früherer Name für `details-panel-customization-and-review`. Nur auf ausdrückliche Anfrage. |
 | `/ecu:add-settings-page <what>` | Legt persönliche Einstellungen in Editor Preferences oder gemeinsame Standardwerte in Project Settings an. |
 | `/ecu:add-asset-type <Name>` | Definiert einen Asset-Typ mit Klasse, Asset-Definition, Factory und Namenspräfix. |
 | `/ecu:add-commandlet <Name>` | Erstellt einen Stapelauftrag ohne grafische Oberfläche. Standardmäßig führt ECU einen Probelauf aus. |
@@ -183,6 +187,7 @@ Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 | `/ecu:trace-blueprint-branches <question>` | Verfolgt Blueprint-Verzweigungen und vergleicht Instanzwerte anhand der bereitgestellten Daten. |
 | `/ecu:review-blueprint-undo-redo <question>` | Prüft anhand der vorliegenden Aufzeichnungen die Ergebnisse von Undo und Redo im Blueprint vor und nach dem Kompilieren. Der Editor bleibt unverändert. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Verfolgt fehlende oder falsch geladene Assets von der ursprünglichen Referenz bis zur Verwendung zur Laufzeit, ohne das Projekt zu ändern. |
+| `/ecu:diagnose-packaging-failure <question>` | Liest nur die vorgelegten UAT- und `COOK`-Protokolle und nennt Exitcode und erstes fehlendes Paket. Ursache, Archivierung und Spielstart brauchen je einen eigenen Beleg. Die Paketierung wird nicht wiederholt. |
 | `/ecu:review-game-features <question>` | Prüft ausschließlich anhand der bereitgestellten Aufzeichnungen die Abhängigkeiten optionaler Game-Feature-Plugins sowie das Hinzufügen und Entfernen von Komponenten bei Actors, ohne das Projekt zu ändern. |
 | `/ecu:review-level-switches <question>` | Vergleicht aktuelle und gespeicherte Werte und zeigt, welche ungespeicherten Änderungen beim Wechseln, Neuladen oder Erstellen eines Levels verloren gehen könnten. Der Editor bleibt unverändert. |
 | `/ecu:trace-ability <question>` | Prüft anhand vorhandener Protokolle die Vergabe und Aktivierung von Fähigkeiten im GAS, ihre Kosten und Abklingzeiten sowie die Vorhersage auf dem Client, ohne Fähigkeiten auszulösen oder den Spielzustand zu ändern. |
@@ -199,7 +204,7 @@ Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Wählt Projekt und Build-Target aus, startet den Build oder bereitet ein Startskript vor. Erstellt auf Wunsch ein Plugin-Paket aus einer isolierten Kopie. |
 | `/ecu:validate-content <scope>` | Führt vorhandene C++-Validatoren für die angegebenen Assets aus und zeigt Lücken in der Prüfung. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Erstellt ein neues Spielarchiv und prüft auf Wunsch die Startkarte. |
-| `/ecu:test [filter]` | Führt automatisierte Tests im Editor oder ohne grafische Oberfläche aus und meldet jedes Ergebnis. Im zweiten Fall kann ECU die genaue Liste erwarteter Tests abgleichen. |
+| `/ecu:test [filter]` | Führt automatisierte Tests im Editor oder ohne grafische Oberfläche aus und meldet jedes Ergebnis. Im zweiten Fall kann ECU die genaue Liste erwarteter Tests abgleichen. Bei einer Inventarprüfung nach dem Neustart des Spiels vergleicht ECU die Gegenstands-IDs nur anhand der vorgelegten Aufzeichnungen. |
 | `/ecu:review [base or files]` | Prüft Änderungen unabhängig, stuft die Befunde nach Schweregrad ein und wiederholt die Prüfung, bis alle kritischen und schwerwiegenden Probleme behoben sind. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduziert den Fehler mit einem fehlschlagenden Test, nimmt die kleinste nötige Änderung vor und prüft die Korrektur. |
 | `/ecu:refactor <what>` | Strukturiert den Code in kleinen, getesteten Schritten um und bewahrt sein Verhalten. Verwendet bei Umbenennungen CoreRedirects. |
@@ -209,6 +214,8 @@ Die folgenden 42 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 
 Gib ECU die passenden Protokolle, Messdaten und Asset-Pfade und beschreibe, was du erwartet und was du beobachtet hast.
 
+- Vergleiche im Details-Panel Objekt-IDs, Transaktionsverlauf und Werte vor dem Entsperren und nach der Synchronisierung. Fehlt der Verlauf, bleibt die Bearbeitung gesperrt.
+- Die Offlineprüfung wertet simulierte Berichte zur Umbenennung eines einzelnen Assets aus. Hole für die Vorschau im Projekt und für die Änderungen getrennte Freigaben ein.
 - Nenne für den Import aus [Fab](../../skills/unreal-mcp/references/fab-install.md) nur Inhalte, die du besitzt oder die kostenlos sind. Bestätige Projekt und Format und gib die Vorschau vor dem Download frei. Prüfe den Import, sobald der Editor fertig ist. Gib das Speichern separat und nur für die einzeln benannten, neu importierten und noch ungespeicherten Pakete frei.
 - Vergleiche mit `fix-bug` die Kollisions- und Überlappungseinstellungen beider Komponenten in [Chaos](../../skills/unreal-standards/references/physics-collision.md). Prüfe vor einem Kartenwechsel die Zellen von [World Partition](../../skills/unreal-standards/references/world-partition.md), die Data Layers und die externen OFPA-Pakete.
 - Gleiche die Objektbindungen und Schnittzeitpunkte in [Sequencer](../../skills/unreal-standards/references/sequencer.md) mit der Ausgabe von Movie Render Graph ab.

@@ -158,7 +158,9 @@ Revisa la estructura de los módulos, las dependencias y los posibles conflictos
 
 ## Flujos de trabajo
 
-Estos 42 flujos de trabajo usan la sintaxis de Claude Code. Sustituye `/ecu:` por `$ecu:` en Codex, por `/ecu-` en Antigravity y por `ecu-` para las skills portátiles. Solicita explícitamente la compilación, el empaquetado del juego y la inspección de materiales.
+La tabla muestra 43 flujos de trabajo y dos nombres anteriores del comando del panel Detalles en la sintaxis de Claude Code. Sustituye `/ecu:` por `$ecu:` en Codex, por `/ecu-` en Antigravity y por `ecu-` para las skills portátiles. Solicita explícitamente la compilación, el empaquetado del juego y la inspección de materiales.
+
+Las [reglas de selección](../../COMPATIBILITY.md#workflow-coverage) permiten elegir automáticamente 42 entradas en cada formato. Comprueba en la sesión cuál eligió el cliente.
 
 | Comando | Función |
 | --- | --- |
@@ -168,7 +170,9 @@ Estos 42 flujos de trabajo usan la sintaxis de Claude Code. Sustituye `/ecu:` po
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Muestra los cambios, añade un módulo de tipo Editor o Runtime y actualiza el descriptor del plugin. |
 | `/ecu:add-menu-button <where> <label>` | Añade una opción al menú Herramientas, a la barra de herramientas o al menú del explorador de contenido. |
 | `/ecu:add-editor-tab <Name>` | Crea una pestaña acoplable con un panel de Slate y una opción de menú para abrirla. |
-| `/ecu:add-details-customization <Type>` | Personaliza el panel Detalles tras comprobar si bastan los metadatos de UPROPERTY. |
+| `/ecu:details-panel-customization-and-review <Type>` | Personaliza o revisa el panel Detalles tras comprobar si bastan los metadatos de UPROPERTY. |
+| `/ecu:details-panel-customization <Type>` | Nombre anterior de `details-panel-customization-and-review`. Solo se usa si lo pides expresamente. |
+| `/ecu:add-details-customization <Type>` | Nombre anterior de `details-panel-customization-and-review`. Solo se usa si lo pides expresamente. |
 | `/ecu:add-settings-page <what>` | Añade preferencias personales en Editor Preferences o valores predeterminados compartidos en Project Settings. |
 | `/ecu:add-asset-type <Name>` | Define un tipo de recurso con su clase, definición, fábrica y prefijo de nombre. |
 | `/ecu:add-commandlet <Name>` | Crea un proceso por lotes sin interfaz gráfica. Por defecto, simula la ejecución. |
@@ -183,6 +187,7 @@ Estos 42 flujos de trabajo usan la sintaxis de Claude Code. Sustituye `/ecu:` po
 | `/ecu:trace-blueprint-branches <question>` | Sigue las ramas de un Blueprint y compara los valores de las instancias con los datos aportados. |
 | `/ecu:review-blueprint-undo-redo <question>` | Revisa los resultados de deshacer y rehacer en un Blueprint antes y después de compilar. Solo usa los registros aportados y no modifica el editor. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Rastrea un recurso ausente o mal cargado desde la referencia de origen hasta su uso en tiempo de ejecución sin modificar el proyecto. |
+| `/ecu:diagnose-packaging-failure <question>` | Usa solo los registros de UAT y `COOK` que aportes. Indica el código de salida y el primer paquete ausente sin repetir el empaquetado. La causa, la creación del archivo y el inicio del juego requieren pruebas independientes. |
 | `/ecu:review-game-features <question>` | Revisa las dependencias de los plugins opcionales de Game Feature y cómo se añaden y retiran los componentes de los actores usando solo los registros aportados, sin modificar el proyecto. |
 | `/ecu:review-level-switches <question>` | Compara los valores actuales con los guardados e indica qué cambios sin guardar podrían perderse al cambiar de nivel, volver a cargarlo o crear uno nuevo. No modifica el editor. |
 | `/ecu:trace-ability <question>` | Analiza los registros existentes para detectar problemas de asignación y activación de habilidades, costes, tiempos de reutilización y predicción del cliente en GAS, sin activar habilidades ni alterar el estado del juego. |
@@ -199,7 +204,7 @@ Estos 42 flujos de trabajo usan la sintaxis de Claude Code. Sustituye `/ecu:` po
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Selecciona el proyecto y el destino, compila o prepara un lanzador y, si lo pides, empaqueta el plugin desde una copia aislada. |
 | `/ecu:validate-content <scope>` | Ejecuta los validadores de C++ existentes sobre los recursos indicados y detecta qué falta por comprobar. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Empaqueta el juego en una carpeta nueva y permite comprobar el mapa de inicio. |
-| `/ecu:test [filter]` | Ejecuta pruebas automatizadas con o sin interfaz gráfica e informa de cada resultado. Sin interfaz puede comprobar la lista exacta de pruebas previstas. |
+| `/ecu:test [filter]` | Ejecuta pruebas automatizadas con o sin interfaz gráfica e informa de cada resultado. Sin interfaz puede comprobar la lista exacta de pruebas previstas. Al revisar el inventario tras reiniciar el juego, compara los identificadores (ID) de los objetos solo con los registros aportados. |
 | `/ecu:review [base or files]` | Revisa los cambios de forma independiente, clasifica los hallazgos por gravedad y repite la revisión hasta resolver los críticos y graves. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduce el error con una prueba que falla, aplica la corrección mínima y verifica el resultado. |
 | `/ecu:refactor <what>` | Reorganiza el código sin cambiar su comportamiento, con pruebas en cada paso y CoreRedirects al cambiar nombres. |
@@ -209,6 +214,8 @@ Estos 42 flujos de trabajo usan la sintaxis de Claude Code. Sustituye `/ecu:` po
 
 Proporciona a ECU los registros, las capturas y las rutas de los recursos afectados e indica qué esperabas y qué ocurrió.
 
+- Compara los identificadores de los objetos, el historial de transacciones y los valores antes de desbloquear el panel Detalles y después de la sincronización. Si falta el historial, mantén bloqueada la edición.
+- La comprobación sin conexión usa informes simulados del cambio de nombre de un único recurso. Solicita permisos separados para la vista previa en el proyecto y para los cambios.
 - Para importar desde [Fab](../../skills/unreal-mcp/references/fab-install.md), indica por su nombre solo contenidos que ya tengas o que sean gratuitos. Confirma el proyecto y el formato y aprueba la vista previa antes de la descarga. Cuando el editor termine la importación, comprueba el resultado. Si quedan paquetes nuevos sin guardar, revisa la lista y autoriza por separado el guardado de esos paquetes únicamente.
 - Con `fix-bug`, compara los ajustes de colisión y solapamiento de ambos componentes en [Chaos](../../skills/unreal-standards/references/physics-collision.md). Antes de cambiar de mapa, revisa las celdas de [World Partition](../../skills/unreal-standards/references/world-partition.md), las Data Layers y los paquetes externos de OFPA.
 - Contrasta los vínculos de los objetos y los tiempos de corte de [Sequencer](../../skills/unreal-standards/references/sequencer.md) con el resultado de Movie Render Graph.

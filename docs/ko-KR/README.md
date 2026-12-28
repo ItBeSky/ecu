@@ -158,7 +158,9 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 
 ## 워크플로
 
-다음 워크플로 42개는 Claude Code 명령 형식으로 표기했습니다. 접두사 `/ecu:`를 Codex에서는 `$ecu:`로, Antigravity에서는 `/ecu-`로, 포터블 스킬에서는 `ecu-`로 바꾸세요. 빌드, 게임 패키징, 머티리얼 검사 시에는 해당 명령을 명시적으로 호출해야 합니다.
+표에는 워크플로 43개와 디테일 패널 명령의 이전 이름 2개를 Claude Code 형식으로 표시합니다. 접두사 `/ecu:`를 Codex에서는 `$ecu:`로, Antigravity에서는 `/ecu-`로, 포터블 스킬에서는 `ecu-`로 바꾸세요. 빌드, 게임 패키징, 머티리얼 검사 시에는 해당 명령을 명시적으로 호출해야 합니다.
+
+[선택 규칙](../../COMPATIBILITY.md#workflow-coverage)에 따라 각 형식에서 항목 42개가 자동 선택 대상입니다. 클라이언트가 실제로 선택한 항목은 세션에서 확인하세요.
 
 | 명령 | 용도 |
 | --- | --- |
@@ -168,7 +170,9 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor 또는 Runtime 모듈을 미리 확인한 뒤 추가하고 플러그인 디스크립터를 갱신합니다. |
 | `/ecu:add-menu-button <where> <label>` | 툴 메뉴, 툴바 또는 콘텐츠 브라우저의 컨텍스트 메뉴에 항목을 추가합니다. |
 | `/ecu:add-editor-tab <Name>` | Slate로 도킹 가능한 탭을 만들고 탭을 여는 메뉴 항목을 추가합니다. |
-| `/ecu:add-details-customization <Type>` | UPROPERTY 메타데이터만으로 충분한지 확인한 뒤 필요에 따라 디테일 패널을 사용자 지정합니다. |
+| `/ecu:details-panel-customization-and-review <Type>` | UPROPERTY 메타데이터만으로 충분한지 확인한 뒤 디테일 패널을 사용자 지정하거나 검토합니다. |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review`의 이전 이름입니다. 명시적으로 요청할 때만 사용합니다. |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review`의 이전 이름입니다. 명시적으로 요청할 때만 사용합니다. |
 | `/ecu:add-settings-page <what>` | 개인 설정은 Editor Preferences에, 팀이 공유하는 기본값은 Project Settings에 추가합니다. |
 | `/ecu:add-asset-type <Name>` | 사용자 정의 에셋 클래스, 에셋 정의, 팩토리를 만들고 이름에 붙일 접두사를 정합니다. |
 | `/ecu:add-commandlet <Name>` | 헤드리스 일괄 처리 작업을 만듭니다. 기본값은 미리 보기입니다. |
@@ -183,6 +187,7 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:trace-blueprint-branches <question>` | 제공된 기록으로 블루프린트 분기를 추적하고 인스턴스별 값을 비교합니다. |
 | `/ecu:review-blueprint-undo-redo <question>` | 제공된 기록만으로 컴파일 전후의 블루프린트 실행 취소 및 다시 실행 결과를 검토합니다. 에디터 상태는 변경하지 않습니다. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | 프로젝트를 변경하지 않고 누락되거나 잘못 로드된 에셋을 원본 참조부터 런타임에 사용하는 지점까지 추적합니다. |
+| `/ecu:diagnose-packaging-failure <question>` | 제공된 UAT 및 `COOK` 로그만 읽고 종료 코드와 처음 누락된 패키지 이름을 보고합니다. 원인, 아카이브 생성, 게임 실행은 각각 별도 근거가 필요합니다. 패키징을 다시 실행하지 않습니다. |
 | `/ecu:review-game-features <question>` | 프로젝트를 변경하지 않고 제공된 기록만으로 선택적 Game Feature 플러그인의 의존성과 컴포넌트 추가 및 제거 과정을 검토합니다. |
 | `/ecu:review-level-switches <question>` | 현재 값과 저장된 값을 비교하고 레벨을 전환하거나 다시 불러오거나 새로 만들 때 잃을 수 있는 미저장 변경 사항을 알려 줍니다. 에디터 상태는 변경하지 않습니다. |
 | `/ecu:trace-ability <question>` | 기존 기록을 바탕으로 GAS의 어빌리티 부여, 활성화, 비용, 쿨다운, 클라이언트 예측 관련 문제를 진단합니다. 어빌리티를 활성화하거나 게임 상태를 변경하지 않습니다. |
@@ -199,7 +204,7 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 프로젝트와 타깃을 선택해 빌드하거나 실행 스크립트를 준비합니다. 별도 복사본에서 플러그인을 패키징할 수도 있습니다. |
 | `/ecu:validate-content <scope>` | 기존 C++ 검증기로 지정한 에셋을 검사하고 검증이 빠진 부분을 찾습니다. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | 게임을 새 아카이브 폴더에 패키징합니다. 시작 맵 확인 여부도 선택할 수 있습니다. |
-| `/ecu:test [filter]` | 에디터 또는 헤드리스 모드에서 자동화 테스트를 실행하고 결과를 개별 보고합니다. 헤드리스 모드에서는 예상 테스트 목록과 대조할 수 있습니다. |
+| `/ecu:test [filter]` | 에디터 또는 헤드리스 모드에서 자동화 테스트를 실행하고 결과를 개별 보고합니다. 헤드리스 모드에서는 예상 테스트 목록과 대조할 수 있습니다. 게임을 다시 시작한 뒤 인벤토리가 복원됐는지 검토할 때는 제공된 기록만으로 아이템 ID를 대조합니다. |
 | `/ecu:review [base or files]` | 독립적으로 리뷰하고 문제를 심각도별로 분류합니다. CRITICAL 및 HIGH 등급의 문제가 남지 않을 때까지 수정과 검토를 반복합니다. |
 | `/ecu:fix-bug <what goes wrong>` | 실패하는 테스트로 버그를 재현한 뒤 최소한의 수정으로 해결하고 검증합니다. |
 | `/ecu:refactor <what>` | 동작을 유지하면서 작은 단위로 리팩터링하고 매번 테스트합니다. 이름을 변경할 때는 CoreRedirects를 사용합니다. |
@@ -209,6 +214,8 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 
 문제가 발생한 시각과 당시 수행한 작업을 설명하고 관련 로그, 에셋 경로 또는 캡처 자료를 첨부하세요.
 
+- 디테일 패널의 잠금을 풀기 전과 동기화 후의 대상 ID, 트랜잭션 기록, 프로퍼티 값을 비교하세요. 기록이 없으면 편집을 계속 차단하세요.
+- 오프라인 검사는 에셋 하나의 이름 변경을 가정한 모의 보고서를 검증합니다. 실제 프로젝트에서 미리 보기와 변경 작업은 각각 승인을 받으세요.
 - [Fab](../../skills/unreal-mcp/references/fab-install.md)에서 임포트할 때는 이미 보유한 콘텐츠나 무료 콘텐츠만 이름으로 지정하세요. 대상 프로젝트와 형식을 확인하고 미리 보기를 승인한 뒤 다운로드합니다. 에디터에서 임포트가 끝나면 결과를 확인하고 이번 임포트로 새로 만든 미저장 패키지의 목록을 확인한 뒤 목록에 있는 패키지의 저장만 별도로 승인하세요. 전체 저장은 하지 않습니다.
 - `fix-bug`로 두 컴포넌트의 [Chaos](../../skills/unreal-standards/references/physics-collision.md) 콜리전 반응과 오버랩 이벤트 설정을 비교합니다. 맵을 전환하기 전에 [World Partition](../../skills/unreal-standards/references/world-partition.md) 셀, Data Layers, OFPA 외부 액터 패키지를 확인하세요.
 - Landscape 문제를 진단할 때는 `fix-bug`로 [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass)가 적용되는 범위와 샘플러가 실제로 참조하는 에셋을 따로 확인합니다. 직접 배치한 폴리지와 PCG로 생성한 폴리지를 구분하고 [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) 바인딩과 현재 LOD도 점검합니다.

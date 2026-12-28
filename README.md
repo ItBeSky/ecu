@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.0-informational" alt="Version 0.9.0" />
+  <img src="https://img.shields.io/badge/version-0.10.0-informational" alt="Version 0.10.0" />
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-313131" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus&logoColor=white" alt="C++ gameplay" />
   <a href="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml"><img src="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -44,6 +44,8 @@
 </p>
 
 ## Quick start
+
+A checkout can contain workflows that the latest published package lacks. Check the [workflow coverage](COMPATIBILITY.md#workflow-coverage) and [active installation](docs/troubleshooting.md#find-the-copy-a-client-might-be-using) if a command is missing.
 
 With Node.js 22 or later and npm, run the installer and choose your clients.
 
@@ -77,7 +79,7 @@ ECU supports **22 installer targets**. Choose a target ID in parentheses. The th
 | Optional hooks | Grok Build editor / Cursor (`cursor`), OpenCode (`opencode`), GitHub Copilot (`copilot`), Grok Build terminal (`grok`), Qwen Code (`qwen`), Mistral Vibe (`mistral-vibe`), Hermes Agent (`hermes`), OpenClaw (`openclaw`), Kiro (`kiro`), Pi Coding Agent (`pi`) |
 | Skills only | Zed (shared Agent Skills) (`zed`), JoyCode (`joycode`), AdaL (`adal`), Trae (`trae`), DeepSeek Harness (`deepseek`) |
 
-All 19 portable targets get 42 workflows, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
+All 19 portable targets get 43 workflows, two compatibility commands, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
 
 To preview adding Cursor and OpenCode to the current project, run this from its root. Remove `--dry-run` after reviewing the paths.
 
@@ -118,15 +120,15 @@ ECU helps coding agents develop Unreal projects in C++ and diagnose how code, Bl
 - **Review the result.** Hooks check supported edits and flag issues such as debug output. A separate review agent can inspect the diff.
 
 > [!NOTE]
-> Package installation passed on Windows, macOS and Linux. On Windows, disposable UE 5.9.0 projects exercised editor, rendering, multiplayer and Win64 Shipping checks. See [what each check established](COMPATIBILITY.md#unreal-validation), including the IK Rig and plugin startup changes. Client support varies by workflow.
+> Earlier releases passed package installation checks on Windows, macOS and Linux. On Windows, disposable UE 5.9.0 projects exercised editor, rendering, multiplayer and Win64 Shipping checks. See [what each check established](COMPATIBILITY.md#unreal-validation), including the IK Rig and plugin startup changes. Client support varies by workflow.
 
 The name is a pun. A car’s ECU runs the engine, and this one helps you work in Unreal Engine.
 
 | What you get | |
 | --- | --- |
-| **42 shared workflows** across all clients. Claude Code and Codex each include a setup command for **43 commands** total. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
+| **43 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **46 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
 | **4 specialist roles** | Planner, test writer, build-error fixer and independent C++ reviewer. The plugins support agents and portable clients receive role guides. |
-| **39 rule files** | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
+| **39 rule files** plus two Fab guides for [comparison](skills/unreal-mcp/references/fab.md) and [installation](skills/unreal-mcp/references/fab-install.md), **41 references** in total | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
 | **Hooks** | The three managed plugins include session, edit and review checks. Optional portable integrations vary by client. |
 | **16 helper scripts** | Engine discovery, scaffolding, version checks, native builds, plugin packaging, headless tests, evidence checks, module analysis, CoreRedirects and installers |
 
@@ -211,29 +213,29 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.9.0.tgz` and `SHA256SUMS` from [v0.9.0](https://github.com/mrbusysky/ecu/releases/tag/v0.9.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.10.0.tgz` and `SHA256SUMS` from [v0.10.0](https://github.com/mrbusysky/ecu/releases/tag/v0.10.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
 ```powershell
-Get-FileHash .\ecu-0.9.0.tgz -Algorithm SHA256
+Get-FileHash .\ecu-0.10.0.tgz -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 Choose one preview. Replace `all` with your client IDs. **Setup replaces your current selection.** To add clients, use `install` instead.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.9.0.tgz -- ecu setup --target all --offline --dry-run
+npx --yes --offline --ignore-scripts --package=./ecu-0.10.0.tgz -- ecu setup --target all --offline --dry-run
 ```
 
 ```sh
-pnpm dlx ./ecu-0.9.0.tgz setup --target all --offline --dry-run
+pnpm dlx ./ecu-0.10.0.tgz setup --target all --offline --dry-run
 ```
 
 Review the changes, repeat without `--dry-run`, then follow the printed client registration steps. Check that `problems` is empty.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.9.0.tgz -- ecu status --offline
+npx --yes --offline --ignore-scripts --package=./ecu-0.10.0.tgz -- ecu status --offline
 ```
 
 </details>
@@ -406,7 +408,7 @@ In Codex use `$ecu:…`, and in Antigravity `/ecu-…`. You can also just descri
 
 ## Commands
 
-The table uses Claude Code syntax. Invoke `build`, `package-game` and `inspect-material-shaders` explicitly. The plugin setup commands also require an explicit request, `install-rules` in Claude Code and `install-agents` in Codex. See [command formats for other clients](#claude-code-codex-and-antigravity-compared). For portable clients, replace `/ecu:` with `ecu-` and ask for the skill by name.
+The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-material-shaders`, `details-panel-customization` and `add-details-customization` explicitly. The plugin setup commands also require an explicit request, `install-rules` in Claude Code and `install-agents` in Codex. See [command formats for other clients](#claude-code-codex-and-antigravity-compared). For portable clients, replace `/ecu:` with `ecu-` and ask for the skill by name.
 
 | Command | What it does |
 | --- | --- |
@@ -419,7 +421,9 @@ The table uses Claude Code syntax. Invoke `build`, `package-game` and `inspect-m
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Preview and add an Editor or Runtime module and update the plugin descriptor |
 | `/ecu:add-menu-button <where> <label>` | Tools menu, toolbar, or Content Browser menu entry |
 | `/ecu:add-editor-tab <Name>` | A dockable tab with a Slate panel, and a menu entry that opens it |
-| `/ecu:add-details-customization <Type>` | A custom Details panel layout, after checking whether `UPROPERTY` metadata is enough |
+| `/ecu:details-panel-customization-and-review <Type>` | Customize or review a Details panel layout. Check whether `UPROPERTY` metadata is enough first. |
+| `/ecu:details-panel-customization <Type>` | Previous name for `details-panel-customization-and-review`. Use it explicitly with the same arguments. |
+| `/ecu:add-details-customization <Type>` | Previous name for `details-panel-customization-and-review`. Use it explicitly with the same arguments. |
 | `/ecu:add-settings-page <what>` | Personal settings in Editor Preferences or shared defaults in Project Settings |
 | `/ecu:add-asset-type <Name>` | A custom asset: class, asset definition, factory and naming prefix |
 | `/ecu:add-commandlet <Name>` | A headless batch job (`-run=<Name>`), as a dry run by default |
@@ -437,6 +441,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game` and `inspect-m
 | `/ecu:trace-blueprint-branches <question>` | Traces branch conditions and compares predicted outputs across Blueprint instances using supplied records only. |
 | `/ecu:review-blueprint-undo-redo <question>` | Reviews Blueprint Undo and Redo across compilation using only the supplied records. Leaves editor state unchanged. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Traces a missing or incorrectly loaded asset from its source reference through delivery and runtime use without changing the project |
+| `/ecu:diagnose-packaging-failure <question>` | Read supplied UAT and cook logs only. If `COOK` fails, report the exit code and first missing package, if any. Verify the cause, archive and launch separately. |
 | `/ecu:review-game-features <question>` | Reviews optional Game Feature dependencies, component delivery and cleanup from supplied records. Leaves the project unchanged. |
 | `/ecu:review-level-switches <question>` | Compares live and saved values and flags risks to unsaved work before a level switch, reload or creation. Leaves the editor unchanged. |
 | `/ecu:trace-ability <question>` | Checks Gameplay Ability System grants, activation, tags, costs, cooldowns and prediction from existing records without activating an ability. |
@@ -455,7 +460,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game` and `inspect-m
 | `/ecu:validate-content <scope>` | Review cross-asset links from supplied records or run existing C++ validators on explicitly requested assets |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Package a fresh game archive and optionally check the startup map. Use `Shipping` in place of `Development` to request it explicitly. |
 | **Test, review and improve** | |
-| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. |
+| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. For a playthrough review, compare inventory IDs across the restart using only the supplied records. |
 | `/ecu:review [base or files]` | An independent review with CRITICAL/HIGH/MEDIUM/LOW findings, and fix rounds until no CRITICAL or HIGH remain |
 | `/ecu:fix-bug <what goes wrong>` | Reproduces the bug as a failing test, makes the smallest fix, and proves it |
 | `/ecu:refactor <what>` | The same behavior in a better shape, in small tested steps, with CoreRedirects for renames |
@@ -485,6 +490,15 @@ After the first editor launch, [check the existing build](docs/troubleshooting.m
 ECU creates a source plugin in `Plugins/OrbitCheck/`. By default, UE 5.9 packages it with source. Use `/ecu:build --plugin OrbitCheck --package --binary-only` for a precompiled plugin on the current desktop platform. [Preview the binary-only package](skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution) and test it in a fresh consumer on the same engine build. Keep the entire output, including `Source/` for public headers and module rules and `Intermediate/` for link inputs. A Shipping game archive is a separate deliverable.
 
 ### Choosing a workflow
+
+| Question | What to supply and how to read the answer |
+| --- | --- |
+| “Why did packaging fail?” | Supply the UAT and cook logs to `/ecu:diagnose-packaging-failure`. Exit 25 and a missing `/Game/Maps/Lobby` at `COOK` establish the failure. They do not explain why the package is missing or whether an archive or launch followed. Leave the cache intact. |
+| “Why is an item missing from an existing build?” | Give `/ecu:diagnose-missing-assets` the row lookup and package inventory for that build. A missing row and a valid row pointing to an excluded package need separate diagnoses. |
+| “Did my inventory survive a restart?” | Ask `/ecu:test` to review the two records only. Match the build, profile and checkpoint, then compare item IDs. If two items became one, inventory restoration failed even if both processes exited cleanly. |
+| “Can I edit after unlocking the Details panel?” | Ask `/ecu:details-panel-customization-and-review` to compare target IDs, transaction history and values before unlock and after synchronization. Keep edits blocked if the evidence is incomplete. |
+
+The offline asset rename check validates a report. It cannot rename or restore a project asset. Get separate approval for a live preview and for any write. See [what was verified](COMPATIBILITY.md#workflow-coverage).
 
 - For a match score, use `add-replicated-feature`. For a platform session, use `add-online-service`. For persistent inventory, try `/ecu:add-backend-service plan persistent inventory with an offline fake`. ECU compares options including SpacetimeDB, Nakama, PlayFab, AWS and existing APIs. Verify SDK compatibility per project.
 - For asset work, try `/ecu:editor-script preview Static Mesh names under /Game/Props`. Check the preview before approving any writes. Editor Python requires the Python Editor Script Plugin. See [Epic’s guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python).
@@ -599,14 +613,14 @@ The hooks watch each tool's file-editing tools, not shell commands.
 | --- | --- | --- | --- |
 | Manual install | Local marketplace or plugin folder | Local marketplace | `install-antigravity.mjs` |
 | Run a command | `/ecu:plan` | `$ecu:plan` | `/ecu-plan` |
-| Commands | 43 including `install-rules` | 43 including `install-agents` | 42 |
+| Commands | 46 including `install-rules` | 46 including `install-agents` | 45 |
 | Agents | Included | `$ecu:install-agents` | Included, as subagents |
 | Always-on standard | Optional, with `/ecu:install-rules` | Loads as a skill when relevant | Includes C++, `Build.cs`, descriptors and scripts under `Content/Python/` |
 | Hooks | Automatic | After you trust them in `/hooks` | Automatic |
 | Unreal MCP from a terminal | `.mcp.json` | `.codex/config.toml` | Antigravity's MCP config |
 | Plans and handoffs | `.claude/plans/` | `.agents/plans/` | `.agents/plans/` |
 
-All clients share 42 workflows and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 45 skill folders. Antigravity and each portable target have 44. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
+In each layout, 42 entries are eligible for automatic selection. Actual selection depends on the client and the request. All clients share 43 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 48 skill folders. Antigravity and each portable target have 47. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
 
 ## Settings
 
@@ -736,7 +750,7 @@ A montage can play on a hidden mesh. Even on the visible mesh, a disconnected sl
 
 **Why does a menu act twice or show the wrong value?** Use [`/ecu:trace-gameplay-ui`](skills/trace-gameplay-ui/SKILL.md) in Claude Code, `$ecu:trace-gameplay-ui` in Codex, `/ecu-trace-gameplay-ui` in Antigravity or `ecu-trace-gameplay-ui` in a portable client. Supply the player, the affected widget and any existing input, callback or value records.
 
-The [read-only trace](skills/unreal-standards/references/gameplay-ui.md) checks which instance received an event or wrote the displayed value. Focus alone cannot prove delivery. ECU leaves play sessions, input, bindings and recording unchanged. For an editor Details panel, use `/ecu:add-details-customization`.
+The [read-only trace](skills/unreal-standards/references/gameplay-ui.md) checks which instance received an event or wrote the displayed value. Focus alone cannot prove delivery. ECU leaves play sessions, input, bindings and recording unchanged. For an editor Details panel, use `/ecu:details-panel-customization-and-review`.
 
 For a HUD that still shows the old health after respawn, supply the view's current ViewModel and field subscriptions alongside the subsystem result. A static widget report can show the binding path. It cannot tell you which object the HUD is listening to.
 

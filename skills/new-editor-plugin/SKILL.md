@@ -65,7 +65,7 @@ Use the `ecu:ue-test-writer` agent to write automation tests for the planned beh
 
 ## 5. Build the feature
 
-- Follow the matching pattern in `editor-extensions.md`. For menu buttons, tabs and details panels, use only design and implementation steps from the `add-menu-button`, `add-editor-tab` and `add-details-customization` skills. This workflow owns planning, tests, build, verification and review. Pass the target module and completed steps along.
+- Follow the matching pattern in `editor-extensions.md`. For menu buttons, tabs and details panels, use only design and implementation steps from the `add-menu-button`, `add-editor-tab` and `details-panel-customization-and-review` skills. This workflow owns planning, tests, build, verification and review. Pass the target module and completed steps along.
 - Add every module you use to `Build.cs`, and any plugin you depend on to the `.uplugin` `Plugins` list.
 - Keep logic in plain classes or a subsystem that the tests can call. Keep widgets thin.
 - Put files in feature folders (`Private/<Feature>/`), one main type per file. No `Utils` or `Helpers` grab-bags.

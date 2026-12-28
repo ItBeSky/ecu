@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { execute } from '../cli/ecu.mjs';
 import { portable, targets, clients as registry } from '../cli/targets.mjs';
 import { detectClient } from '../cli/clients.mjs';
-import { payload, snapshot } from '../cli/files.mjs';
+import { layout, payload, snapshot } from '../cli/files.mjs';
+import { activate, inspect } from '../cli/storage.mjs';
 import { sourceAgents, sourceSkills } from '../scripts/lib/targets/common.mjs';
 import { parseFrontmatter } from '../scripts/lib/targets/text.mjs';
 import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
@@ -143,8 +144,100 @@ test('adding portable skills across versions reports refresh steps only for chan
 const skills = sourceSkills(root)
   .filter((name) => name !== 'install-rules')
   .map((name) => 'ecu-' + name);
-const manualActions = ['ecu-build', 'ecu-inspect-material-shaders', 'ecu-package-game'];
+const originalDetails = 'ecu-add-details-customization';
+const previousDetails = 'ecu-details-panel-customization';
+const reviewDetails = 'ecu-details-panel-customization-and-review';
+const manualActions = [
+  originalDetails,
+  previousDetails,
+  'ecu-build',
+  'ecu-inspect-material-shaders',
+  'ecu-package-game',
+];
 const policyPath = 'agents/openai.yaml';
+
+function previousDetailsInstall(t, active) {
+  const { home, project, local } = lab(t);
+  const paths = layout(home, project);
+  const file = (name, rel = 'SKILL.md') => path.join(project, '.agents/skills', name, rel);
+  const key = (name, rel = 'SKILL.md') => 'zed/skills/' + name + '/' + rel;
+  const prior = snapshot(root, ['zed']);
+  const { files } = prior;
+  // Recreate the single-name release or its successor with one explicit compatibility command.
+  const source = files[key(reviewDetails)] ? reviewDetails : previousDetails;
+  function restore(name, destination = name) {
+    const content = Buffer.from(files[key(name)], 'base64').toString().replaceAll(source, active);
+    files[key(destination)] = Buffer.from(content).toString('base64');
+  }
+  restore(source, active);
+  restore('ecu-new-editor-plugin');
+  if (active === previousDetails) restore(originalDetails);
+  else delete files[key(previousDetails)];
+  delete files[key(reviewDetails)];
+  delete files[key(previousDetails, policyPath)];
+  if (active === originalDetails) delete files[key(originalDetails, policyPath)];
+  activate(paths, inspect(paths), prior, {});
+  return { local, paths, file };
+}
+
+for (const active of [originalDetails, previousDetails]) {
+  test('Details upgrade from ' + active + ' keeps both names explicit and rolls back exactly', async (t) => {
+    const { local, paths, file } = previousDetailsInstall(t, active);
+    const before = inspect(paths).state.current;
+    const original = fs.readFileSync(file(active), 'utf8');
+    assert.match(original, /## Inspector targets/);
+    const preview = await local('update', '--dry-run');
+    assert.ok(!fs.existsSync(file(reviewDetails)) && !fs.existsSync(file(active, policyPath)));
+    assert.equal(fs.readFileSync(file(active), 'utf8'), original);
+    assert.deepEqual((await local('update')).changes, preview.changes);
+    for (const alias of [originalDetails, previousDetails]) {
+      const entry = fs.readFileSync(file(alias), 'utf8');
+      assert.match(entry, /disable-model-invocation: true/);
+      assert.ok(entry.includes('<skills>/' + reviewDetails + '/SKILL.md'));
+      assert.equal(
+        fs.readFileSync(file(alias, policyPath), 'utf8'),
+        'policy:\n  allow_implicit_invocation: false\n',
+      );
+    }
+    assert.match(fs.readFileSync(file(reviewDetails), 'utf8'), /## Inspector targets/);
+    assert.ok(!fs.existsSync(file(reviewDetails, policyPath)));
+    assert.deepEqual((await local('update', '--dry-run')).changes, []);
+    await local('rollback');
+    const restored = inspect(paths);
+    assert.equal(restored.state.current, before);
+    assert.deepEqual(restored.problems, []);
+    assert.equal(fs.readFileSync(file(active), 'utf8'), original);
+    assert.ok(!fs.existsSync(file(reviewDetails)) && !fs.existsSync(file(active, policyPath)));
+    if (active === originalDetails) assert.ok(!fs.existsSync(file(previousDetails)));
+  });
+}
+
+for (const [active, conflict, name] of [
+  [originalDetails, 'edited original', originalDetails],
+  [originalDetails, 'unmanaged previous', previousDetails],
+  [previousDetails, 'edited previous', previousDetails],
+  [previousDetails, 'edited legacy', originalDetails],
+  [previousDetails, 'unmanaged destination', reviewDetails],
+]) {
+  test('Details upgrade stops before writing over an ' + conflict + ' entry', async (t) => {
+    const { local, paths, file } = previousDetailsInstall(t, active);
+    const target = file(name);
+    const edited = fs.existsSync(target);
+    assert.equal(edited, conflict.startsWith('edited'));
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, 'local instructions');
+    const state = fs.readFileSync(paths.state);
+    const before = inspect(paths).problems;
+    for (const flags of [['--dry-run'], []]) {
+      await assert.rejects(local('update', ...flags), edited ? /Locally modified/ : /Refusing unmanaged/);
+      assert.deepEqual(fs.readFileSync(paths.state), state);
+      assert.deepEqual(inspect(paths).problems, before);
+      assert.equal(fs.readFileSync(target, 'utf8'), 'local instructions');
+      assert.ok(!fs.existsSync(file(active, policyPath)));
+      if (name !== reviewDetails) assert.ok(!fs.existsSync(file(reviewDetails)));
+    }
+  });
+}
 
 test('Unreal project delivery is opt-in and independent of client installs', async (t) => {
   const { project, home, run, local } = lab(t);
@@ -294,12 +387,13 @@ for (const target of ['zed', 'unreal']) {
     const { home, project, local } = lab(t);
     const material = 'templates/MaterialInspection.md.tmpl';
     const rdg = 'templates/RDGInspection.md.tmpl';
-    const files = [material, rdg];
+    const details = 'templates/DetailsPanelCustomization.md.tmpl';
+    const files = [material, rdg, details];
     const source = copyCheckout(home, ...files);
     const current = Object.fromEntries(
       files.map((file) => [file, fs.readFileSync(path.join(root, file), 'utf8')]),
     );
-    // Neither previous checkout shipped RDG. Only Zed had the original material paragraph.
+    // The older checkouts shipped only the original material paragraph for Zed.
     const previous = {};
     if (target === 'zed') {
       previous[material] = current[material].trimEnd().split('\n\n', 1)[0] + '\n';
@@ -335,7 +429,7 @@ for (const target of ['zed', 'unreal']) {
     check(current);
     // Only the project owner opts in, leaving the other project without an instruction file.
     if (instructions) {
-      instructions = rules + current[material] + '\n' + current[rdg];
+      instructions = rules + files.map((file) => current[file]).join('\n');
       fs.writeFileSync(owner, instructions);
     }
     for (const file of files) {

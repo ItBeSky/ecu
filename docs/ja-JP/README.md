@@ -158,7 +158,9 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 
 ## ワークフロー
 
-以下の 42 個のワークフローでは Claude Code のコマンド表記を使っています。接頭辞 `/ecu:` は、Codex では `$ecu:`、Antigravity では `/ecu-`、ポータブルスキルでは `ecu-` に置き換えます。ビルド、ゲームのパッケージ化、マテリアルの調査には、それぞれのコマンドを明示的に呼び出してください。
+表では 43 個のワークフローと詳細パネル用コマンドの旧名 2 つを Claude Code の書式で示します。接頭辞 `/ecu:` は、Codex では `$ecu:`、Antigravity では `/ecu-`、ポータブルスキルでは `ecu-` に置き換えます。ビルド、ゲームのパッケージ化、マテリアルの調査には、それぞれのコマンドを明示的に呼び出してください。
+
+[選択ルール](../../COMPATIBILITY.md#workflow-coverage)上、どの形式でも 42 項目が自動選択の候補です。クライアントが実際に選んだ項目はセッションで確認してください。
 
 | コマンド | 用途 |
 | --- | --- |
@@ -168,7 +170,9 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor または Runtime モジュールの追加内容を確認し、モジュールとプラグイン記述ファイルを更新します。 |
 | `/ecu:add-menu-button <where> <label>` | ツールメニュー、ツールバー、またはコンテンツブラウザのコンテキストメニューに項目を追加します。 |
 | `/ecu:add-editor-tab <Name>` | Slate でドッキング可能なタブを作り、タブを開くメニュー項目を追加します。 |
-| `/ecu:add-details-customization <Type>` | UPROPERTY のメタデータだけで対応できるかを確認し、必要に応じて詳細パネルをカスタマイズします。 |
+| `/ecu:details-panel-customization-and-review <Type>` | UPROPERTY のメタデータだけで対応できるかを確認し、詳細パネルをカスタマイズまたはレビューします。 |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review` の旧名。明示的に指定した場合のみ使用します。 |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review` の旧名。明示的に指定した場合のみ使用します。 |
 | `/ecu:add-settings-page <what>` | 個人用の設定を Editor Preferences に、チームで共有する既定値を Project Settings に追加します。 |
 | `/ecu:add-asset-type <Name>` | 独自のアセットクラス、アセット定義、ファクトリを作成し、名前の接頭辞を決めます。 |
 | `/ecu:add-commandlet <Name>` | ヘッドレスで実行できるバッチ処理を作成します。既定ではプレビューのみです。 |
@@ -183,6 +187,7 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:trace-blueprint-branches <question>` | 提供された記録から Blueprint の分岐をたどり、インスタンスごとの値を比較します。 |
 | `/ecu:review-blueprint-undo-redo <question>` | 提供された記録だけを使い、コンパイル前後の Blueprint の取り消しとやり直しの結果を確認します。エディタの状態は変更しません。 |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | プロジェクトを変更せずに、見つからないアセットや正しく読み込まれないアセットを参照元から実行時の使用箇所まで追跡します。 |
+| `/ecu:diagnose-packaging-failure <question>` | 提供された UAT と `COOK` のログだけを読み、終了コードと最初に見つからなかったパッケージ名を示します。原因、アーカイブの作成、ゲームの起動は個別に根拠を確認します。パッケージ化は再実行しません。 |
 | `/ecu:review-game-features <question>` | プロジェクトを変更せず、提供された記録だけを使って、オプションの Game Feature プラグインの依存関係とコンポーネントの追加・削除を確認します。 |
 | `/ecu:review-level-switches <question>` | エディタ上の現在値と保存済みの値を比較し、レベルの切り替え、再読み込み、新規作成で失われるおそれのある未保存の変更を示します。エディタの状態は変更しません。 |
 | `/ecu:trace-ability <question>` | 既存の記録をもとに、GAS のアビリティの付与、発動、コスト、クールダウン、クライアント側の予測に関する問題を調べます。アビリティの発動やゲーム状態の変更は行いません。 |
@@ -199,7 +204,7 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | プロジェクトとターゲットを選び、ビルドを実行するか起動スクリプトを用意します。別に用意したコピーからプラグインをパッケージ化することもできます。 |
 | `/ecu:validate-content <scope>` | 既存の C++ バリデータで指定したアセットを検査し、検証範囲の不足を特定します。 |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | ゲームを新しい出力先にパッケージ化します。起動マップの確認も選択できます。 |
-| `/ecu:test [filter]` | エディタ内またはヘッドレスで自動テストを実行し、結果を個別に報告します。ヘッドレスでは予定したテスト一覧と照合できます。 |
+| `/ecu:test [filter]` | エディタ内またはヘッドレスで自動テストを実行し、結果を個別に報告します。ヘッドレスでは予定したテスト一覧と照合できます。ゲーム再起動後の所持品の復元をレビューする場合は、提供された記録だけでアイテム ID を照合します。 |
 | `/ecu:review [base or files]` | 独立したレビューで指摘を重要度別に分類し、CRITICAL と HIGH の指摘がなくなるまで修正と再確認を繰り返します。 |
 | `/ecu:fix-bug <what goes wrong>` | まず失敗するテストでバグを再現し、最小限の修正を加えて効果を確認します。 |
 | `/ecu:refactor <what>` | 動作を保ちながら小さな単位でリファクタリングし、都度テストします。名前の変更には CoreRedirects を使います。 |
@@ -209,6 +214,8 @@ Codex 用の `.codex/config.toml` はファイルが存在しない場合にの�
 
 問題が起きたときの操作と時刻を添えて、関連するログ、アセットのパス、キャプチャを共有してください。
 
+- 詳細パネルのロック解除前と同期後で、対象の ID、トランザクション履歴、プロパティ値を比較します。履歴が欠けている間は編集を許可しません。
+- オフライン検証では、アセット 1 件の名前変更を想定した模擬レポートを調べます。実際のプロジェクトでのプレビューと変更には個別に承認を得てください。
 - [Fab](../../skills/unreal-mcp/references/fab-install.md) からのインポートは、所有済みまたは無料のコンテンツを指定した場合に限ります。対象プロジェクトと形式を確認し、プレビューを承認してからダウンロードします。エディタでインポートが完了したら結果を確かめ、今回のインポートで新しく作成された未保存のパッケージだけを一覧で確認し、保存を別途承認します。一括保存はしません。
 - `fix-bug` で [Chaos](../../skills/unreal-standards/references/physics-collision.md) のコリジョン応答とオーバーラップイベントの設定を両方のコンポーネントで比較します。マップを切り替える前に、[World Partition](../../skills/unreal-standards/references/world-partition.md) のセル、Data Layers、OFPA の外部アクターパッケージを確認します。
 - Landscape の調査では、`fix-bug` で [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) の適用範囲とサンプラーが実際に参照するアセットを別々に確認します。手作業で配置したフォリッジと PCG で生成したものを区別し、[Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) のバインディングと現在の LOD も調べます。

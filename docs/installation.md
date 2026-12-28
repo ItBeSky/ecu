@@ -2,6 +2,8 @@
 
 Use Node.js 22 or later with npm. Check the [22 supported targets](../README.md#supported-clients) and choose one source for the managed installer per client. You can also [register a checkout directly](../README.md#manual-checkout).
 
+If you need a workflow added since the last release, use a [checkout](#install-from-a-checkout) that includes it. Compare [workflow coverage](../COMPATIBILITY.md#workflow-coverage) with the installed files. A version label alone cannot distinguish the checkout from an older installation. Check the [active copy](troubleshooting.md#find-the-copy-a-client-might-be-using) before replacing anything.
+
 ## Install from npm
 
 Run the [official ECU package](https://www.npmjs.com/package/@mrbusysky/ecu) from a terminal. The wizard asks which clients to manage, whether to check for updates and whether to run registration commands. Review the plan before confirming.
@@ -100,6 +102,20 @@ To opt in, copy the paragraph once into an instruction file your client loads be
 
 The instruction cannot block tools or client startup checks. If the agent lacks the [RDG guide](../skills/unreal-standards/references/rdg-shaders.md) path, supply it directly. After an update or rollback, compare your copy with the installed template if present. Your copy survives uninstall. To opt out, remove only the paragraph you added.
 
+## Optional Details panel instruction
+
+The [Details panel instruction](../templates/DetailsPanelCustomization.md.tmpl) asks the agent to read a relevant project skill before answering questions about the Unreal Editor Details panel. ECU ships the template without creating or changing your project's `AGENTS.md`.
+
+| Installation | Template location |
+| --- | --- |
+| Checkout, unpacked archive or managed plugin | `templates/DetailsPanelCustomization.md.tmpl` under the ECU root |
+| Portable skills, including optional bundles | `ecu-unreal-standards/templates/DetailsPanelCustomization.md.tmpl` under the active skills folder |
+| Unreal project skills | `Skills/ECU/ecu-unreal-standards/templates/DetailsPanelCustomization.md.tmpl` under the project root |
+
+To opt in, copy the sentence once into the project root's `AGENTS.md` if your client loads it at startup. Preserve existing rules and resolve any conflicts first. Start a fresh session and check that the instruction appears once. The instruction guides skill selection but cannot guarantee a read. Check the session's file reads to confirm which skill the agent used.
+
+ECU leaves your copy in place during updates, rollback and uninstall. To opt out, remove only the sentence you added.
+
 ## Unreal project skills
 
 Use this optional installation when an agent needs ECU through UE 5.9's Markdown skill registry. Check that `node cli/ecu.mjs help` lists `install --unreal` before you start. A checkout can include features that the published CLI with the same version lacks. If the option is missing, switch to a checkout or release that includes it.
@@ -110,7 +126,7 @@ From the ECU root, point the CLI at a trusted folder containing one `.uproject`.
 node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-run
 ```
 
-Review the preview, then repeat without `--dry-run` to install. This puts 42 workflows, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
+Review the preview, then repeat without `--dry-run` to install. This puts 43 workflows, two compatibility commands, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
 
 In a connected editor, use the available `ListSkills` and `GetSkills` operations to verify `/Skills/Project/ECU/ecu-doctor`. Check that the returned source points to `Skills/ECU/ecu-doctor/SKILL.md`, especially when your client has another copy. Registration alone cannot establish which instructions an agent used.
 
@@ -148,6 +164,9 @@ A command can appear in the client while its guide is missing or comes from an o
 | --- | --- | --- |
 | Collision or a missing overlap | `fix-bug` | `physics-collision.md` |
 | Actor visibility or external packages | `diagnose-missing-assets` | `world-partition.md` |
+| Missing item in an existing build | `diagnose-missing-assets` | `engine-practices.md`, **Trace a missing asset** |
+| Inventory after restarting a game | `test` | `build-and-test.md`, **Playable session**. Use only the supplied records for a review. |
+| Failed packaging run | `diagnose-packaging-failure` | `build-and-test.md` and, for a missing package during cooking, `engine-practices.md` |
 | Camera cuts or Movie Render Graph | `fix-bug` | `sequencer.md` |
 | Retargeting or Control Rig | `trace-animation` | `animation-rigging.md` |
 | Lighting changes and GPU cost | `profile` | `rendering-lighting.md` |
@@ -212,8 +231,8 @@ Use the root your client scans. Kimi uses the Git repository root and OpenClaw u
 - `install` adds clients. `setup` replaces your selection. Use the same `--project` path for maintenance. Uninstall before moving a project because `~/.ecu/projects/` stores recovery records by path.
 - Adding a user-wide skill client can update existing plugins to the same ECU version. Review the preview and run any printed refresh commands. A skills-only request always leaves registration to you, even with `--register`.
 - `all` selects the three plugins. `portable` selects every row above. Zed’s shared `.agents/skills/` folder can cause duplicate entries in other clients.
-- Each portable target receives 44 skill folders. The 42 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
-- Request builds, game packaging and material inspection explicitly. In Codex with a shared portable folder, use `$ecu-build`, `$ecu-package-game` or `$ecu-inspect-material-shaders`. Each includes an [invocation policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata) in `agents/openai.yaml` that excludes it from automatic selection in Codex. Other clients may rely on the instructions in `SKILL.md`.
+- Each portable target receives 47 skill folders, including two explicit-only compatibility entries for Details panels, `ecu-details-panel-customization` and `ecu-add-details-customization`. The 43 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-diagnose-packaging-failure`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
+- Five entries require explicit requests. They cover the two older Details names, builds, game packaging and material inspection. In Codex with a shared portable folder, use `$ecu-build`, `$ecu-package-game` or `$ecu-inspect-material-shaders`. Each of the five entries includes an [invocation policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata) in `agents/openai.yaml` that excludes it from automatic selection in Codex. Other clients may rely on the instructions in `SKILL.md`.
 - Restart the client and run `ecu-doctor`. Installer checks cover files only. For Unreal MCP, inspect direct tools first. In search mode use `list_toolsets` if needed.
 
 ### DeepSeek Harness
@@ -315,6 +334,10 @@ Prefix each command with `npx @mrbusysky/ecu@latest`, `node cli/ecu.mjs` from a 
 Every modifying CLI command supports `--dry-run`. The preview leaves the installation, persistent cache and client registrations untouched. Client commands shown in a plan may require an existing marketplace or an active client session. Review the commands before using them.
 
 ## Update a managed installation
+
+Use `details-panel-customization-and-review` for Details panel work. Of the three Details names, only this one is eligible for automatic selection. Installing the workflow does not enable the [optional project instruction](#optional-details-panel-instruction). Explicit requests for `details-panel-customization` or `add-details-customization` go directly to the same workflow in the same installation, with the original arguments and approval limits.
+
+Preview the update in the original installation scope. If you edited either previous entry or already own a file at the new path, the update stops before replacing it. Back up your changes and resolve the conflict before proceeding. After updating, repeat the preview with the same version and scope. It should show no further file changes. Use `rollback` to restore the preceding managed snapshot if needed.
 
 ### Update from npm
 

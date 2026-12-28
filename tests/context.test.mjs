@@ -41,14 +41,25 @@ test('discovery covers every layout and separates setup and explicit actions fro
   assert.equal(portable.roots['gemini:native'], 'gemini/bundle/');
   assert.equal(portable.roots.gemini, 'gemini/skills/');
   assert.equal(codex.roots.codex, 'current/.codex-build/skills/');
-  assert.deepEqual(claude.manualOnly, ['ecu:build', 'ecu:inspect-material-shaders', 'ecu:install-rules', 'ecu:package-game']);
-  assert.deepEqual(codex.manualOnly, ['ecu:build', 'ecu:inspect-material-shaders', 'ecu:install-agents', 'ecu:package-game']);
-  assert.deepEqual(portable.manualOnly, ['ecu-build', 'ecu-inspect-material-shaders', 'ecu-package-game']);
+  const manual = [
+    'add-details-customization',
+    'build',
+    'details-panel-customization',
+    'inspect-material-shaders',
+    'package-game',
+  ];
+  const plugin = (setup) => [...manual, setup].sort().map((name) => 'ecu:' + name);
+  assert.deepEqual(claude.manualOnly, plugin('install-rules'));
+  assert.deepEqual(codex.manualOnly, plugin('install-agents'));
+  assert.deepEqual(portable.manualOnly, manual.map((name) => 'ecu-' + name));
   assert.deepEqual(antigravity.manualOnly, portable.manualOnly);
   const eligible = Object.keys(auditContext(files).skills)
     .map((name) => 'ecu:' + name)
     .filter((name) => !codex.manualOnly.includes(name))
     .sort();
+  for (const name of ['diagnose-missing-assets', 'diagnose-packaging-failure']) {
+    assert.equal(eligible.filter((n) => n === 'ecu:' + name).length, 1, name);
+  }
   for (const catalog of Object.values(catalogs)) {
     assert.deepEqual(
       catalog.namesOnly.map((n) => n.replace(/^ecu-/, 'ecu:')),
@@ -66,6 +77,47 @@ test('discovery covers every layout and separates setup and explicit actions fro
     assert.ok(mass, 'Mass and Smart Object diagnosis must be eligible for discovery');
     assert.match(mass, /Mass Entity.*Mass-to-Actor.*Smart Object.*supplied records/i);
     assert.match(descriptions.get('profile'), /material.*shader|shader.*material/i);
+    assert.match(descriptions.get('test'), /playthrough.*game restart.*assess inventory restoration from supplied records only/i);
+  }
+});
+
+test('only the canonical Details workflow is automatic and both old names link directly to it in every layout', () => {
+  const standard = snapshot(root, [...targets, 'unreal']).files;
+  const native = snapshot(root, nativeTargets, nativeTargets).files;
+  const { catalogs } = auditDiscovery({ standard, native });
+  const bases = {
+    claude: '${CLAUDE_PLUGIN_ROOT}/skills/',
+    codex: '<ecu>/.codex-build/skills/',
+    antigravity: '<ecu>/skills/',
+    portable: '<skills>/',
+  };
+  for (const [client, catalog] of Object.entries(catalogs)) {
+    const plugin = ['claude', 'codex'].includes(client);
+    const prefix = plugin ? 'ecu:' : 'ecu-';
+    const folder = plugin ? '' : 'ecu-';
+    const canonical = 'details-panel-customization-and-review';
+    const aliases = ['add-details-customization', 'details-panel-customization'];
+    const commands = [canonical, ...aliases].map((name) => prefix + name);
+    assert.deepEqual(catalog.namesOnly.filter((name) => commands.includes(name)), [prefix + canonical], client);
+    for (const alias of aliases) assert.ok(catalog.manualOnly.includes(prefix + alias), client);
+    for (const [id, base] of Object.entries(catalog.roots)) {
+      const files = id.endsWith(':native') ? native : standard;
+      const entry = (name) => Buffer.from(files[base + folder + name + '/SKILL.md'], 'base64').toString();
+      const link = bases[client] + folder + canonical + '/SKILL.md';
+      for (const alias of aliases) {
+        const redirect = entry(alias);
+        assert.ok(redirect.includes('`' + link + '`'), id + ' ' + alias);
+        assert.match(redirect, /original request unchanged/i);
+        assert.match(redirect, /scope, restrictions and approvals/i);
+        assert.match(redirect, /unavailable, stop and report the missing workflow/i);
+        assert.doesNotMatch(redirect, /## Inspector targets/);
+      }
+      assert.match(entry(canonical), /## Inspector targets/);
+      const caller = entry('new-editor-plugin');
+      const reference = (name) => '`' + (client === 'claude' ? '' : prefix) + name + '`';
+      assert.ok(caller.includes(reference(canonical)), id);
+      assert.doesNotMatch(caller, /add-details-customization|details-panel-customization(?!-and-review)/, id);
+    }
   }
 });
 
@@ -309,7 +361,7 @@ for (const [target, generate, prefix] of [
 
   test(target + ' preserves Details edit, history and inspector safeguards', () => {
     const docs = new Map(generate(root).map((f) => [f.path, f.content]));
-    const details = docs.get(prefix + 'add-details-customization/SKILL.md');
+    const details = docs.get(prefix + 'details-panel-customization-and-review/SKILL.md');
     const guide = docs.get(prefix + 'unreal-standards/references/editor-extensions.md');
     assert.match(details, /multiple values.*escape/i);
     assert.match(details, /each object/i);
@@ -325,6 +377,16 @@ for (const [target, generate, prefix] of [
     assert.match(inspector, /lock changes.*discard/i);
     assert.match(inspector, /BroadcastElementSelectionChanged/);
     assert.match(inspector, /other.*draft/i);
+    const recovery = inspector.match(/before accepting a fresh edit.*/i)?.[0];
+    assert.ok(recovery, 'Require a recovery check before accepting a fresh edit');
+    assert.match(recovery, /recheck target identities/i);
+    assert.match(recovery, /compare transaction history before unlock.*after synchronization/i);
+    assert.match(recovery, /no transaction was added.*no property value changed/i);
+    assert.match(recovery, /history record is missing.*keep edits blocked.*recovery as unverified/i);
+    const report = inspector.split('\n').find((line) => /report.*targets/i.test(line)) ?? '';
+    assert.match(report, /stale.*synchronized targets.*name or ID/i);
+    assert.match(report, /before unlock.*after synchronization.*queue length.*undo count.*property values/i);
+    assert.match(report, /missing fields.*unknown/i);
     assert.match(details, /Shift\+Tab.*OnUserMovedFocus/);
     assert.match(details, /OnCleared.*second/i);
   });
@@ -405,7 +467,13 @@ for (const [target, generate, prefix] of [
     assert.match(profile, /material shader|shader.*(?:of|for) (?:a |the )?material/i);
     assert.ok(skill('profile').indexOf(profile) < skill('profile').indexOf('/references/engine-practices.md'));
     assert.ok(skill('editor-script').indexOf(editor) < skill('editor-script').indexOf('Start in **preview**'));
-    for (const name of ['add-details-customization', 'add-editor-tab', 'blueprint']) {
+    for (const name of [
+      'details-panel-customization-and-review',
+      'details-panel-customization',
+      'add-details-customization',
+      'add-editor-tab',
+      'blueprint',
+    ]) {
       assert.doesNotMatch(skill(name), /gameplay-ui\.md/, name);
     }
     assert.match(skill('plan'), /return the plan to the caller/i);

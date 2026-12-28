@@ -9,6 +9,31 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-28
+
+### Added
+
+- Add a disposable UE 5.9 asset rename runner with separate preview and apply approvals, snapshot recovery and an offline editor simulation.
+- Use `diagnose-packaging-failure` to review supplied UAT and cook logs without running packaging again. For a missing package at `COOK`, keep the exit code and first missing package. Report the cause, archive and launch separately when supported.
+- An offline check for single-asset rename reports covers conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery. It uses synthetic outcomes and performs no live rename or recovery.
+
+### Changed
+
+- Documented the [live UE 5.9 asset rename and recovery check](https://github.com/mrbusysky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/COMPATIBILITY.md#disposable-asset-rename-and-recovery), including conflict refusal, saved references and a repeat preview with no pending work.
+- Use `details-panel-customization-and-review` to customize or review the Details panel. The previous names `details-panel-customization` and `add-details-customization` still forward the same arguments on explicit request. The optional project instruction requires manual opt-in.
+- The `test` description now covers inventory restoration across a restart using supplied playthrough records alone. Successful startup and a restored checkpoint can still leave missing items.
+
+### Fixed
+
+- Details panel recovery guidance now requires target identities, transaction history and property values before unlock and after synchronization. Keep edits blocked if history is missing.
+- Windows MCP health tests now simulate connection refusal and timeout separately. The runtime hook is unchanged.
+
+### Upgrading and rolling back
+
+Existing Details panel commands still work. You can switch to the new name when you next edit your project instructions. The live rename check covered disposable projects on Windows x64 with UE 5.9.0. Keep preview and apply approvals separate.
+
+For a managed installation with a previous snapshot, preview [rollback](https://github.com/mrbusysky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/docs/installation.md#roll-back-or-uninstall) with `rollback --offline --dry-run`. Review the proposed changes before running `rollback --offline`. Run the printed client commands separately to refresh registrations.
+
 ## [0.9.0] - 2026-12-26
 
 ### Added
@@ -439,7 +464,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.0
 [0.9.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.9.0
 [0.8.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.1
 [0.8.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.0
