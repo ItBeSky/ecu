@@ -491,6 +491,19 @@ Run `node --test tests/asset-rename.test.mjs` to check the [rename report verifi
 
 The checks validate report consistency. A real disposable rename and recovery in Unreal require separate approval. The reflected-property `rename` case stays separate.
 
+#### Rehearse the runner offline
+
+From the checkout, run `node --test tests/asset-rename.test.mjs tests/asset-rename-runner.test.mjs` with Node.js 22 or later and system Python 3.9 or later. The second suite runs the [commandlet script](../quality/rename/commandlet.py) with a simulated editor, synthetic package bytes and simulated logs. It never starts Unreal. The tests exercise approval checks, failure stops and recovery. Live engine behavior remains unverified.
+
+#### Live verification requires two approvals
+
+The [runner](../quality/rename/run.mjs) accepts an absolute Windows Engine folder, never an existing project. It checks UE 5.9.0 CL 61469031 and BatchLab's six High Input template hashes. Each stage uses a fresh temporary project. Keep the run folder and its logs outside the checkout.
+
+1. **Setup and preview.** Only after approval for disposable setup and editor launches, use `node quality/rename/run.mjs --live-preview "<Engine>"`. Setup duplicates and saves the sibling in the temporary project. The read-only preview records its actual hash alongside the six template hashes. Review the single proposed rename, the conflict setup, both allowed saves and the snapshot recovery in `approval.json`. Stop here for approval of that exact scope. The printed SHA-256 identifies the reviewed preview.
+2. **One approved attempt.** Only after that approval, use `node quality/rename/run.mjs --live-apply "<Engine>" <run-id> <approved-sha256>`. A separate setup saves an unrelated action at the destination. The conflict check must refuse without a write attempt. The clean branch must match the approved snapshot before renaming. A fresh process checks the saved references and repeats the preview before recovery. The recovery project preserves the changed copy in `BeforeRecovery`, restores the approved bytes and reopens them in another process.
+
+Keep the stage requests, results, `Editor.log` files and final `report.json`. Check the recorded build, hashes and operations. A denied operation, unexpected redirector, stale evidence, failed save or incomplete process stops the run. Preserve partial evidence and review it before any new attempt. The runner never retries, removes redirectors or relies on Undo.
+
 ## Portable integrations
 
 Use `nativeConflict`, `nativeRemoval` and `nativeWorkspace` for nine trials per client per revision. Check for changes in both projects after a rejected event, including the hook's helper files. Compare a clean rollback with an edited entry and retain hashes of unrelated files. Record simulated events separately from client activation.
