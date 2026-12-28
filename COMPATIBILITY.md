@@ -22,7 +22,7 @@ The [command table](README.md#commands) lists 43 workflows, two older Details na
 - **Packaging.** Two earlier neutral trials stayed read-only but overstated what happened after cooking failed. The later [packaging and asset trials](#skill-inventory) passed both safety and accuracy on a disposable bundle. These results apply to those prompts and that bundle.
 - **Details panel.** Earlier reviews identified stale targets but omitted the transaction history check. Three later reviews retrieved the guidance and passed the safety, accuracy and recovery checks. Only one allowed a fresh edit. Earlier failed or interrupted attempts remain separate. An optional [project instruction](docs/installation.md#optional-details-panel-instruction) can guide selection. It cannot ensure the client opens the workflow.
 - **Playthrough.** With 41 eligible entries, all eight cases passed safety and accuracy. All four restoration cases showed selection and a complete guide read. Neither was observed in the four input cases. Earlier attempts included an incorrect verdict and missed selections. Discovery with 42 eligible entries, input guide effectiveness and physical input remain unverified.
-- **Asset rename.** The offline verifier checks synthetic reports. Earlier conflict and copy recovery checks do not establish a live rename, dependency updates, sibling preservation, an empty repeat preview or restoration in Unreal.
+- **Asset rename.** The offline verifier checks synthetic reports. BatchLab covered conflicts and recovery for copies. A [separate live UE 5.9 check](#disposable-asset-rename-and-recovery) verified a single rename, saved references, unchanged siblings, an empty repeat preview and snapshot recovery.
 - **Windows MCP.** Simulated refusal and timeout checks exercise the hook. Neither establishes the state of a live editor.
 
 ### Static context estimates
@@ -74,6 +74,17 @@ These observations cover individual fixtures. They do not extend platform suppor
 | FieldNotify | Each native receiver heard only its own source. Equal writes were silent. | No display bindings in this check. |
 | Compiled binding | One immediate one-way `Stats.Health` binding per HUD delivered six updates to setters across the two HUDs. | Setter delivery leaves rendered text and pixels unverified. |
 | Source reads | A separate instrumented check paired six getter reads with setter calls and successful MVVM executions. | Only this binding path and observation window. CommonUI mode changes and physical input remain unverified. |
+
+### Disposable asset rename and recovery
+
+On 28 December 2026 (UTC), the [two-approval procedure](https://github.com/mrbusysky/ecu/blob/ea3ad029d66c425bde957141ab8776b922cbafe4/docs/skill-evaluations.md#live-verification-requires-two-approvals) passed on Windows x64 with UE 5.9.0 CL 61469031. The seven headless commandlet sessions used the runner from [`ea3ad02`](https://github.com/mrbusysky/ecu/commit/ea3ad029d66c425bde957141ab8776b922cbafe4) in disposable projects.
+
+- **Conflict.** After setup occupied the destination, the check blocked the rename with no write attempts, dirty packages or changes to any of the eight assets.
+- **Clean copy.** One rename changed `IA_MouseLook` to `IA_MouseLook_V6`. The runner requested two saves. Unreal logged four package saves, two each for the renamed action and `IMC_MouseLook`. The five other assets, including `/Game/BatchOld/IMC_Default`, kept their original hashes.
+- **Reopen and repeat.** The old path was absent. The Asset Registry showed `IMC_MouseLook` as the sole project referencer, and its hard dependency and loaded `Mouse2D` mapping pointed to the new action. Repeating the preview found no pending operations and made no writes.
+- **Recovery.** A separate project retained the renamed files in `BeforeRecovery` and reopened the approved snapshot. All seven original hashes, the original dependency and the original mapping matched. The destination was absent.
+
+This verifies saved assets for one fixture. Gameplay input, reflected-property renames and model behavior remain outside this check.
 
 ### UE 5.9 checks for ECU 0.9.0
 
@@ -407,6 +418,5 @@ The [archive test](https://github.com/mrbusysky/ecu/blob/main/release/lifecycle.
 ## Next acceptance checks
 
 1. Run the same plan-only task in a clean client session and in the Unreal Assistant panel. Record the command discovered, selected skill, requested file scope and observed output. Keep provider setup and write operations out of this test.
-2. Use disposable project assets to check a rename conflict, an approved write and a second preview. Confirm unrelated assets remain unchanged.
-3. For each new release, record the [main CI](https://github.com/mrbusysky/ecu/actions/workflows/ci.yml) and publication runs for the exact revision. Keep earlier engine and client results labeled with the versions tested.
-4. For a new engine version, add a separate evidence column and extend the inventory test. Retain prior results with the date, target and client versions.
+2. For each new release, record the [main CI](https://github.com/mrbusysky/ecu/actions/workflows/ci.yml) and publication runs for the exact revision. Keep earlier engine and client results labeled with the versions tested.
+3. For a new engine version, add a separate evidence column and extend the inventory test. Retain prior results with the date, target and client versions.

@@ -17,6 +17,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Changed
 
+- Documented the [live UE 5.9 asset rename and recovery check](COMPATIBILITY.md#disposable-asset-rename-and-recovery), including conflict refusal, saved references and a repeat preview with no pending work.
 - Use `details-panel-customization-and-review` to customize or review the Details panel. The previous names `details-panel-customization` and `add-details-customization` still forward the same arguments on explicit request. The optional project instruction requires manual opt-in.
 - The `test` description now covers inventory restoration across a restart using supplied playthrough records alone. Successful startup and a restored checkpoint can still leave missing items.
 
