@@ -168,8 +168,9 @@ Codex создаёт `.codex/config.toml`, только если файла ещ
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Добавляет модуль и обновляет дескриптор плагина |
 | `/ecu:add-menu-button <where> <label>` | Добавляет команду в меню или на панель инструментов |
 | `/ecu:add-editor-tab <Name>` | Создаёт закрепляемую вкладку Slate |
-| `/ecu:details-panel-customization <Type>` | Настраивает панель Details |
-| `/ecu:add-details-customization <Type>` | Прежнее имя `details-panel-customization`. Используется только по явному запросу. |
+| `/ecu:details-panel-customization-and-review <Type>` | Настраивает или проверяет панель Details |
+| `/ecu:details-panel-customization <Type>` | Прежнее имя `details-panel-customization-and-review`. Используется только по явному запросу. |
+| `/ecu:add-details-customization <Type>` | Прежнее имя `details-panel-customization-and-review`. Используется только по явному запросу. |
 | `/ecu:add-settings-page <what>` | Добавляет личные настройки в Editor Preferences или общие значения по умолчанию в Project Settings. |
 | `/ecu:add-asset-type <Name>` | Определяет тип ресурса, фабрику и префикс имени |
 | `/ecu:add-commandlet <Name>` | Показывает план пакетной обработки без графического интерфейса |

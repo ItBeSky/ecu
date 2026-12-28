@@ -164,11 +164,11 @@ Two generated module tests passed in a disposable UE project. This verified the 
 
 ## Portable client coverage
 
-The [22 installer targets](README.md#supported-clients) include three managed plugins and 19 [portable clients](docs/installation.md#portable-skills). Each portable install contains the same 43 workflows, one compatibility command and two supporting skills as Antigravity, under `ecu-*` names. The four role guides live under `ecu-unreal-standards/agents/`. Portable installs omit `install-rules` and `install-agents`.
+The [22 installer targets](README.md#supported-clients) include three managed plugins and 19 [portable clients](docs/installation.md#portable-skills). Each portable install contains the same 43 workflows, two compatibility commands and two supporting skills as Antigravity, under `ecu-*` names. The four role guides live under `ecu-unreal-standards/agents/`. Portable installs omit `install-rules` and `install-agents`.
 
 Ten portable targets support optional project hooks or adapters and four offer optional bundles. Zed, JoyCode, AdaL, Trae and DeepSeek Harness receive skills only. See the [native client matrix](docs/installation.md#native-client-matrix) for activation steps.
 
-Portable `ecu-build`, `ecu-package-game`, `ecu-inspect-material-shaders` and the legacy `ecu-add-details-customization` require an explicit request. Codex also reads their `agents/openai.yaml` invocation policy when discovering shared skills. UE 5.9 discovers `SKILL.md` files. Verify automatic selection behavior separately for each client.
+Portable `ecu-build`, `ecu-package-game`, `ecu-inspect-material-shaders`, `ecu-details-panel-customization` and `ecu-add-details-customization` require an explicit request. Codex also reads their `agents/openai.yaml` invocation policy when discovering shared skills. UE 5.9 discovers `SKILL.md` files. Verify automatic selection behavior separately for each client.
 
 [Installer tests](https://github.com/mrbusysky/ecu/blob/main/tests/portable.test.mjs) cover files and helpers. [Adapter tests](https://github.com/mrbusysky/ecu/blob/main/tests/native.test.mjs) simulate client events. Verify MCP, hook execution and editor behavior separately in each client.
 
@@ -220,6 +220,7 @@ The historical checks above cover only the listed clients and versions. A launch
 | [build](skills/build/SKILL.md) | Yes | Yes | Yes | Build | Pending | Pending | Build |
 | [check-generated-layout](skills/check-generated-layout/SKILL.md) | Yes | Yes | Yes | Fixture | Pending | Pending | Pending |
 | [details-panel-customization](skills/details-panel-customization/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
+| [details-panel-customization-and-review](skills/details-panel-customization-and-review/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [diagnose-missing-assets](skills/diagnose-missing-assets/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [diagnose-packaging-failure](skills/diagnose-packaging-failure/SKILL.md) | Yes | Yes | Yes | Fixture | Pending | Pending | Pending |
 | [doctor](skills/doctor/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Pending |
@@ -253,7 +254,7 @@ The historical checks above cover only the listed clients and versions. A launch
 | [upgrade-engine](skills/upgrade-engine/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [validate-content](skills/validate-content/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Headless |
 
-The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 44 shared commands include both names for the Details panel workflow. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 45 commands. Antigravity exposes the 44 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
+The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 45 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 46 commands. Antigravity exposes the 45 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
 
 In one Windows trial with synthetic logs, Codex CLI 0.179.0 selected `ecu-diagnose-packaging-failure` without a hint. It read the packaging diagnosis and failed-cook guidance, retained the exit code and missing package, and left the cause, archive and launch unverified. A separate asset control distinguished an absent row from an excluded package without an observed skill read. Both trials used the same disposable portable bundle.
 

@@ -168,8 +168,9 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor 또는 Runtime 모듈을 미리 확인한 뒤 추가하고 플러그인 디스크립터를 갱신합니다. |
 | `/ecu:add-menu-button <where> <label>` | 툴 메뉴, 툴바 또는 콘텐츠 브라우저의 컨텍스트 메뉴에 항목을 추가합니다. |
 | `/ecu:add-editor-tab <Name>` | Slate로 도킹 가능한 탭을 만들고 탭을 여는 메뉴 항목을 추가합니다. |
-| `/ecu:details-panel-customization <Type>` | UPROPERTY 메타데이터만으로 충분한지 확인한 뒤 필요에 따라 디테일 패널을 사용자 지정합니다. |
-| `/ecu:add-details-customization <Type>` | `details-panel-customization`의 이전 이름입니다. 명시적으로 요청할 때만 사용합니다. |
+| `/ecu:details-panel-customization-and-review <Type>` | UPROPERTY 메타데이터만으로 충분한지 확인한 뒤 디테일 패널을 사용자 지정하거나 검토합니다. |
+| `/ecu:details-panel-customization <Type>` | `details-panel-customization-and-review`의 이전 이름입니다. 명시적으로 요청할 때만 사용합니다. |
+| `/ecu:add-details-customization <Type>` | `details-panel-customization-and-review`의 이전 이름입니다. 명시적으로 요청할 때만 사용합니다. |
 | `/ecu:add-settings-page <what>` | 개인 설정은 Editor Preferences에, 팀이 공유하는 기본값은 Project Settings에 추가합니다. |
 | `/ecu:add-asset-type <Name>` | 사용자 정의 에셋 클래스, 에셋 정의, 팩토리를 만들고 이름에 붙일 접두사를 정합니다. |
 | `/ecu:add-commandlet <Name>` | 헤드리스 일괄 처리 작업을 만듭니다. 기본값은 미리 보기입니다. |

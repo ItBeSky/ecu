@@ -168,8 +168,9 @@ Ces 43 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Présente les changements, ajoute un module Editor ou Runtime et met à jour le descripteur du plugin. |
 | `/ecu:add-menu-button <where> <label>` | Ajoute une action au menu Outils, à la barre d’outils ou au menu du navigateur de contenu. |
 | `/ecu:add-editor-tab <Name>` | Crée un onglet ancrable avec un panneau Slate et une entrée de menu pour l’ouvrir. |
-| `/ecu:details-panel-customization <Type>` | Personnalise le panneau Détails après avoir vérifié si les métadonnées de UPROPERTY suffisent. |
-| `/ecu:add-details-customization <Type>` | Ancien nom de `details-panel-customization`. Uniquement sur demande explicite. |
+| `/ecu:details-panel-customization-and-review <Type>` | Personnalise ou examine le panneau Détails après avoir vérifié si les métadonnées de UPROPERTY suffisent. |
+| `/ecu:details-panel-customization <Type>` | Ancien nom de `details-panel-customization-and-review`. Uniquement sur demande explicite. |
+| `/ecu:add-details-customization <Type>` | Ancien nom de `details-panel-customization-and-review`. Uniquement sur demande explicite. |
 | `/ecu:add-settings-page <what>` | Ajoute des préférences personnelles dans Editor Preferences ou des valeurs par défaut communes dans Project Settings. |
 | `/ecu:add-asset-type <Name>` | Définit un type de ressource avec sa classe, sa définition, sa fabrique et son préfixe de nommage. |
 | `/ecu:add-commandlet <Name>` | Crée un traitement par lots sans interface graphique. L’exécution est simulée par défaut. |

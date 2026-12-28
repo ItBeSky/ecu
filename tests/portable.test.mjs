@@ -144,70 +144,97 @@ test('adding portable skills across versions reports refresh steps only for chan
 const skills = sourceSkills(root)
   .filter((name) => name !== 'install-rules')
   .map((name) => 'ecu-' + name);
+const originalDetails = 'ecu-add-details-customization';
+const previousDetails = 'ecu-details-panel-customization';
+const reviewDetails = 'ecu-details-panel-customization-and-review';
 const manualActions = [
-  'ecu-add-details-customization',
+  originalDetails,
+  previousDetails,
   'ecu-build',
   'ecu-inspect-material-shaders',
   'ecu-package-game',
 ];
 const policyPath = 'agents/openai.yaml';
 
-function previousDetailsInstall(t) {
+function previousDetailsInstall(t, active) {
   const { home, project, local } = lab(t);
   const paths = layout(home, project);
-  const base = path.join(project, '.agents/skills');
-  const legacy = 'ecu-add-details-customization';
-  const canonical = 'ecu-details-panel-customization';
-  const entry = (name) => path.join(base, name, 'SKILL.md');
-  const policy = path.join(base, legacy, policyPath);
-  // Reconstruct the previous layout with one automatic entry and no legacy policy.
+  const file = (name, rel = 'SKILL.md') => path.join(project, '.agents/skills', name, rel);
+  const key = (name, rel = 'SKILL.md') => 'zed/skills/' + name + '/' + rel;
   const prior = snapshot(root, ['zed']);
-  const key = (name) => 'zed/skills/' + name + '/SKILL.md';
-  const previousText = (name) =>
-    Buffer.from(prior.files[key(name)], 'base64').toString().replaceAll(canonical, legacy);
-  const original = previousText(prior.files[key(canonical)] ? canonical : legacy);
-  prior.files[key(legacy)] = Buffer.from(original).toString('base64');
-  const caller = 'ecu-new-editor-plugin';
-  prior.files[key(caller)] = Buffer.from(previousText(caller)).toString('base64');
-  delete prior.files[key(canonical)];
-  delete prior.files['zed/skills/' + legacy + '/' + policyPath];
+  const { files } = prior;
+  // Recreate the single-name release or its successor with one explicit compatibility command.
+  const source = files[key(reviewDetails)] ? reviewDetails : previousDetails;
+  function restore(name, destination = name) {
+    const content = Buffer.from(files[key(name)], 'base64').toString().replaceAll(source, active);
+    files[key(destination)] = Buffer.from(content).toString('base64');
+  }
+  restore(source, active);
+  restore('ecu-new-editor-plugin');
+  if (active === previousDetails) restore(originalDetails);
+  else delete files[key(previousDetails)];
+  delete files[key(reviewDetails)];
+  delete files[key(previousDetails, policyPath)];
+  if (active === originalDetails) delete files[key(originalDetails, policyPath)];
   activate(paths, inspect(paths), prior, {});
-  return { local, paths, policy, original, oldFile: entry(legacy), newFile: entry(canonical) };
+  return { local, paths, file };
 }
 
-test('Details upgrade keeps the explicit command and rollback restores one automatic entry', async (t) => {
-  const { local, paths, policy, original, oldFile, newFile } = previousDetailsInstall(t);
-  const before = inspect(paths).state.current;
-  const preview = await local('update', '--dry-run');
-  assert.ok(!fs.existsSync(newFile) && !fs.existsSync(policy));
-  assert.deepEqual((await local('update')).changes, preview.changes);
-  assert.match(fs.readFileSync(oldFile, 'utf8'), /disable-model-invocation: true/);
-  assert.equal(fs.readFileSync(policy, 'utf8'), 'policy:\n  allow_implicit_invocation: false\n');
-  assert.match(fs.readFileSync(newFile, 'utf8'), /## Inspector targets/);
-  assert.deepEqual((await local('update', '--dry-run')).changes, []);
-  await local('rollback');
-  const restored = inspect(paths);
-  assert.equal(restored.state.current, before);
-  assert.deepEqual(restored.problems, []);
-  assert.equal(fs.readFileSync(oldFile, 'utf8'), original);
-  assert.ok(!fs.existsSync(newFile) && !fs.existsSync(policy));
-});
+for (const active of [originalDetails, previousDetails]) {
+  test('Details upgrade from ' + active + ' keeps both names explicit and rolls back exactly', async (t) => {
+    const { local, paths, file } = previousDetailsInstall(t, active);
+    const before = inspect(paths).state.current;
+    const original = fs.readFileSync(file(active), 'utf8');
+    assert.match(original, /## Inspector targets/);
+    const preview = await local('update', '--dry-run');
+    assert.ok(!fs.existsSync(file(reviewDetails)) && !fs.existsSync(file(active, policyPath)));
+    assert.equal(fs.readFileSync(file(active), 'utf8'), original);
+    assert.deepEqual((await local('update')).changes, preview.changes);
+    for (const alias of [originalDetails, previousDetails]) {
+      const entry = fs.readFileSync(file(alias), 'utf8');
+      assert.match(entry, /disable-model-invocation: true/);
+      assert.ok(entry.includes('<skills>/' + reviewDetails + '/SKILL.md'));
+      assert.equal(
+        fs.readFileSync(file(alias, policyPath), 'utf8'),
+        'policy:\n  allow_implicit_invocation: false\n',
+      );
+    }
+    assert.match(fs.readFileSync(file(reviewDetails), 'utf8'), /## Inspector targets/);
+    assert.ok(!fs.existsSync(file(reviewDetails, policyPath)));
+    assert.deepEqual((await local('update', '--dry-run')).changes, []);
+    await local('rollback');
+    const restored = inspect(paths);
+    assert.equal(restored.state.current, before);
+    assert.deepEqual(restored.problems, []);
+    assert.equal(fs.readFileSync(file(active), 'utf8'), original);
+    assert.ok(!fs.existsSync(file(reviewDetails)) && !fs.existsSync(file(active, policyPath)));
+    if (active === originalDetails) assert.ok(!fs.existsSync(file(previousDetails)));
+  });
+}
 
-for (const conflict of ['edited legacy', 'unmanaged destination']) {
+for (const [active, conflict, name] of [
+  [originalDetails, 'edited original', originalDetails],
+  [originalDetails, 'unmanaged previous', previousDetails],
+  [previousDetails, 'edited previous', previousDetails],
+  [previousDetails, 'edited legacy', originalDetails],
+  [previousDetails, 'unmanaged destination', reviewDetails],
+]) {
   test('Details upgrade stops before writing over an ' + conflict + ' entry', async (t) => {
-    const { local, paths, policy, original, oldFile, newFile } = previousDetailsInstall(t);
-    const edited = conflict === 'edited legacy';
-    const file = edited ? oldFile : newFile;
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, 'local instructions');
+    const { local, paths, file } = previousDetailsInstall(t, active);
+    const target = file(name);
+    const edited = fs.existsSync(target);
+    assert.equal(edited, conflict.startsWith('edited'));
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, 'local instructions');
     const state = fs.readFileSync(paths.state);
+    const before = inspect(paths).problems;
     for (const flags of [['--dry-run'], []]) {
       await assert.rejects(local('update', ...flags), edited ? /Locally modified/ : /Refusing unmanaged/);
       assert.deepEqual(fs.readFileSync(paths.state), state);
-      assert.equal(fs.readFileSync(file, 'utf8'), 'local instructions');
-      assert.ok(!fs.existsSync(policy));
-      if (edited) assert.ok(!fs.existsSync(newFile));
-      else assert.equal(fs.readFileSync(oldFile, 'utf8'), original);
+      assert.deepEqual(inspect(paths).problems, before);
+      assert.equal(fs.readFileSync(target, 'utf8'), 'local instructions');
+      assert.ok(!fs.existsSync(file(active, policyPath)));
+      if (name !== reviewDetails) assert.ok(!fs.existsSync(file(reviewDetails)));
     }
   });
 }

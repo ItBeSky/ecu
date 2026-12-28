@@ -77,7 +77,7 @@ ECU supports **22 installer targets**. Choose a target ID in parentheses. The th
 | Optional hooks | Grok Build editor / Cursor (`cursor`), OpenCode (`opencode`), GitHub Copilot (`copilot`), Grok Build terminal (`grok`), Qwen Code (`qwen`), Mistral Vibe (`mistral-vibe`), Hermes Agent (`hermes`), OpenClaw (`openclaw`), Kiro (`kiro`), Pi Coding Agent (`pi`) |
 | Skills only | Zed (shared Agent Skills) (`zed`), JoyCode (`joycode`), AdaL (`adal`), Trae (`trae`), DeepSeek Harness (`deepseek`) |
 
-All 19 portable targets get 43 workflows, one compatibility command, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
+All 19 portable targets get 43 workflows, two compatibility commands, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
 
 To preview adding Cursor and OpenCode to the current project, run this from its root. Remove `--dry-run` after reviewing the paths.
 
@@ -124,7 +124,7 @@ The name is a pun. A car’s ECU runs the engine, and this one helps you work in
 
 | What you get | |
 | --- | --- |
-| **43 shared workflows** across all clients. The legacy Details command and a setup command bring Claude Code and Codex to **45 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
+| **43 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **46 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
 | **4 specialist roles** | Planner, test writer, build-error fixer and independent C++ reviewer. The plugins support agents and portable clients receive role guides. |
 | **39 rule files** | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
 | **Hooks** | The three managed plugins include session, edit and review checks. Optional portable integrations vary by client. |
@@ -406,7 +406,7 @@ In Codex use `$ecu:…`, and in Antigravity `/ecu-…`. You can also just descri
 
 ## Commands
 
-The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-material-shaders` and the legacy `add-details-customization` command explicitly. The plugin setup commands also require an explicit request, `install-rules` in Claude Code and `install-agents` in Codex. See [command formats for other clients](#claude-code-codex-and-antigravity-compared). For portable clients, replace `/ecu:` with `ecu-` and ask for the skill by name.
+The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-material-shaders`, `details-panel-customization` and `add-details-customization` explicitly. The plugin setup commands also require an explicit request, `install-rules` in Claude Code and `install-agents` in Codex. See [command formats for other clients](#claude-code-codex-and-antigravity-compared). For portable clients, replace `/ecu:` with `ecu-` and ask for the skill by name.
 
 | Command | What it does |
 | --- | --- |
@@ -419,8 +419,9 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Preview and add an Editor or Runtime module and update the plugin descriptor |
 | `/ecu:add-menu-button <where> <label>` | Tools menu, toolbar, or Content Browser menu entry |
 | `/ecu:add-editor-tab <Name>` | A dockable tab with a Slate panel, and a menu entry that opens it |
-| `/ecu:details-panel-customization <Type>` | A custom Details panel layout, after checking whether `UPROPERTY` metadata is enough |
-| `/ecu:add-details-customization <Type>` | Previous name for `details-panel-customization`. Use it explicitly with the same arguments. |
+| `/ecu:details-panel-customization-and-review <Type>` | Customize or review a Details panel layout. Check whether `UPROPERTY` metadata is enough first. |
+| `/ecu:details-panel-customization <Type>` | Previous name for `details-panel-customization-and-review`. Use it explicitly with the same arguments. |
+| `/ecu:add-details-customization <Type>` | Previous name for `details-panel-customization-and-review`. Use it explicitly with the same arguments. |
 | `/ecu:add-settings-page <what>` | Personal settings in Editor Preferences or shared defaults in Project Settings |
 | `/ecu:add-asset-type <Name>` | A custom asset: class, asset definition, factory and naming prefix |
 | `/ecu:add-commandlet <Name>` | A headless batch job (`-run=<Name>`), as a dry run by default |
@@ -601,14 +602,14 @@ The hooks watch each tool's file-editing tools, not shell commands.
 | --- | --- | --- | --- |
 | Manual install | Local marketplace or plugin folder | Local marketplace | `install-antigravity.mjs` |
 | Run a command | `/ecu:plan` | `$ecu:plan` | `/ecu-plan` |
-| Commands | 45 including `install-rules` | 45 including `install-agents` | 44 |
+| Commands | 46 including `install-rules` | 46 including `install-agents` | 45 |
 | Agents | Included | `$ecu:install-agents` | Included, as subagents |
 | Always-on standard | Optional, with `/ecu:install-rules` | Loads as a skill when relevant | Includes C++, `Build.cs`, descriptors and scripts under `Content/Python/` |
 | Hooks | Automatic | After you trust them in `/hooks` | Automatic |
 | Unreal MCP from a terminal | `.mcp.json` | `.codex/config.toml` | Antigravity's MCP config |
 | Plans and handoffs | `.claude/plans/` | `.agents/plans/` | `.agents/plans/` |
 
-All clients share 43 workflows, one legacy Details command and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 47 skill folders. Antigravity and each portable target have 46. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
+All clients share 43 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 48 skill folders. Antigravity and each portable target have 47. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
 
 ## Settings
 
@@ -738,7 +739,7 @@ A montage can play on a hidden mesh. Even on the visible mesh, a disconnected sl
 
 **Why does a menu act twice or show the wrong value?** Use [`/ecu:trace-gameplay-ui`](skills/trace-gameplay-ui/SKILL.md) in Claude Code, `$ecu:trace-gameplay-ui` in Codex, `/ecu-trace-gameplay-ui` in Antigravity or `ecu-trace-gameplay-ui` in a portable client. Supply the player, the affected widget and any existing input, callback or value records.
 
-The [read-only trace](skills/unreal-standards/references/gameplay-ui.md) checks which instance received an event or wrote the displayed value. Focus alone cannot prove delivery. ECU leaves play sessions, input, bindings and recording unchanged. For an editor Details panel, use `/ecu:details-panel-customization`.
+The [read-only trace](skills/unreal-standards/references/gameplay-ui.md) checks which instance received an event or wrote the displayed value. Focus alone cannot prove delivery. ECU leaves play sessions, input, bindings and recording unchanged. For an editor Details panel, use `/ecu:details-panel-customization-and-review`.
 
 For a HUD that still shows the old health after respawn, supply the view's current ViewModel and field subscriptions alongside the subsystem result. A static widget report can show the binding path. It cannot tell you which object the HUD is listening to.
 

@@ -168,8 +168,9 @@ Die folgenden 43 Arbeitsabläufe verwenden die Syntax von Claude Code. Ersetze `
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Zeigt die geplanten Änderungen, fügt ein Editor- oder Runtime-Modul hinzu und aktualisiert den Plugin-Deskriptor. |
 | `/ecu:add-menu-button <where> <label>` | Ergänzt eine Aktion im Menü Tools, in der Werkzeugleiste oder im Menü des Content Browsers. |
 | `/ecu:add-editor-tab <Name>` | Erstellt eine andockbare Registerkarte mit einem Slate-Panel und einem Menüeintrag zum Öffnen. |
-| `/ecu:details-panel-customization <Type>` | Passt das Details-Panel an und prüft zuvor, ob die Metadaten von UPROPERTY ausreichen. |
-| `/ecu:add-details-customization <Type>` | Früherer Name für `details-panel-customization`. Nur auf ausdrückliche Anfrage. |
+| `/ecu:details-panel-customization-and-review <Type>` | Prüft, ob die Metadaten von UPROPERTY ausreichen, und passt das Details-Panel an oder überprüft es. |
+| `/ecu:details-panel-customization <Type>` | Früherer Name für `details-panel-customization-and-review`. Nur auf ausdrückliche Anfrage. |
+| `/ecu:add-details-customization <Type>` | Früherer Name für `details-panel-customization-and-review`. Nur auf ausdrückliche Anfrage. |
 | `/ecu:add-settings-page <what>` | Legt persönliche Einstellungen in Editor Preferences oder gemeinsame Standardwerte in Project Settings an. |
 | `/ecu:add-asset-type <Name>` | Definiert einen Asset-Typ mit Klasse, Asset-Definition, Factory und Namenspräfix. |
 | `/ecu:add-commandlet <Name>` | Erstellt einen Stapelauftrag ohne grafische Oberfläche. Standardmäßig führt ECU einen Probelauf aus. |
