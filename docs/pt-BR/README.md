@@ -158,7 +158,9 @@ Confira a estrutura dos módulos, as dependências e os possíveis conflitos de 
 
 ## Fluxos de trabalho
 
-Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
+A tabela mostra 43 fluxos de trabalho e dois nomes anteriores do comando do painel Detalhes na sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
+
+As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que o cliente escolha automaticamente entre 42 entradas em cada formato. Confira na sessão qual delas o cliente escolheu.
 
 | Comando | Função |
 | --- | --- |
@@ -185,7 +187,7 @@ Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por
 | `/ecu:trace-blueprint-branches <question>` | Rastreia as ramificações do Blueprint e compara os valores das instâncias com base nos dados fornecidos. |
 | `/ecu:review-blueprint-undo-redo <question>` | Verifica os resultados de desfazer e refazer no Blueprint antes e depois da compilação, usando apenas os registros fornecidos, sem alterar o estado do editor. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Rastreia um recurso ausente ou carregado incorretamente desde a referência de origem até o uso em tempo de execução, sem alterar o projeto. |
-| `/ecu:diagnose-packaging-failure <question>` | Identifica a etapa que falhou e o primeiro erro a corrigir nos logs de UAT e de cooking fornecidos, sem repetir o empacotamento. |
+| `/ecu:diagnose-packaging-failure <question>` | Usa apenas os logs de UAT e `COOK` fornecidos. Informa o código de saída e o primeiro pacote ausente sem repetir o empacotamento. A causa, a criação do arquivo e a inicialização do jogo exigem evidências separadas. |
 | `/ecu:review-game-features <question>` | Verifica as dependências dos plugins opcionais de Game Feature e como os componentes são adicionados aos atores e removidos deles, usando apenas os registros fornecidos, sem alterar o projeto. |
 | `/ecu:review-level-switches <question>` | Compara os valores atuais com os salvos e indica quais alterações não salvas podem ser perdidas ao trocar de nível, recarregá-lo ou criar um novo. Mantém o estado do editor intacto. |
 | `/ecu:trace-ability <question>` | Analisa os registros existentes para identificar problemas na concessão e ativação de habilidades, nos custos, nos tempos de recarga e na predição do cliente no GAS, sem ativar habilidades nem alterar o estado do jogo. |
@@ -202,7 +204,7 @@ Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleciona o projeto e o alvo, compila ou prepara um script para execução posterior e, se solicitado, empacota o plugin a partir de uma cópia isolada. |
 | `/ecu:validate-content <scope>` | Executa os validadores de C++ existentes nos ativos indicados e aponta lacunas na cobertura. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Empacota o jogo em uma nova pasta e permite verificar o mapa inicial. |
-| `/ecu:test [filter]` | Executa testes automatizados no editor ou sem interface gráfica e relata cada resultado. No modo sem interface, pode conferir a lista exata de testes esperados. |
+| `/ecu:test [filter]` | Executa testes automatizados no editor ou sem interface gráfica e relata cada resultado. No modo sem interface, pode conferir a lista exata de testes esperados. Ao verificar se o inventário foi restaurado após reiniciar o jogo, compara os IDs dos itens usando apenas os registros fornecidos. |
 | `/ecu:review [base or files]` | Revisa as alterações de forma independente, classifica os problemas por gravidade e repete a revisão até resolver os de gravidade crítica ou alta. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduz o erro com um teste que falha, aplica a menor correção possível e verifica o resultado. |
 | `/ecu:refactor <what>` | Reorganiza o código sem mudar o comportamento, com testes a cada etapa e CoreRedirects para as renomeações. |
@@ -212,6 +214,8 @@ Estes 43 fluxos de trabalho usam a sintaxe do Claude Code. Substitua `/ecu:` por
 
 Forneça ao ECU os registros, as capturas e os caminhos dos recursos afetados e descreva o resultado esperado e o observado.
 
+- Compare os IDs dos objetos, o histórico de transações e os valores antes de desbloquear o painel Detalhes e após a sincronização. Se faltar o histórico, mantenha a edição bloqueada.
+- A verificação offline analisa relatórios simulados de renomeação de um único recurso. Peça aprovações separadas para a prévia no projeto e para as alterações.
 - Para importar do [Fab](../../skills/unreal-mcp/references/fab-install.md), indique pelo nome apenas conteúdos que você já possui ou que sejam gratuitos. Confirme o projeto e o formato e aprove a prévia antes do download. Quando o editor concluir a importação, confira o resultado. Autorize o salvamento em uma etapa separada, apenas para os novos pacotes dessa importação que ainda não foram salvos e que você especificar.
 - Com `fix-bug`, compare as configurações de colisão e sobreposição dos dois componentes no [Chaos](../../skills/unreal-standards/references/physics-collision.md). Antes de trocar de mapa, verifique as células do [World Partition](../../skills/unreal-standards/references/world-partition.md), as Data Layers e os pacotes externos do OFPA.
 - Compare os vínculos dos objetos e os momentos dos cortes no [Sequencer](../../skills/unreal-standards/references/sequencer.md) com o resultado do Movie Render Graph.

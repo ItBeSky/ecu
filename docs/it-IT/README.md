@@ -158,7 +158,9 @@ Controlla la struttura dei moduli, le dipendenze e gli eventuali conflitti tra i
 
 ## Flussi di lavoro
 
-Questi 43 flussi di lavoro usano la sintassi di Claude Code. Sostituisci `/ecu:` con `$ecu:` in Codex, con `/ecu-` in Antigravity e con `ecu-` per le skill portabili. Richiedi esplicitamente la compilazione, la creazione del pacchetto di gioco e l’ispezione dei materiali.
+La tabella presenta 43 flussi di lavoro e due nomi precedenti del comando per il pannello Dettagli nella sintassi di Claude Code. Sostituisci `/ecu:` con `$ecu:` in Codex, con `/ecu-` in Antigravity e con `ecu-` per le skill portabili. Richiedi esplicitamente la compilazione, la creazione del pacchetto di gioco e l’ispezione dei materiali.
+
+Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al client di scegliere automaticamente fra 42 voci per ciascun formato. Verifica nella sessione quale voce ha scelto.
 
 | Comando | Funzione |
 | --- | --- |
@@ -185,7 +187,7 @@ Questi 43 flussi di lavoro usano la sintassi di Claude Code. Sostituisci `/ecu:`
 | `/ecu:trace-blueprint-branches <question>` | Segue le diramazioni di un Blueprint e confronta i valori delle istanze in base ai dati forniti. |
 | `/ecu:review-blueprint-undo-redo <question>` | Verifica gli effetti di Annulla e Ripristina in un Blueprint prima e dopo la compilazione usando solo i dati forniti, senza modificare lo stato dell’editor. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Segue un asset mancante o caricato in modo errato dal riferimento di origine fino al suo utilizzo in fase di esecuzione, senza modificare il progetto. |
-| `/ecu:diagnose-packaging-failure <question>` | Individua la fase non riuscita e il primo errore da correggere nei log UAT e di cooking forniti, senza ripetere il packaging. |
+| `/ecu:diagnose-packaging-failure <question>` | Legge solo i log UAT e `COOK` forniti e indica il codice di uscita e il primo pacchetto mancante senza ripetere il packaging. Servono prove distinte per la causa, la creazione dell’archivio e l’avvio del gioco. |
 | `/ecu:review-game-features <question>` | Verifica le dipendenze dei plugin Game Feature opzionali e l’aggiunta e la rimozione dei componenti degli attori usando solo i dati forniti, senza modificare il progetto. |
 | `/ecu:review-level-switches <question>` | Confronta i valori correnti con quelli salvati e indica quali modifiche non salvate si rischia di perdere cambiando livello, ricaricandolo o creandone uno nuovo. Lascia invariato lo stato dell’editor. |
 | `/ecu:trace-ability <question>` | Esamina i log esistenti per individuare problemi di assegnazione e attivazione delle abilità, costi, tempi di recupero e predizione lato client nel GAS, senza attivare abilità né modificare lo stato del gioco. |
@@ -202,7 +204,7 @@ Questi 43 flussi di lavoro usano la sintassi di Claude Code. Sostituisci `/ecu:`
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleziona progetto e target, avvia la compilazione o prepara uno script di avvio. Su richiesta crea il pacchetto del plugin da una copia isolata. |
 | `/ecu:validate-content <scope>` | Esegue i validatori C++ esistenti sugli asset indicati e individua i controlli mancanti. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Crea un nuovo archivio del gioco e consente di verificare la mappa iniziale. |
-| `/ecu:test [filter]` | Esegue i test automatici nell’editor o senza interfaccia grafica e riporta ogni risultato. In modalità senza interfaccia può verificare l’elenco esatto dei test previsti. |
+| `/ecu:test [filter]` | Esegue i test automatici nell’editor o senza interfaccia grafica e riporta ogni risultato. In modalità senza interfaccia può verificare l’elenco esatto dei test previsti. Per verificare il ripristino dell’inventario dopo il riavvio del gioco, confronta gli ID degli oggetti solo nei dati forniti. |
 | `/ecu:review [base or files]` | Esamina le modifiche in modo indipendente, classifica i problemi per gravità e ripete la revisione finché non vengono risolti quelli critici o gravi. |
 | `/ecu:fix-bug <what goes wrong>` | Riproduce il bug con un test che fallisce, applica la correzione minima e verifica il risultato. |
 | `/ecu:refactor <what>` | Riorganizza il codice preservandone il comportamento, con test a ogni passaggio e CoreRedirects in caso di rinomina. |
@@ -212,6 +214,8 @@ Questi 43 flussi di lavoro usano la sintassi di Claude Code. Sostituisci `/ecu:`
 
 Fornisci a ECU i log, le acquisizioni e i percorsi degli asset interessati e descrivi il risultato atteso e quello osservato.
 
+- Confronta gli ID degli oggetti, la cronologia delle transazioni e i valori prima di sbloccare il pannello Dettagli e dopo la sincronizzazione. Se manca la cronologia, mantieni bloccate le modifiche.
+- La verifica offline esamina rapporti simulati sulla rinomina di un singolo asset. Chiedi autorizzazioni separate per l’anteprima nel progetto e per le modifiche.
 - Per l’importazione da [Fab](../../skills/unreal-mcp/references/fab-install.md), indica per nome solo i contenuti che possiedi o che sono gratuiti. Conferma il progetto e il formato e approva l’anteprima prima del download. Al termine dell’importazione nell’editor, verifica il risultato. Indica per nome i nuovi pacchetti importati ancora da salvare e autorizza separatamente il salvataggio solo di quelli.
 - Con `fix-bug`, confronta le impostazioni di collisione e sovrapposizione di entrambi i componenti in [Chaos](../../skills/unreal-standards/references/physics-collision.md). Prima di cambiare mappa, verifica le celle di [World Partition](../../skills/unreal-standards/references/world-partition.md), i Data Layers e i pacchetti esterni di OFPA.
 - Confronta i collegamenti degli oggetti e i tempi dei tagli in [Sequencer](../../skills/unreal-standards/references/sequencer.md) con il risultato di Movie Render Graph.

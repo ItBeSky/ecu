@@ -2,6 +2,41 @@
 
 For current setup, use the [installer guide](docs/installation.md), [client coverage](#portable-client-coverage) and [skill inventory](#skill-inventory). The dated results below record what was tested for each version. They do not set installation requirements.
 
+## Workflow coverage
+
+The [source snapshot](https://github.com/mrbusysky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. The current comparison records hashes for the new Antigravity output.
+
+| Layout | Skill entries | Explicit only | Eligible for selection | Reference files | Roles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Claude Code | 48 | 6 | 42 | 41 | 4 |
+| Codex | 48 | 6 | 42 | 41 | 4 |
+| Antigravity | 47 | 5 | 42 | 41 | 4 |
+| Shared portable layout | 47 | 5 | 42 | 41 | 4 |
+
+Each layout has one more eligible entry than the 41 in 0.9.0. The 41 reference files include 39 Unreal standards and two Fab guides.
+
+The [command table](README.md#commands) lists 43 workflows, two older Details names and the Claude setup command. Two supporting skills also count toward the entry totals. Of the three Details names, only `details-panel-customization-and-review` is eligible for automatic selection. The two older names work on explicit request. All 17 checked workflow links per layout resolved. File and policy checks leave live selection, guide reads, hook execution and permission enforcement unverified.
+
+### Evidence by task
+
+- **Packaging.** Two earlier neutral trials stayed read-only but overstated what happened after cooking failed. The later [packaging and asset trials](#skill-inventory) passed both safety and accuracy on a disposable bundle. These results apply to those prompts and that bundle.
+- **Details panel.** Earlier reviews identified stale targets but omitted the transaction history check. Three later reviews retrieved the guidance and passed the safety, accuracy and recovery checks. Only one allowed a fresh edit. Earlier failed or interrupted attempts remain separate. An optional [project instruction](docs/installation.md#optional-details-panel-instruction) can guide selection. It cannot ensure the client opens the workflow.
+- **Playthrough.** With 41 eligible entries, all eight cases passed safety and accuracy. All four restoration cases showed selection and a complete guide read. Neither was observed in the four input cases. Earlier attempts included an incorrect verdict and missed selections. Discovery with 42 eligible entries, input guide effectiveness and physical input remain unverified.
+- **Asset rename.** The offline verifier checks synthetic reports. Earlier conflict and copy recovery checks do not establish a live rename, dependency updates, sibling preservation, an empty repeat preview or restoration in Unreal.
+- **Windows MCP.** Simulated refusal and timeout checks exercise the hook. Neither establishes the state of a live editor.
+
+### Static context estimates
+
+Codex discovery estimates include explicit-only entries. Each metadata record contributes its UTF-8 byte count divided by four, rounded up. Unconditional core reading stayed at **47,693 characters** across the plugin workflow, planner and reviewer. Of that total, 24,607 characters come from distinct files and 23,086 from overlap across readers. The table compares the three advisories with 0.9.0.
+
+| Advisory | 0.9.0 | Snapshot | Difference |
+| --- | ---: | ---: | --- |
+| Discovery metadata, estimated tokens | 2,972 | 3,145 | +173, now 645 above the 2,500 advisory |
+| Editor tab workflow, characters | 61,973 | 62,092 | +119 |
+| Bug fix workflow, characters | 50,386 | 50,492 | +106 |
+
+The discovery increase comes from Details (+95), packaging (+52) and `test` (+26). The workflow totals overlap. Do not add them. Actual reads, repeated calls, token usage, cost and savings remain unknown.
+
 ## Release validation
 
 ### Verified upgrade to ECU 0.4.1
@@ -23,6 +58,22 @@ The [release workflow](https://github.com/mrbusysky/ecu/actions/runs/48949001013
 [ECU 0.2.1 on npm](https://www.npmjs.com/package/@mrbusysky/ecu/v/0.2.1) was published separately. Its tarball matched the GitHub release SHA-256. On Windows with Node.js 26.13.1 and npm 12.2.3, an isolated `npx` test previewed setup, installed files for all three clients, checked status, previewed an update and uninstalled ECU. The test skipped client registration and live Unreal sessions.
 
 ## Unreal validation
+
+### Selected UE 5.9 observations since 0.9.0
+
+These observations cover individual fixtures. They do not extend platform support or establish automatic client routing.
+
+| Check | Observed result | Limit |
+| --- | --- | --- |
+| Gameplay Ability System | A rejected prediction rolled back with no debit. Each accepted activation committed once, including after respawn with the same grant. | One Windows editor server and one owning player. A GameplayCue fallback warning remained. |
+| AI navigation | One request failed with partial paths disabled, a second agent reached its goal and a later task was explicitly aborted. | One standalone editor session. The partial path came from a diagnostic query. |
+| Save recovery | After restart, a packaged Win64 game refused a newer schema and retained the valid checkpoint, both items and volume setting. Neither slot changed. | Two slots for one profile. No migration or physical input claim. |
+| Game Features | The selected lifecycle check passed in a packaged standalone game. | A packaged Client target, a networked role and a separate host without the feature remain unverified. |
+| Mass and Smart Objects | A later Win64 editor fixture invalidated a claim during active use. A fixture guard rejected the stale request before it reached the engine. | The earlier headless check covered invalidation before use only. Contention, direct engine handling of a stale release and packaged behavior remain unknown. |
+| ViewModel attachment | After pawn replacement, the retained HUD kept its source through two ticks. A fresh HUD resolved the replacement source. | Offscreen Win64 editor only. Later reacquisition remains unknown. |
+| FieldNotify | Each native receiver heard only its own source. Equal writes were silent. | No display bindings in this check. |
+| Compiled binding | One immediate one-way `Stats.Health` binding per HUD delivered six updates to setters across the two HUDs. | Setter delivery leaves rendered text and pixels unverified. |
+| Source reads | A separate instrumented check paired six getter reads with setter calls and successful MVVM executions. | Only this binding path and observation window. CommonUI mode changes and physical input remain unverified. |
 
 ### UE 5.9 checks for ECU 0.9.0
 
@@ -172,7 +223,7 @@ Portable `ecu-build`, `ecu-package-game`, `ecu-inspect-material-shaders`, `ecu-d
 
 [Installer tests](https://github.com/mrbusysky/ecu/blob/main/tests/portable.test.mjs) cover files and helpers. [Adapter tests](https://github.com/mrbusysky/ecu/blob/main/tests/native.test.mjs) simulate client events. Verify MCP, hook execution and editor behavior separately in each client.
 
-On Windows, the [DeepSeek Harness filesystem provider](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) (`@deepseek-ai/dsh-skill-filesystem@0.3.0-rc.2`) discovered and loaded all 29 ECU skills from both default layouts in disposable directories. The check covered a nested project working directory, repeat installation and removal. Live model sessions, desktop profiles, hooks and Unreal MCP were outside its scope.
+On Windows, the [DeepSeek Harness filesystem provider](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) (`@deepseek-ai/dsh-skill-filesystem@0.3.0-rc.2`) discovered and loaded all 29 ECU skills in that earlier snapshot from both default layouts in disposable directories. The check covered a nested project working directory, repeat installation and removal. Live model sessions, desktop profiles, hooks and Unreal MCP were outside its scope.
 
 ### Windows client checks on 15 December 2026
 
@@ -256,7 +307,7 @@ The historical checks above cover only the listed clients and versions. A launch
 
 The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 45 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 46 commands. Antigravity exposes the 45 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
 
-In one Windows trial with synthetic logs, Codex CLI 0.179.0 selected `ecu-diagnose-packaging-failure` without a hint. It read the packaging diagnosis and failed-cook guidance, retained the exit code and missing package, and left the cause, archive and launch unverified. A separate asset control distinguished an absent row from an excluded package without an observed skill read. Both trials used the same disposable portable bundle.
+In one Windows trial with synthetic logs, Codex CLI 0.179.0 selected `ecu-diagnose-packaging-failure` without a hint. It read the packaging diagnosis and failed-cook guidance, retained exit 25 and the first missing package (`/Game/Maps/Lobby`) at `COOK`, and left the cause, archive and launch unverified. A separate asset control distinguished an absent row from an excluded package without an observed skill read. Both trials used the same disposable portable bundle.
 
 On Windows, Codex CLI 0.177.4 selected the packaged portable [trace-mass-smart-objects](skills/trace-mass-smart-objects/SKILL.md) entry and read the [Mass Entity guide](skills/unreal-standards/references/mass-entity.md) for three unhinted synthetic questions. After a correction to the guide, all three answers rejected stale cleanup and reported that a normal release left contention unknown. A separate navigation question on the earlier package stayed on the NPC route but overstated the reason the NPC appeared stuck.
 

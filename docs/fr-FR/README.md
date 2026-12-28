@@ -158,7 +158,9 @@ Vérifiez l’organisation des modules, les dépendances et les éventuels confl
 
 ## Flux de travail
 
-Ces 43 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` par `$ecu:` dans Codex, par `/ecu-` dans Antigravity et par `ecu-` pour les skills portables. Demandez explicitement la compilation, la création du paquet du jeu et l’inspection des matériaux.
+Le tableau présente 43 flux de travail et deux anciens noms de la commande du panneau Détails dans la syntaxe de Claude Code. Remplacez `/ecu:` par `$ecu:` dans Codex, par `/ecu-` dans Antigravity et par `ecu-` pour les skills portables. Demandez explicitement la compilation, la création du paquet du jeu et l’inspection des matériaux.
+
+Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent la sélection automatique de 42 entrées par format. Vérifiez dans la session laquelle le client a retenue.
 
 | Commande | Fonction |
 | --- | --- |
@@ -185,7 +187,7 @@ Ces 43 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 | `/ecu:trace-blueprint-branches <question>` | Suit les branches d’un Blueprint et compare les valeurs des instances à partir des données fournies. |
 | `/ecu:review-blueprint-undo-redo <question>` | Vérifie les effets des commandes Annuler et Rétablir dans un Blueprint avant et après compilation, à partir des seuls relevés fournis et sans modifier l’éditeur. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Suit un asset manquant ou mal chargé depuis sa référence d’origine jusqu’à son utilisation à l’exécution, sans modifier le projet. |
-| `/ecu:diagnose-packaging-failure <question>` | Identifie l’étape en échec et la première erreur à traiter dans les journaux UAT et de cuisson fournis, sans relancer la création du paquet. |
+| `/ecu:diagnose-packaging-failure <question>` | Lit uniquement les journaux UAT et `COOK` fournis. Indique le code de sortie et le premier paquet manquant sans relancer la création du paquet du jeu. La cause, la création de l’archive et le lancement du jeu exigent chacun une preuve distincte. |
 | `/ecu:review-game-features <question>` | Vérifie les dépendances des plugins Game Feature facultatifs ainsi que l’ajout et le retrait des composants sur les acteurs, à partir des seuls relevés fournis et sans modifier le projet. |
 | `/ecu:review-level-switches <question>` | Compare les valeurs actuelles aux valeurs enregistrées et signale les modifications non enregistrées qui risquent d’être perdues lors d’un changement, d’un rechargement ou de la création d’un niveau. Ne modifie pas l’état de l’éditeur. |
 | `/ecu:trace-ability <question>` | Vérifie dans les journaux existants l’attribution et l’activation des capacités dans le GAS, leurs coûts et délais de récupération ainsi que la prédiction côté client, sans activer de capacité ni modifier l’état du jeu. |
@@ -202,7 +204,7 @@ Ces 43 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Sélectionne le projet et la cible, lance la compilation ou prépare un script à exécuter plus tard. Peut aussi créer le paquet du plugin à partir d’une copie isolée. |
 | `/ecu:validate-content <scope>` | Applique les validateurs C++ existants aux ressources indiquées et repère les contrôles manquants. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Crée une nouvelle archive du jeu et permet de vérifier la carte de démarrage. |
-| `/ecu:test [filter]` | Lance les tests automatisés dans l’éditeur ou sans interface graphique et présente chaque résultat. Le mode sans interface permet de vérifier la liste exacte des tests attendus. |
+| `/ecu:test [filter]` | Lance les tests automatisés dans l’éditeur ou sans interface graphique et présente chaque résultat. Le mode sans interface permet de vérifier la liste exacte des tests attendus. Pour vérifier l’inventaire après le redémarrage du jeu, compare les identifiants (ID) des objets à partir des seuls relevés fournis. |
 | `/ecu:review [base or files]` | Effectue une revue indépendante, classe les problèmes par gravité et renouvelle la revue jusqu’à résolution des problèmes critiques ou graves. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduit le bogue avec un test qui échoue, applique la correction minimale et en vérifie le résultat. |
 | `/ecu:refactor <what>` | Réorganise le code sans modifier son comportement, avec des tests à chaque étape et des CoreRedirects en cas de renommage. |
@@ -212,6 +214,8 @@ Ces 43 flux de travail utilisent la syntaxe de Claude Code. Remplacez `/ecu:` pa
 
 Fournissez à ECU les journaux, les captures et les chemins des assets concernés en précisant le résultat attendu et le résultat observé.
 
+- Comparez les identifiants des objets, l’historique des transactions et les valeurs avant le déverrouillage du panneau Détails et après la synchronisation. Si l’historique manque, bloquez la modification.
+- La vérification hors ligne porte sur des rapports simulant le renommage d’une seule ressource. Demandez deux autorisations distinctes pour l’aperçu dans le projet et les modifications.
 - Pour un import depuis [Fab](../../skills/unreal-mcp/references/fab-install.md), nommez uniquement les contenus que vous possédez ou qui sont gratuits. Confirmez le projet et le format, puis approuvez l’aperçu avant le téléchargement. Une fois l’import terminé dans l’éditeur, vérifiez le résultat. Autorisez séparément l’enregistrement des seuls paquets de la liste qui viennent d’être créés par cet import et restent à enregistrer.
 - Avec `fix-bug`, comparez les réglages de collision et de chevauchement des deux composants dans [Chaos](../../skills/unreal-standards/references/physics-collision.md). Avant de changer de carte, vérifiez les cellules de [World Partition](../../skills/unreal-standards/references/world-partition.md), les Data Layers et les paquets externes OFPA.
 - Comparez les liaisons d’objets et les instants de changement de plan dans [Sequencer](../../skills/unreal-standards/references/sequencer.md) au rendu de Movie Render Graph.

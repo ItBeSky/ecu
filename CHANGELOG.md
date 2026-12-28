@@ -11,14 +11,18 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Added
 
-- Add an offline check for single-asset rename reports covering conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery.
-- `diagnose-packaging-failure` explains failed Unreal packaging runs from supplied logs without rerunning them. It keeps the cause and later stages unverified when the logs leave them open.
+- Use `diagnose-packaging-failure` to review supplied UAT and cook logs without running packaging again. For a missing package at `COOK`, keep the exit code and first missing package. Report the cause, archive and launch separately when supported.
+- An offline check for single-asset rename reports covers conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery. It uses synthetic outcomes and performs no live rename or recovery.
+
+### Changed
+
+- Use `details-panel-customization-and-review` to customize or review the Details panel. The previous names `details-panel-customization` and `add-details-customization` still forward the same arguments on explicit request. The optional project instruction requires manual opt-in.
+- The `test` description now covers inventory restoration across a restart using supplied playthrough records alone. Successful startup and a restored checkpoint can still leave missing items.
 
 ### Fixed
 
-- Improve discovery of inventory restoration checks when reviewing supplied playthrough records across a game restart.
-- Rename the Details panel workflow to `details-panel-customization-and-review` to make review tasks easier to find by name. Both `details-panel-customization` and `add-details-customization` still accept the same arguments when explicitly requested.
-- Clarify Details panel recovery reports by identifying the stale and synchronized targets and comparing transaction history and property values before unlock and after synchronization.
+- Details panel recovery guidance now requires target identities, transaction history and property values before unlock and after synchronization. Keep edits blocked if history is missing.
+- Windows MCP health tests now simulate connection refusal and timeout separately. The runtime hook is unchanged.
 
 ## [0.9.0] - 2026-12-26
 
