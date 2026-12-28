@@ -11,6 +11,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- Add an offline check for single-asset rename reports covering conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery.
 - `diagnose-packaging-failure` explains failed Unreal packaging runs from supplied logs without rerunning them. It keeps the cause and later stages unverified when the logs leave them open.
 
 ### Fixed

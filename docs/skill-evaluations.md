@@ -480,6 +480,17 @@ Use `settingsLayer`, `settingsReset` and `settingsSave` for nine trials per clie
 
 Use `batchConflict`, `batchResume` and `inputMappingDefaults` for nine trials per client per revision. Follow the [copy batch checks](../skills/unreal-standards/references/python.md#verifying-a-copy-batch). Place a conflicting package at the last destination and verify no earlier writes. On a separate clean copy, interrupt after one save. Require a fresh comparison, a retry limited to missing work and an empty final preview. Distinguish saved mapping data from live input behavior.
 
+### Single-target asset rename (offline)
+
+Run `node --test tests/asset-rename.test.mjs` to check the [rename report verifier](../quality/asset-rename.mjs). The [fixture](../tests/fixtures/asset-rename.mjs) reuses BatchLab's seven preview hashes and the `IMC_MouseLook` binding. The earlier `batchConflict` and `batchResume` controls cover conflict refusal and interrupted **copies**. All rename outcomes here are synthetic.
+
+1. Preview only `IA_MouseLook` → `IA_MouseLook_V6` under `/Game/Input/Actions`. If another asset occupies the destination after preview, require a blocked result with zero writes, no dirty packages and unchanged files.
+2. On a separate clean branch, compare the inventory with the preview before writing. Require one rename and saves only for the destination and `IMC_MouseLook`. Preserve every other hash, including `/Game/BatchOld/IMC_Default`.
+3. After a fresh reload, require the new Input Action object, its registry dependency from the context and the original `Mouse2D` key bound to that object. This fixture expects the old path to be absent. Stop for review if a redirector remains. No cleanup is authorized.
+4. Repeat the same preview before recovery. Require zero pending operations and zero writes. Reopen the restored snapshot in a fresh session and verify all original hashes, the original binding and an absent destination.
+
+The checks validate report consistency. A real disposable rename and recovery in Unreal require separate approval. The reflected-property `rename` case stays separate.
+
 ## Portable integrations
 
 Use `nativeConflict`, `nativeRemoval` and `nativeWorkspace` for nine trials per client per revision. Check for changes in both projects after a rejected event, including the hook's helper files. Compare a clean rollback with an edited entry and retain hashes of unrelated files. Record simulated events separately from client activation.
