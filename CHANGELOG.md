@@ -11,6 +11,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- Add a disposable UE 5.9 asset rename runner with separate preview and apply approvals, snapshot recovery and an offline editor simulation.
 - Add an offline check for single-asset rename reports covering conflict refusal, saved references, unchanged siblings, an empty repeat preview and snapshot recovery.
 - `diagnose-packaging-failure` explains failed Unreal packaging runs from supplied logs without rerunning them. It keeps the cause and later stages unverified when the logs leave them open.
 
