@@ -21,6 +21,10 @@ For npm, run `npx @mrbusysky/ecu@latest doctor --offline --json`. From an ECU ch
 | Operation already running | Let the other process finish. A later run can recover a lock left by an exited process. |
 | Incorrect update | Preview `rollback --dry-run`, then use `rollback` and review any client refresh commands. |
 
+## The MCP health check times out
+
+A timeout leaves reachability unknown. A refused connection describes that endpoint at the time of the probe. Neither result establishes that the editor closed. Check the endpoint and existing session records before proposing a restart. The Windows tests simulate both outcomes.
+
 ## Client still shows an older version
 
 The installer updates the managed files. Each client may keep its own cache or a running session with the old skills. Check the marketplace path, run the refresh commands printed for that client and [verify the enabled version](installation.md#verify-the-client-refresh). Check for a second manual copy before removing anything. When comparing Antigravity with the [skill inventory](../COMPATIBILITY.md#skill-inventory), count two supporting skills in addition to the shared commands.
@@ -71,9 +75,17 @@ If `status` reports a missing helper, preview `repair --unreal --project "path/t
 - **Guide missing.** Check the sibling `ecu-unreal-standards/references/blueprints.md` (and `ecu-unreal-standards/references/blueprint-authoring.md` for explicitly requested Actor Blueprint creation or single-scope edits) in the project bundle. Use the Doctor results above to distinguish a missing file from a changed bundle.
 - **No live reads.** Verify the responding editor and the tools visible to that client. A disabled external agent in Unreal Assistant leaves that route unavailable even when a terminal works. Preserve the setting and respect filtered tools. Supply a screenshot, graph excerpt or diagnostic for a limited answer.
 
+## A Details panel still points to the old selection
+
+For a review, ask for `details-panel-customization-and-review` by name. The two [older names](installation.md#update-a-managed-installation) require an explicit request. If a client lists the entry but never reads it, check the active copy and the recorded file reads before changing settings.
+
+After unlocking an inspector, discard the draft and compare the old and synchronized object IDs. Equal counts can hide a different selection. Check queue length, undo count and property values before unlock and after synchronization. If either history record is missing, keep edits blocked and report recovery as unverified. Preserve the other inspector’s focus and draft.
+
 ## A missing asset diagnosis stops early
 
 If the command is missing, [compare installed copies](#find-the-copy-a-client-might-be-using) with `--skill diagnose-missing-assets`. Check that the active entry can read **Trace a missing asset** in `unreal-standards/references/engine-practices.md` (`ecu-unreal-standards` in Antigravity, portable and Unreal project layouts). If the guide is unavailable, ECU can only use the evidence you supply.
+
+If a shipped build lacks an item, compare the table row and the package inventory for that build. A missing row leaves no path to follow. A valid row can name an excluded package. Its exclusion alone does not explain the cause.
 
 For a missing icon, provide the package inventory for the affected build and the request log for the current widget. An editor listing alone cannot confirm shipment. A callback for a previous widget leaves the current request unresolved. Keep unsaved changes intact while collecting existing evidence.
 
@@ -130,7 +142,13 @@ For an explicit import request, check for [the installation guide](../skills/unr
 - **Download reported but content missing.** A file choice starts no transfer. An editor handoff leaves completion pending. An existing transfer needs no second request. Check the matching import result, asset path and class. For content already in the project, use [local asset diagnosis](#a-missing-asset-diagnosis-stops-early).
 - **Import finished but no files appeared in Content.** UE 5.9 folder searches can miss unsaved packages. Copies in `Saved/Autosaves` are for recovery. Ask ECU to verify the approved import against the log and exact package paths. Review the list of new unsaved packages before approving a separate save. Avoid downloading the item again.
 
+## Inventory is missing after a restart
+
+Ask `test` to review the supplied records only. Match the build and profile across the two processes. Compare checkpoint and item IDs before any new input or save. If an item disappeared, inventory restoration failed even if the checkpoint returned and both processes exited cleanly. Preserve the original saves. Simulated keys leave physical controller behavior unverified.
+
 ## A package or multiplayer run has incomplete evidence
+
+For an existing failure, give `diagnose-packaging-failure` the UAT exit code and the first relevant log lines. If `COOK` reports a missing package, name the first one before the generic summary. Keep the cause, archive and launch unverified unless each has its own evidence. Do not clear caches, rebuild or retry. If no failure was recorded and the game lacks content, [trace the missing asset](#a-missing-asset-diagnosis-stops-early) instead.
 
 For an explicitly requested [Win64 Shipping build](../skills/unreal-standards/references/build-and-test.md#verify-win64-shipping), follow the Game receipt through staging to the archived game binary. The launcher at the archive root can be a different executable. If the binary is stale or its identity is uncertain, stop before launch. An exit code alone leaves map startup unverified.
 

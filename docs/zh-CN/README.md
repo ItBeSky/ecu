@@ -158,7 +158,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 ## 工作流
 
-以下 43 个工作流使用 Claude Code 的命令格式。请将 `/ecu:` 替换为所用客户端的前缀。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可移植技能使用 `ecu-`。构建、游戏打包和材质检查命令需要显式调用。
+下表按 Claude Code 的命令格式列出 43 个工作流和细节面板命令的两个旧名称。请将 `/ecu:` 替换为所用客户端的前缀。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可移植技能使用 `ecu-`。构建、游戏打包和材质检查命令需要显式调用。
+
+根据[选择规则](../../COMPATIBILITY.md#workflow-coverage)，每种布局都有 42 个条目可供客户端自动选择。请在会话中核实客户端实际选择了哪一项。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -185,7 +187,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-blueprint-branches <question>` | 根据提供的记录追踪蓝图分支并比较各实例的值。 |
 | `/ecu:review-blueprint-undo-redo <question>` | 仅根据提供的记录检查编译前后蓝图的撤销和重做结果，不更改编辑器状态。 |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | 从源引用追踪到运行时的使用位置，诊断资源缺失或加载错误的原因，不修改项目。 |
-| `/ecu:diagnose-packaging-failure <question>` | 根据提供的 UAT 和烘焙日志，找出失败的阶段和首个可处理的错误，不重新打包。 |
+| `/ecu:diagnose-packaging-failure <question>` | 仅读取提供的 UAT 和 `COOK` 日志，报告退出码和首个缺失的包，不重新打包。故障原因、是否归档和游戏是否启动都需要各自的证据。 |
 | `/ecu:review-game-features <question>` | 仅根据提供的记录检查可选 Game Feature 插件的依赖关系以及组件的添加与清理情况，不更改项目。 |
 | `/ecu:review-level-switches <question>` | 比较编辑器中的当前值与已保存的值，指出切换、重新加载或新建关卡时可能丢失的未保存更改。不会改变编辑器状态。 |
 | `/ecu:trace-ability <question>` | 根据现有记录排查 GAS 中的技能授予、激活、资源消耗、冷却和客户端预测问题，不激活技能或更改游戏状态。 |
@@ -202,7 +204,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 选择项目和目标。直接构建或生成启动脚本，也可从独立副本打包插件。 |
 | `/ecu:validate-content <scope>` | 用现有 C++ 验证器检查指定资产，找出尚未覆盖的情况。 |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | 将游戏打包到新的归档目录，还可检查启动地图。 |
-| `/ecu:test [filter]` | 在编辑器中或以无界面模式运行自动化测试，逐项报告结果。无界面模式还可核对预期测试清单。 |
+| `/ecu:test [filter]` | 在编辑器中或以无界面模式运行自动化测试，逐项报告结果。无界面模式还可核对预期测试清单。复核游戏重启后物品栏是否恢复时，仅根据提供的记录比对物品 ID。 |
 | `/ecu:review [base or files]` | 独立审查改动并按严重程度分级，反复修复和复查，直到没有 CRITICAL 或 HIGH 级问题。 |
 | `/ecu:fix-bug <what goes wrong>` | 先用失败的测试复现缺陷，再用最小的改动修复并验证。 |
 | `/ecu:refactor <what>` | 在保持行为不变的前提下分步重构，每步都要测试。重命名时使用 CoreRedirects。 |
@@ -212,6 +214,8 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 请随问题附上相关日志、资源路径或采集数据，并注明出现问题的时间和当时的操作。
 
+- 对比细节面板解锁前和同步后的对象 ID、事务历史和属性值。如果缺少事务历史，请继续禁止编辑。
+- 离线检查只验证单个资产重命名的模拟报告。在实际项目中预览和执行更改需要分别获得批准。
 - 从 [Fab](../../skills/unreal-mcp/references/fab-install.md) 导入时，只能指定你已拥有或可免费获取的内容。核对目标项目和格式，确认预览后再下载。编辑器完成导入后，请先核实结果，再核对本次导入新建且尚未保存的包，单独批准只保存清单中的包，切勿全部保存。
 - 用 `fix-bug` 对照两个组件的 [Chaos](../../skills/unreal-standards/references/physics-collision.md) 碰撞响应和重叠事件设置。切换地图前，先核对 [World Partition](../../skills/unreal-standards/references/world-partition.md) 单元格、Data Layers 和 OFPA 外部 Actor 包。
 - 排查 Landscape 时，用 `fix-bug` 分别检查 [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) 的覆盖范围和采样器实际引用的资源。区分手动放置的植被和 PCG 生成的植被，并核对 [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) 绑定和当前 LOD。

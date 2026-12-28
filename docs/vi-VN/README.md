@@ -158,7 +158,9 @@ Kiểm tra cấu trúc mô-đun, các phụ thuộc và xung đột tên. Sau kh
 
 ## Quy trình làm việc
 
-Bảng dưới đây liệt kê 43 quy trình theo cú pháp Claude Code. Thay `/ecu:` bằng `$ecu:` cho Codex, `/ecu-` cho Antigravity hoặc `ecu-` cho kỹ năng độc lập. Khi cần biên dịch, đóng gói trò chơi hoặc kiểm tra vật liệu, bạn phải gọi trực tiếp lệnh tương ứng.
+Bảng trình bày 43 quy trình và hai tên cũ của lệnh dành cho bảng Details theo cú pháp Claude Code. Thay `/ecu:` bằng `$ecu:` cho Codex, `/ecu-` cho Antigravity hoặc `ecu-` cho kỹ năng độc lập. Khi cần biên dịch, đóng gói trò chơi hoặc kiểm tra vật liệu, bạn phải gọi trực tiếp lệnh tương ứng.
+
+Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi kiểu bố trí có 42 mục mà ứng dụng khách có thể tự động chọn. Hãy kiểm tra trong phiên xem ứng dụng thực sự chọn mục nào.
 
 | Lệnh | Mục đích |
 | --- | --- |
@@ -185,7 +187,7 @@ Bảng dưới đây liệt kê 43 quy trình theo cú pháp Claude Code. Thay `
 | `/ecu:trace-blueprint-branches <question>` | Dựa vào dữ liệu được cung cấp để lần theo các nhánh Blueprint và so sánh giá trị giữa các thể hiện. |
 | `/ecu:review-blueprint-undo-redo <question>` | Kiểm tra kết quả hoàn tác và làm lại trong Blueprint trước và sau khi biên dịch, chỉ dựa trên dữ liệu được cung cấp và không thay đổi trạng thái trình biên tập. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Theo dõi tài nguyên bị thiếu hoặc tải sai từ tham chiếu ban đầu đến nơi sử dụng khi chạy mà không thay đổi dự án. |
-| `/ecu:diagnose-packaging-failure <question>` | Xác định bước thất bại và lỗi đầu tiên có thể khắc phục từ nhật ký UAT và Cook được cung cấp mà không chạy lại quá trình đóng gói. |
+| `/ecu:diagnose-packaging-failure <question>` | Chỉ đọc nhật ký UAT và `COOK` được cung cấp, nêu mã thoát và gói đầu tiên bị thiếu mà không đóng gói lại. Cần bằng chứng riêng cho nguyên nhân, việc tạo tệp lưu trữ và việc khởi chạy trò chơi. |
 | `/ecu:review-game-features <question>` | Chỉ dựa trên dữ liệu được cung cấp để kiểm tra các quan hệ phụ thuộc của plugin Game Feature tùy chọn và quá trình thêm, gỡ thành phần mà không thay đổi dự án. |
 | `/ecu:review-level-switches <question>` | So sánh giá trị hiện tại với giá trị đã lưu và chỉ ra những thay đổi chưa lưu có thể bị mất khi chuyển màn, tải lại màn hoặc tạo màn mới. Giữ nguyên trạng thái trình biên tập. |
 | `/ecu:trace-ability <question>` | Dựa vào nhật ký có sẵn để chẩn đoán các vấn đề về cấp và kích hoạt kỹ năng, chi phí sử dụng, thời gian hồi chiêu và dự đoán phía máy khách trong GAS. Không kích hoạt kỹ năng hay thay đổi trạng thái trò chơi. |
@@ -202,7 +204,7 @@ Bảng dưới đây liệt kê 43 quy trình theo cú pháp Claude Code. Thay `
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Chọn đích rồi biên dịch hoặc chuẩn bị tệp khởi chạy |
 | `/ecu:validate-content <scope>` | Dùng các bộ kiểm tra C++ hiện có để xác thực tài nguyên |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Đóng gói trò chơi và tùy chọn kiểm tra bản đồ khởi động |
-| `/ecu:test [filter]` | Chạy kiểm thử tự động trong trình biên tập hoặc không có giao diện |
+| `/ecu:test [filter]` | Chạy kiểm thử tự động trong trình biên tập hoặc không có giao diện. Khi xem xét việc khôi phục kho đồ sau khi khởi động lại trò chơi, chỉ đối chiếu ID vật phẩm trong các bản ghi được cung cấp. |
 | `/ecu:review [base or files]` | Rà soát độc lập và xếp hạng vấn đề theo mức độ nghiêm trọng |
 | `/ecu:fix-bug <what goes wrong>` | Tái hiện lỗi bằng kiểm thử rồi xác minh cách sửa |
 | `/ecu:refactor <what>` | Tổ chức lại mã mà vẫn giữ nguyên hành vi |
@@ -212,6 +214,8 @@ Bảng dưới đây liệt kê 43 quy trình theo cú pháp Claude Code. Thay `
 
 Hãy cho biết thời điểm xảy ra sự cố, thao tác bạn đang thực hiện và gửi kèm nhật ký, đường dẫn tài nguyên hoặc dữ liệu đo liên quan.
 
+- Đối chiếu ID đối tượng, lịch sử giao dịch và giá trị trước khi mở khóa bảng Details với dữ liệu sau khi đồng bộ. Nếu thiếu lịch sử, tiếp tục chặn chỉnh sửa.
+- Phép kiểm tra ngoại tuyến dùng báo cáo mô phỏng việc đổi tên một tài nguyên. Cần xin phê duyệt riêng cho bước xem trước trong dự án và bước thực hiện thay đổi.
 - Khi nhập từ [Fab](../../skills/unreal-mcp/references/fab-install.md), hãy nêu rõ tên nội dung bạn đã sở hữu hoặc có thể lấy miễn phí. Chỉ tải xuống sau khi xác nhận dự án đích, định dạng và phê duyệt bản xem trước. Khi trình biên tập nhập xong, hãy kiểm tra kết quả và xác định các gói mới tạo trong lần nhập này mà bạn chưa lưu, rồi phê duyệt riêng danh sách này. Không dùng lệnh lưu tất cả.
 - Dùng `fix-bug` để so sánh thiết lập phản hồi va chạm và sự kiện chồng lấn của [Chaos](../../skills/unreal-standards/references/physics-collision.md) trên cả hai thành phần. Trước khi chuyển bản đồ, hãy kiểm tra các ô [World Partition](../../skills/unreal-standards/references/world-partition.md), Data Layers và các gói Actor bên ngoài theo cơ chế OFPA.
 - Khi chẩn đoán Landscape bằng `fix-bug`, hãy kiểm tra riêng vùng phủ của [RVT](../../skills/unreal-standards/references/landscape-foliage.md#ground-and-grass) và tài nguyên mà bộ lấy mẫu thực sự tham chiếu. Phân biệt cây cối đặt thủ công với cây cối do PCG tạo ra, đồng thời kiểm tra liên kết [Groom](../../skills/unreal-standards/references/landscape-foliage.md#groom-binding-and-visibility) và LOD đang dùng.

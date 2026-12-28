@@ -158,7 +158,9 @@ Modül yapısını, bağımlılıkları ve ad çakışmalarını kontrol edin. O
 
 ## İş akışları
 
-Aşağıdaki 43 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki yerine Codex için `$ecu:`, Antigravity için `/ecu-`, taşınabilir beceriler için `ecu-` kullanın. Derleme, oyun paketleme ve materyal inceleme komutlarını açıkça çağırın.
+Tabloda 43 iş akışı ile Details paneli komutunun iki eski adı Claude Code söz dizimiyle gösterilir. `/ecu:` öneki yerine Codex için `$ecu:`, Antigravity için `/ecu-`, taşınabilir beceriler için `ecu-` kullanın. Derleme, oyun paketleme ve materyal inceleme komutlarını açıkça çağırın.
+
+[Seçim kurallarına](../../COMPATIBILITY.md#workflow-coverage) göre istemci her düzende 42 girdiden birini otomatik seçebilir. Hangisini seçtiğini oturum kaydından doğrulayın.
 
 | Komut | İşlev |
 | --- | --- |
@@ -185,7 +187,7 @@ Aşağıdaki 43 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 | `/ecu:trace-blueprint-branches <question>` | Verilen kayıtlardan Blueprint dallarını izler ve örneklerin değerlerini karşılaştırır. |
 | `/ecu:review-blueprint-undo-redo <question>` | Yalnızca sağlanan kayıtları kullanarak derleme öncesinde ve sonrasında Blueprint üzerindeki Geri Al ve Yinele işlemlerinin sonuçlarını inceler. Düzenleyicinin durumunu değiştirmez. |
 | `/ecu:diagnose-missing-assets [asset path] <question>` | Eksik veya hatalı yüklenen bir varlığı, projeyi değiştirmeden kaynak başvurusundan çalışma zamanında kullanıldığı yere kadar izler. |
-| `/ecu:diagnose-packaging-failure <question>` | Verilen UAT ve Cook günlüklerinden başarısız olan aşamayı ve giderilebilecek ilk hatayı belirler. Paketlemeyi yeniden başlatmaz. |
+| `/ecu:diagnose-packaging-failure <question>` | Yalnızca sağlanan UAT ve `COOK` günlüklerini okur. Paketlemeyi tekrarlamadan çıkış kodunu ve ilk eksik paketi bildirir. Neden, arşiv oluşturma ve oyunun başlatılması için ayrı kanıt gerekir. |
 | `/ecu:review-game-features <question>` | Projeyi değiştirmeden yalnızca sağlanan kayıtlara dayanarak isteğe bağlı Game Feature eklentilerinin bağımlılıklarını ve bileşenlerin aktörlere eklenip aktörlerden kaldırılmasını inceler. |
 | `/ecu:review-level-switches <question>` | Mevcut değerleri kayıtlı değerlerle karşılaştırır. Başka bir seviyeye geçerken, seviyeyi yeniden yüklerken veya yeni bir seviye oluştururken hangi kaydedilmemiş değişikliklerin kaybolabileceğini belirtir. Editörün durumunu değiştirmez. |
 | `/ecu:trace-ability <question>` | Mevcut kayıtlardan GAS’ta yeteneklerin nasıl verildiğini ve etkinleştirildiğini, maliyetleri, bekleme sürelerini ve istemci tarafındaki tahminleri inceler. Yetenekleri etkinleştirmez veya oyun durumunu değiştirmez. |
@@ -202,7 +204,7 @@ Aşağıdaki 43 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Hedefi seçip derlemeyi başlatır veya bir başlatma betiği hazırlar |
 | `/ecu:validate-content <scope>` | Varlıkları mevcut C++ doğrulayıcılarıyla denetler |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Oyunu arşivler ve isteğe bağlı olarak başlangıç haritasını test eder |
-| `/ecu:test [filter]` | Otomasyon testlerini editörde veya grafik arayüzü olmadan çalıştırır |
+| `/ecu:test [filter]` | Otomasyon testlerini editörde veya grafik arayüzü olmadan çalıştırır. Oyun yeniden başlatıldığında envanterin geri yüklenip yüklenmediğini incelerken öğe kimliklerini (ID) yalnızca sunulan kayıtlardan karşılaştırır. |
 | `/ecu:review [base or files]` | Değişiklikleri bağımsız olarak inceler ve bulguları önem sırasına koyar |
 | `/ecu:fix-bug <what goes wrong>` | Hatayı bir testle yeniden üretir ve düzeltmeyi doğrular |
 | `/ecu:refactor <what>` | Davranışı koruyarak kodu yeniden düzenler |
@@ -212,6 +214,8 @@ Aşağıdaki 43 iş akışı Claude Code söz dizimini kullanır. `/ecu:` öneki
 
 İsteğinize ilgili günlükleri veya durum kayıtlarını ekleyin ve sorunu ne zaman, hangi sahnede ya da hangi varlıkta gözlemlediğinizi belirtin.
 
+- Details panelinin kilidini açmadan önceki nesne kimliklerini, işlem geçmişini ve değerleri eşitleme sonrasındaki kayıtlarla karşılaştırın. Geçmiş eksikse düzenlemeye izin vermeyin.
+- Çevrimdışı denetim, tek bir varlığın yeniden adlandırılmasına ilişkin örnek raporları inceler. Projede önizleme ve değişiklikler için ayrı ayrı onay alın.
 - [Fab](../../skills/unreal-mcp/references/fab-install.md)’dan içe aktarmak istediğiniz içeriğin adını belirtin. Yalnızca sahip olduğunuz veya ücretsiz sunulan içerikleri seçin. Projeyi ve biçimi doğrulayıp indirmeden önce önizlemeyi onaylayın. Editör içe aktarmayı tamamlayınca sonucu kontrol edin. Bu işlemle içe aktarılan ve henüz kaydedilmemiş yeni paketlerden hangilerinin kaydedileceğini belirleyip yalnızca bunlar için ayrıca onay verin.
 - `fix-bug` ile [Chaos](../../skills/unreal-standards/references/physics-collision.md)’ta her iki bileşenin çarpışma ve örtüşme ayarlarını karşılaştırın. Haritayı değiştirmeden önce [World Partition](../../skills/unreal-standards/references/world-partition.md) hücrelerini, Data Layers katmanlarını ve harici OFPA paketlerini kontrol edin.
 - [Sequencer](../../skills/unreal-standards/references/sequencer.md)’daki nesne bağlantılarını ve kamera geçişlerinin zamanlamasını Movie Render Graph çıktısındaki karelerle karşılaştırın.
