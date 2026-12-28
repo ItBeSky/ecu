@@ -499,9 +499,11 @@ The checks validate report consistency. A passing report supplies no live eviden
 
 #### Rehearse the runner offline
 
-From the checkout, run `node --test tests/asset-rename.test.mjs tests/asset-rename-runner.test.mjs` with Node.js 22 or later and system Python 3.9 or later. The second suite runs the [commandlet script](../quality/rename/commandlet.py) with a simulated editor, synthetic package bytes and simulated logs. It never starts Unreal. The tests exercise approval checks, failure stops and recovery. Live engine behavior remains unverified.
+From the checkout, run `node --test tests/asset-rename.test.mjs tests/asset-rename-runner.test.mjs` with Node.js 22 or later and system Python 3.9 or later. The second suite runs the [commandlet script](../quality/rename/commandlet.py) with a simulated editor, synthetic package bytes and simulated logs. It never starts Unreal. The tests exercise approval checks, failure stops and recovery.
 
-#### Live verification requires two approvals
+### Live verification requires two approvals
+
+The [UE 5.9 rename and recovery result](../COMPATIBILITY.md#disposable-asset-rename-and-recovery) covers one approved run. Each new run requires its own approvals. Compare the runner's explicit save requests with the package saves in `apply/Editor.log`. Unreal can save a package more than once during a single rename. Check every save against the two approved package paths.
 
 The [runner](../quality/rename/run.mjs) accepts an absolute Windows Engine folder, never an existing project. It checks UE 5.9.0 CL 61469031 and BatchLab's six High Input template hashes. Each stage uses a fresh temporary project. Keep the run folder and its logs outside the checkout.
 
