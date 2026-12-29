@@ -12,6 +12,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 ### Fixed
 
 - Blueprint reviews now report native return types, compare the receiver and control actor after each call, and distinguish observed state from rendered visibility and network delivery.
+- Material proposal reviews now check that each scalar override still points to its own expression, even when the layer value is unchanged.
 
 ## [0.10.0] - 2026-12-28
 
