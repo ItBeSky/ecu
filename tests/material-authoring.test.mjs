@@ -42,6 +42,11 @@ test('material proposals stop before the batch even when a separate refresh is o
   assert.match(early, /disconnected.*usage flags/i);
   assert.match(early, /UMaterialInstanceConstant.*association.*index/i);
   assert.match(early, /local override.*inherited.*parent.*sibling/i);
+  // A clean preview and an unchanged layer value can hide a lost binding.
+  assert.match(early, /source expression GUID.*parent cache.*global.*layer.*distinct GUIDs/i);
+  assert.match(early, /inherited.*no local entry.*stored override.*match.*source GUID/i);
+  assert.match(early, /clean preview.*unchanged values.*block.*batch.*missing.*zero.*mismatched GUID/i);
+  assert.match(early, /never infer.*binding.*name.*repair/i);
 });
 
 test('a blocked proposal leaves preview resolution to the owner and rejects extra moves', () => {
