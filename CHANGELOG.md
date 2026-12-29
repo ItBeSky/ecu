@@ -9,6 +9,13 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-29
+
+### Fixed
+
+- Blueprint reviews now report native return types, compare the receiver and control actor after each call, and distinguish observed state from rendered visibility and network delivery.
+- Material proposal reviews now check that each scalar override still points to its own expression, even when the layer value is unchanged.
+
 ## [0.10.0] - 2026-12-28
 
 ### Added
@@ -464,7 +471,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.1
 [0.10.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.0
 [0.9.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.9.0
 [0.8.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.1
