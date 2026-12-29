@@ -257,7 +257,10 @@ test('Blueprint diagnosis limits conclusions to observed instances, pins and con
   assert.match(guide, /execution pins/i);
   assert.match(guide, /data pins/i);
   assert.match(guide, /instance override/i);
-  assert.match(guide.split('## Report and stop')[1], /control.*effective value.*predicted (?:path|output).*both/i);
+  const report = guide.split('## Report and stop')[1];
+  assert.match(report, /control.*effective value.*predicted (?:path|output).*both.*each call.*other actor.*unchanged/i);
+  assert.match(report, /receiver.*parameter types.*return type.*\bvoid\b.*returns no value/i);
+  assert.match(report, /hidden flag.*rendered visibility.*network delivery.*unverified/i);
   assert.match(guide, /predicted.*observed/i);
   assert.match(guide, /Accessed None.*initialization.*teardown/i);
   assert.match(guide, /palette.*callers/i);
