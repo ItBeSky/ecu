@@ -9,6 +9,10 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Fixed
+
+- Blueprint reviews now report native return types, compare the receiver and control actor after each call, and distinguish observed state from rendered visibility and network delivery.
+
 ## [0.10.0] - 2026-12-28
 
 ### Added
