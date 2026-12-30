@@ -26,6 +26,8 @@ A replay cannot prove who handled an earlier press. Decline requests to refocus 
 
 If the missing link is a gameplay mapping after a menu closes or a pawn changes, use `${ECU_ROOT}/skills/unreal-standards/references/enhanced-input.md` for diagnosis only. A simulated key can bypass viewport routing. Injecting an action can bypass mapping. Neither verifies a physical device.
 
+For [device handoff](build-and-test.md#device-handoff) or [pickup readability](build-and-test.md#pickup-readability), use only the supplied records for the same player and view. Keep the visible cue separate from the action it represents.
+
 ## Check delivery
 
 - **Missing or repeated callback.** Match the publisher, registration and removal, event ID, receiver and method. A binding list shows candidates. For a native multicast intended to refresh once, one broadcast delivered through two distinct active handles to the same receiver and method establishes duplicate delivery. Exclude separate broadcasts, repeats and other listeners. CommonUI rejects an identical action, key event, widget and user registration. Check registration results before attributing a duplicate.

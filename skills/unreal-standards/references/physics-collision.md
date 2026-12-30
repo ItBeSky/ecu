@@ -9,6 +9,8 @@ For diagnosis and proposal review, use supplied records only. Keep each incident
 3. **Overlap events.** `BeginOverlap` requires `GenerateOverlapEvents` on **both components**. For each pair, show both flags by component name, even if one is unchanged. If either flag is off, the notification is suppressed even when the pair resolves to Overlap.
 4. **Trace.** A single line trace by channel returns the first blocking hit. Only `Block` qualifies on that channel. Neither `Ignore` nor `Overlap` produces a blocking hit, regardless of event flags. Check ignored actors, path and collision geometry. For an object query check the requested object types instead.
 
+For a strike that looks like a hit or miss, check [attack timing](build-and-test.md#attack-timing) against supplied records only. Match the active shapes to the recorded attack interval.
+
 ## Review a proposed preset
 
 Start the review with one comparison table. Use one row per current pair, including the working control. Keep the components in the same order and fill in both results for every row.

@@ -17,6 +17,8 @@ In UE 5.9, `Null player input` from `RemoveTagsFromInputMode` or `AppendTagsToIn
 3. Inspect the owning player's `UEnhancedInputLocalPlayerSubsystem`. Compare context presence and priority with `HasMappingContext`. Check collisions, consumption and the active user's remaps. Inspect effective keys after the control mappings rebuild. An add notification alone cannot confirm the new mapping is active.
 4. For a menu issue, record the focused widget, input mode and active contexts before opening, while open and after closing. Check viewport routing and CommonUI when present. Restore only the state owned by the closing layer. Preserve other menus and players.
 
+For [device handoff](build-and-test.md#device-handoff), [movement across frame rates](build-and-test.md#movement-across-frame-rates), [interrupted reloads](build-and-test.md#interrupted-reload) or [charged fire](build-and-test.md#charged-fire), match the input to the resulting gameplay state. Use supplied records only for diagnosis.
+
 ## Inspect saved defaults
 
 In UE 5.9, read the default bindings with `UInputMappingContext::GetMappings()` in C++ or `context.default_key_mappings.mappings` in editor Python. The deprecated top-level Python property `context.mappings` can return an empty list on a populated asset. Compare action object paths and keys with the expected defaults. Check profile overrides and the local player's effective mappings separately. Asset references alone cannot establish an active binding.

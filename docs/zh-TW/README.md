@@ -200,7 +200,7 @@ ECU 會比對 Claude Code、Codex 和 Antigravity 設定中的主機、連接埠
 | `/ecu:diagnose-packaging-failure <question>` | 只讀取提供的 UAT 和 `COOK` 記錄，回報結束代碼與第一個缺少的套件，不重新封裝。失敗原因、是否封存及遊戲是否啟動都需要個別的證據。 |
 | `/ecu:review-game-features <question>` | 僅依據提供的紀錄檢查選用的 Game Feature 外掛程式的相依關係，以及元件的新增與清理情形，不變更專案。 |
 | `/ecu:review-level-switches <question>` | 比較編輯器中的目前值與已儲存的值，指出切換、重新載入或建立關卡時可能遺失的未儲存變更。不會改變編輯器狀態。 |
-| `/ecu:trace-ability <question>` | 根據現有紀錄排查 GAS 中的技能授予、啟用、資源消耗、冷卻與用戶端預測問題，不會啟用技能或變更遊戲狀態。 |
+| `/ecu:trace-ability <question>` | 根據現有紀錄排查 GAS 中的技能授予、啟用、資源消耗、冷卻與用戶端預測問題，不會啟用技能或變更遊戲狀態。也能追蹤 GAS 與自訂技能系統中裝備和效果的交互作用。 |
 | `/ecu:trace-mass-smart-objects <question>` | 僅依據提供的紀錄檢查 Mass Entity 處理器執行的資料更新、從 Mass 到 Actor 的資料同步，以及 Smart Object 槽位的預約情形，不變更專案。 |
 | `/ecu:trace-pcg <question>` | 僅根據你提供的紀錄，排查 Unreal PCG 圖表在各個網格單元中輸出缺漏、結果不一致或生成緩慢的問題。不重新生成內容。 |
 | `/ecu:check-generated-layout <question>` | 僅根據你提供的紀錄，分別檢查生成的關卡配置能否重現，以及能否抵達所有必要的出口。不重新執行產生器。 |
@@ -220,6 +220,15 @@ ECU 會比對 Claude Code、Codex 和 Antigravity 設定中的主機、連接埠
 | `/ecu:fix-bug <what goes wrong>` | 先以失敗的測試重現錯誤，再以最小幅度的變更修正錯誤並驗證。 |
 | `/ecu:refactor <what>` | 分步重構，每一步都執行測試，確保行為不變。重新命名時使用 CoreRedirects。 |
 | `/ecu:refactor-clean [scope]` | 找出未使用的程式碼和殘留檔案，列出依據，只移除你核准的項目。 |
+
+### 檢查遊戲機制
+
+如需以唯讀方式檢查，請向 `/ecu:review` 說明預期規則，提供同一位玩家在同一次嘗試中的紀錄，並要求只使用這些紀錄。若證據不足，ECU 會指出缺少的資料並停止檢查，不會啟動 Unreal、執行測試或修改存檔。
+
+- [規則的交互作用](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu)。使用 `/ecu:plan` 釐清各個數值由哪個系統管理、變更何時生效，以及玩家在同一個 Tick 內放開按鍵並取消動作時該如何處理。
+- [操作、移動與戰鬥](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu)。請 `/ecu:test` 只設計測試案例。如果玩家在商店中斷開控制器連線，選取的商品是否維持不變、操作提示是否改為鍵盤按鍵，而且確認一次是否只會買到一件商品？其他案例包括不同影格率下的跳躍高度、攻擊與碰撞時機、換彈中斷、蓄力射擊，以及不靠顏色辨識可拾取的物品。
+- [技能與裝備](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu)。使用 `/ecu:trace-ability` 檢查卸下武器後，玩家是否仍保有其他來源也授予的同一項技能。比較效果堆疊、套裝加成、狀態衝突、連鎖觸發，以及取消技能後的資源消耗與冷卻時間。
+- [進度、物品欄與存檔](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu)。玩家有 10 枚金幣，花了 3 枚金幣搭船過河。抵達時應剩下 7 枚，繼續遊戲後仍應有 7 枚。請同時核對抵達地點與餘額。檢查存檔移轉後的任務獎勵、提前拾取物品、物品製作與轉移、一次升多級及等級上限時，也要比較前後的狀態。
 
 ### 用 Unreal 紀錄釐清問題
 

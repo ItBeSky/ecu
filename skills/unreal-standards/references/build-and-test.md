@@ -135,6 +135,56 @@ Check the archive against the intended delivery mode. In UE 5.9 a root `ue.proje
 
 For an unattended startup check use a new log, a fresh start time and a bounded wait. For a compatible 5.9 Development build, `-unattended -AgentMode -nosound -Seconds=10 -ExitTimeout=120` bounds a short run. Use `-nullrhi` only when graphics are outside the check. Record the actual exit code. Compare the final completed map load to the requested long package name. A forced map argument would hide an incorrect default.
 
+## Gameplay interactions (ECU)
+
+Use this section when gameplay rules share state or one action depends on another. Planning and evidence review do not authorize a run.
+
+1. For each state value, name its authoritative owner, the conditions it checks and the event at which it commits a change. Distinguish the writer from systems that request, predict or display the result. Trace which other actions depend on that change. Flag missing owners or competing writers.
+2. Trace competing events in both orders and on the same tick where possible. Check what cancellation or interruption can prevent before commit and what remains after commit. Use the project's rule for ties. If unspecified, mark the outcome unresolved and ask which result is intended. Callback order alone cannot establish intent.
+3. Describe three repeatable cases covering success, failure and an interaction between rules. Specify the same starting state, a fixed seed if relevant and the ordered inputs with their timing. For each authorized run, compare expected and observed state and effect counts. Cite the evidence for each outcome and mark missing observations unverified.
+
+For example, a beacon component owns the pending activation and charge count. At the end of the release tick it consumes a charge and emits one pulse if the activation is still pending. In this example, cancellation wins a tie and cannot undo a committed pulse. Reset before each case to one pending activation, 1 charge and 0 pulses. Expect no pending activation after each case.
+
+| Case | Events | Expected result |
+| --- | --- | --- |
+| Success | Release at tick 10 | 0 charges, 1 pulse |
+| Failure | Cancel at tick 9, then release at tick 10 | 1 charge, 0 pulses |
+| Interaction | Cancel and release on the same tick (10), in both delivery orders | 1 charge, 0 pulses in each run |
+
+## Player controls, movement and combat (ECU)
+
+Use only the requested cases. Mark missing evidence unverified. For design and diagnosis use supplied records only. Make no editor calls, including discovery, and do not capture frames or send input. These examples grant no permission to run tests.
+
+For an authorized comparison, match the build, world, player and starting state. Use the project's rules for timing, costs and competing events. Record expected and actual results with their evidence. Leave unspecified rules unresolved.
+
+### Device handoff
+
+Compare a keyboard-only purchase with a controller selection followed by a disconnect and a switch to the keyboard while the shop stays open. For the same local player, check focus, selection by item ID and the visible prompt across the switch. The intended item stays selected and the prompt follows the active device. For one physical keyboard confirmation, verify that inventory increases by one selected item and the balance falls by its price exactly once. Check for leftover releases or repeats. Simulated keys, injected actions and handler logs cannot prove physical device delivery.
+
+### Movement across frame rates
+
+For a jump intended to be independent of frame rate, compare 30, 60 and 120 FPS where supported. Record measured frame times and simulation steps separately from the requested caps. Match the starting pose, velocity, gravity, movement settings and press and release times. Align by elapsed time. Equal frame counts can span different durations.
+
+Compare the character's apex height above takeoff against the same reference and a tolerance agreed in advance. Use the same movement component and coordinate space. A camera peak can differ from the character's peak. If sparse sampling could explain the difference, report the comparison as inconclusive.
+
+### Attack timing
+
+Match the same attack instance, target and time base. Align rendered poses before, during and after the active window with the attack hitbox or sweep, target hurtbox and effective collision filters. Compare a miss with a known hit at controlled range. A notify or apparent blade contact alone cannot establish a hit.
+
+Report visible reach, query or contact result and applied damage separately. Check the project rule for repeated contacts. In multiplayer, distinguish the client view from the authoritative evaluation, including any rewind. Leave alignment unverified if the clocks cannot be matched.
+
+### Interrupted reload
+
+Record each weapon's identity, magazine count and reserve pool. Compare a completed reload with switching weapons just before and just after the ammunition transfer commits. For a per-round reload, track each transfer. Reconcile the counts before and after each switch, counting a shared reserve once and accounting for intentional discards. On the switch back, check the original attempt for late or repeated callbacks. Flag lost or duplicated rounds and transfers to the wrong weapon.
+
+### Charged fire
+
+Trace one press, hold and release by weapon and attempt. Compare releases just below and at the project's charge threshold using elapsed time. For a single-shot action that spends ammunition on release, expect one shot and one cost on a valid release. For cancellation before commit, include a later release of that same press and expect no shot or release cost. After commit, check the project's interruption and refund rules. Record actual shots and resource changes independently of input callbacks and effects.
+
+### Pickup readability
+
+Compare health and energy pickups in grayscale at game size with labels hidden. Identify each by a cue such as shape or symbol, first alone and then in a crowded inventory with positions changed. Record which cues remain distinguishable and any mix-ups. Rendered images support a visual comparison. Without observations of players identifying the items, leave player recognition unverified.
+
 ## Playable session
 
 Use this check when the developer requests an end-to-end playthrough. Select one observable goal, such as collecting an item, saving at a checkpoint and completing the route after a restart. Record the target, build identity, map, input path and expected state before starting. Use a disposable profile isolated from real saves and cloud sync.
