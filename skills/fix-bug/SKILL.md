@@ -42,7 +42,7 @@ For stalled NPCs, trace the active decision and path with `${ECU_ROOT}/skills/un
 
 1. **Understand it.** You need three things: what happens, what should happen, and the steps that make it happen. If the steps are missing, ask for them, or read the log (`Saved/Logs/<Project>.log`) and the code to work them out. Say clearly what you are assuming.
 2. **Find the cause.** Read the code path. Use the Unreal MCP only to look at the editor (follow `${ECU_ROOT}/skills/unreal-mcp/SKILL.md`), never to change content while investigating. State the cause in one or two sentences before writing any fix.
-3. **Reproduce it as a test.** Use `ecu:ue-test-writer` to write an automation test that shows the bug: `<Plugin>.<Module>.<Feature>.<Bug>`.
+3. **Reproduce it as a test.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Have it reproduce the bug in an automation test named `<Plugin>.<Module>.<Feature>.<Bug>`.
    - Build, run it (`${ECU_ROOT}/skills/test/SKILL.md`), and **see it fail for the reason you stated**.
    - If you can't make a test fail, say why, and agree another check with the user before fixing.
 4. **Fix it.**

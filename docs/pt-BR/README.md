@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 O patrocínio financia testes de compatibilidade em projetos reais da Unreal Engine. Para compartilhar um projeto de exemplo ou ajudar nos testes, diga no Discord qual plataforma, versão da engine e cliente você usa.
 
-[Apoie o ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Apoie o ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Clientes compatíveis](#clients) · [Instalação e atualizações](#installation) · [Editor e Unreal MCP](#mcp) · [Seu primeiro plugin](#first-plugin) · [Fluxos de trabalho](#workflows) · [Compilar um projeto ou plugin](#build) · [Agentes e convenções da Unreal Engine](#agents) · [Hooks e segurança](#hooks) · [Configurações e ferramentas](#settings) · [Solução de problemas](#troubleshooting) · [Perguntas frequentes](#faq) · [Contribuições e suporte](#contribute)
 
@@ -175,7 +175,7 @@ As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que 
 | Comando | Função |
 | --- | --- |
 | `/ecu:doctor [folder]` | Verifica o Node.js, o projeto, a engine, as ferramentas de compilação, o Unreal MCP, o clang-format e o .gitignore. Sugere correções. |
-| `/ecu:plan <what>` | Confirma o objetivo, examina o projeto, planeja os módulos e as etapas, salva o plano e aguarda sua aprovação. |
+| `/ecu:plan <what>` | Examina o projeto, planeja os módulos, as etapas e os testes e aguarda sua aprovação. Com sua permissão, registra os marcos no mesmo plano para retomar o trabalho quando você pedir. |
 | `/ecu:new-editor-plugin <Name> [what]` | Mostra a estrutura de um plugin do tipo Editor, Runtime ou misto. Após a aprovação, cria o plugin, compila, testa e revisa o código. |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Mostra as alterações, adiciona um módulo do tipo Editor ou Runtime e atualiza o descritor do plugin. |
 | `/ecu:add-menu-button <where> <label>` | Adiciona uma ação ao menu Ferramentas, à barra de ferramentas ou ao menu do Navegador de Conteúdo. |
@@ -215,8 +215,8 @@ As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que 
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleciona o projeto e o alvo, compila ou prepara um script para execução posterior e, se solicitado, empacota o plugin a partir de uma cópia isolada. |
 | `/ecu:validate-content <scope>` | Executa os validadores de C++ existentes nos ativos indicados e aponta lacunas na cobertura. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Empacota o jogo em uma nova pasta e permite verificar o mapa inicial. |
-| `/ecu:test [filter]` | Executa testes automatizados no editor ou sem interface gráfica e relata cada resultado. No modo sem interface, pode conferir a lista exata de testes esperados. Ao verificar se o inventário foi restaurado após reiniciar o jogo, compara os IDs dos itens usando apenas os registros fornecidos. |
-| `/ecu:review [base or files]` | Revisa as alterações de forma independente, classifica os problemas por gravidade e repete a revisão até resolver os de gravidade crítica ou alta. |
+| `/ecu:test [filter]` | Executa testes automatizados no editor ou sem interface gráfica e relata cada resultado. No modo sem interface, pode conferir a lista exata de testes esperados. Ao verificar se o inventário foi restaurado após reiniciar o jogo, compara os IDs dos itens usando apenas os registros fornecidos. Para avaliar movimento ou cintilação, examina os quadros antes, durante e depois do evento. |
+| `/ecu:review [base or files]` | Classifica os problemas por gravidade e informa separadamente se a revisão foi independente, feita pelo próprio autor ou não verificada. Confere as correções aprovadas em até três rodadas. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduz o erro com um teste que falha, aplica a menor correção possível e verifica o resultado. |
 | `/ecu:refactor <what>` | Reorganiza o código sem mudar o comportamento, com testes a cada etapa e CoreRedirects para as renomeações. |
 | `/ecu:refactor-clean [scope]` | Identifica código sem uso e arquivos obsoletos, justifica as conclusões e remove apenas o que você aprovar. |
@@ -297,9 +297,9 @@ O empacotamento do jogo é uma etapa separada. Substitua o mapa do exemplo pelo 
 | ECU | Função |
 | --- | --- |
 | `ecu:ue-planner` | Planeja os módulos, suas responsabilidades e os testes |
-| `ecu:ue-test-writer` | Escreve testes automatizados antes da implementação |
+| `ecu:ue-test-writer` | Escreve testes automatizados antes da implementação e edita apenas os arquivos de teste atribuídos a ele |
 | `ecu:ue-build-resolver` | Resolve falhas de compilação com alterações mínimas |
-| `ecu:ue-cpp-reviewer` | Revisa o código C++ de forma independente, sem editar os arquivos |
+| `ecu:ue-cpp-reviewer` | Revisa o código C++ sem alterá-lo. A revisão só é independente quando alguém que não participou da autoria compara as alterações atuais com os requisitos. |
 
 Os clientes com skills portáteis recebem guias para cada função. As skills compartilhadas `unreal-standards` e `unreal-mcp` abrangem as convenções e a integração com o editor. Mantenha a lógica do jogo em C++, use Python apenas no editor e preserve as referências dos Blueprints ao renomear símbolos.
 

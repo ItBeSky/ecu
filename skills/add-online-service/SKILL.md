@@ -21,7 +21,7 @@ Keep platform identity, sessions and platform-managed saves here. For a game-own
    - the service or services, per platform, and whether players on different platforms play together;
    - the app or product IDs. Use Steam's test app 480 until they have their own. Never ask for or write a trusted-server secret;
    - what the feature does on failure: offline, not signed in, cancelled.
-4. **Tests first** (`ecu:ue-test-writer`). Test the game's subsystem with a fake behind an interface, or with the Null subsystem. Cover success and every failure path.
+4. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Test the game's subsystem with a fake behind an interface, or with the Null subsystem. Cover success and every failure path.
 5. Write it, following `online-services.md`:
    - enable the plugin, and add `OnlineSubsystem` and `OnlineSubsystemUtils` to `Build.cs`;
    - settings go in `DefaultEngine.ini`, or the platform's own ini;

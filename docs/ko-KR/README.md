@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 후원금은 실제 Unreal 프로젝트에서 호환성을 테스트하는 데 쓰입니다. 샘플 프로젝트를 공유하거나 테스트에 참여하려면 사용 중인 플랫폼, 엔진 버전, 클라이언트를 Discord에서 알려 주세요.
 
-[ECU 후원하기](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU 후원하기](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [지원하는 클라이언트](#clients) · [설치 및 업데이트](#installation) · [에디터와 Unreal MCP](#mcp) · [첫 번째 플러그인 만들기](#first-plugin) · [워크플로](#workflows) · [프로젝트 또는 플러그인 빌드](#build) · [에이전트와 Unreal 개발 규칙](#agents) · [훅과 안전 수칙](#hooks) · [설정 및 도구](#settings) · [문제 해결](#troubleshooting) · [자주 묻는 질문](#faq) · [기여 및 지원](#contribute)
 
@@ -175,7 +175,7 @@ ECU는 Claude Code, Codex, Antigravity에 설정된 호스트, 포트, URL 경�
 | 명령 | 용도 |
 | --- | --- |
 | `/ecu:doctor [folder]` | Node.js, 프로젝트, 엔진, 툴체인, Unreal MCP, clang-format, .gitignore를 점검하고 해결 방법을 제시합니다. |
-| `/ecu:plan <what>` | 요청과 프로젝트를 확인하고 모듈 구성과 테스트를 계획합니다. 계획을 저장한 뒤 승인을 기다립니다. |
+| `/ecu:plan <what>` | 프로젝트를 확인하고 모듈 구성과 작업 단계, 테스트를 계획한 뒤 승인을 기다립니다. 허가를 받으면 주요 단계별 진행 상황을 같은 계획에 기록하고 요청에 따라 작업을 재개합니다. |
 | `/ecu:new-editor-plugin <Name> [what]` | 에디터용, 런타임용 또는 혼합형 플러그인의 구조를 미리 확인한 뒤 플러그인을 생성하고 빌드, 테스트, 리뷰합니다. |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor 또는 Runtime 모듈을 미리 확인한 뒤 추가하고 플러그인 디스크립터를 갱신합니다. |
 | `/ecu:add-menu-button <where> <label>` | 툴 메뉴, 툴바 또는 콘텐츠 브라우저의 컨텍스트 메뉴에 항목을 추가합니다. |
@@ -215,8 +215,8 @@ ECU는 Claude Code, Codex, Antigravity에 설정된 호스트, 포트, URL 경�
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 프로젝트와 타깃을 선택해 빌드하거나 실행 스크립트를 준비합니다. 별도 복사본에서 플러그인을 패키징할 수도 있습니다. |
 | `/ecu:validate-content <scope>` | 기존 C++ 검증기로 지정한 에셋을 검사하고 검증이 빠진 부분을 찾습니다. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | 게임을 새 아카이브 폴더에 패키징합니다. 시작 맵 확인 여부도 선택할 수 있습니다. |
-| `/ecu:test [filter]` | 에디터 또는 헤드리스 모드에서 자동화 테스트를 실행하고 결과를 개별 보고합니다. 헤드리스 모드에서는 예상 테스트 목록과 대조할 수 있습니다. 게임을 다시 시작한 뒤 인벤토리가 복원됐는지 검토할 때는 제공된 기록만으로 아이템 ID를 대조합니다. |
-| `/ecu:review [base or files]` | 독립적으로 리뷰하고 문제를 심각도별로 분류합니다. CRITICAL 및 HIGH 등급의 문제가 남지 않을 때까지 수정과 검토를 반복합니다. |
+| `/ecu:test [filter]` | 에디터 또는 헤드리스 모드에서 자동화 테스트를 실행하고 결과를 개별 보고합니다. 헤드리스 모드에서는 예상 테스트 목록과 대조할 수 있습니다. 게임을 다시 시작한 뒤 인벤토리가 복원됐는지 검토할 때는 제공된 기록만으로 아이템 ID를 대조합니다. 움직임이나 깜박임을 검증할 때는 이벤트 발생 전과 진행 중, 종료 후의 프레임을 확인합니다. |
+| `/ecu:review [base or files]` | 발견한 문제를 심각도별로 분류하고 독립 리뷰, 자체 리뷰, 확인 불가 중 어느 경우인지 별도로 보고합니다. 승인된 수정 사항은 최대 세 차례 다시 검토합니다. |
 | `/ecu:fix-bug <what goes wrong>` | 실패하는 테스트로 버그를 재현한 뒤 최소한의 수정으로 해결하고 검증합니다. |
 | `/ecu:refactor <what>` | 동작을 유지하면서 작은 단위로 리팩터링하고 매번 테스트합니다. 이름을 변경할 때는 CoreRedirects를 사용합니다. |
 | `/ecu:refactor-clean [scope]` | 쓰이지 않는 코드와 남은 파일을 찾아 근거를 제시하고 승인된 항목만 제거합니다. |
@@ -297,9 +297,9 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 | ECU | 용도 |
 | --- | --- |
 | `ecu:ue-planner` | 모듈 구성, 역할 분담, 테스트 설계 |
-| `ecu:ue-test-writer` | 구현 전 자동화 테스트 작성 |
+| `ecu:ue-test-writer` | 구현 전에 자동화 테스트를 작성하며 할당받은 테스트 파일만 편집합니다. |
 | `ecu:ue-build-resolver` | 최소한의 변경으로 빌드 오류 해결 |
-| `ecu:ue-cpp-reviewer` | 파일을 편집하지 않고 독립적으로 C++ 코드 리뷰 |
+| `ecu:ue-cpp-reviewer` | C++ 코드를 수정하지 않고 검토합니다. 작성자가 아닌 검토자가 현재 변경 사항을 요구 사항과 대조한 경우에만 독립 리뷰로 인정합니다. |
 
 포터블 스킬을 사용하는 클라이언트에는 역할별 가이드가 제공됩니다. 공통 스킬 `unreal-standards`와 `unreal-mcp`는 각각 개발 규칙과 에디터 연동을 다룹니다. 게임플레이는 C++로 구현하고 Python은 에디터에서만 사용하세요. 심벌 이름을 바꿀 때 기존 블루프린트 참조를 유지하세요. 런타임 모듈은 에디터 모듈에 의존할 수 없습니다. 각 모듈의 Build.cs에 종속성을 선언하고 모듈 시작 시 등록한 항목은 종료 시 등록 해제하세요.
 

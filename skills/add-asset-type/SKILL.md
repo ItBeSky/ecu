@@ -12,7 +12,7 @@ Request: `$ARGUMENTS`
    - The asset class goes in a **Runtime** module if the game loads it, otherwise in the Editor module. If the plugin has no Runtime module and the game needs the asset, add one with `${ECU_ROOT}/skills/add-module/SKILL.md`.
    - The asset definition and factory always go in the **Editor** module.
    - Pick the asset's naming prefix (for example `MTP_`), and check the project doesn't already use it.
-3. **Tests first** (`ecu:ue-test-writer`):
+3. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Have it check all three behaviors.
    - the factory creates the asset with the expected defaults;
    - the asset definition returns the right class;
    - any logic on the asset works on a transient instance.

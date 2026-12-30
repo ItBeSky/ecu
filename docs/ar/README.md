@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 تموّل الرعاية اختبارات التوافق على مشاريع Unreal فعلية. إذا أردت مشاركة مشروع نموذجي أو المساعدة في الاختبار، فأخبرنا عبر Discord بالمنصة وإصدار المحرك والعميل الذي تستخدمه.
 
-[دعم ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[دعم ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [العملاء المدعومون](#clients) · [التثبيت والتحديث](#installation) · [المحرر وUnreal MCP](#mcp) · [إضافتك الأولى](#first-plugin) · [مسارات العمل](#workflows) · [بناء مشروع أو إضافة](#build) · [الوكلاء وقواعد Unreal](#agents) · [الخطافات وإجراءات الأمان](#hooks) · [الإعدادات والأدوات](#settings) · [استكشاف الأخطاء وإصلاحها](#troubleshooting) · [الأسئلة الشائعة](#faq) · [المساهمة والدعم](#contribute)
 
@@ -175,7 +175,7 @@ node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offli
 | الأمر | الوظيفة |
 | --- | --- |
 | `/ecu:doctor [folder]` | فحص بيئة العمل واقتراح حلول للمشكلات |
-| `/ecu:plan <what>` | تخطيط الوحدات والاختبارات وانتظار الموافقة |
+| `/ecu:plan <what>` | يخطط للوحدات والاختبارات وينتظر موافقتك. بإذنك، يسجّل التقدّم في الخطة نفسها عند نهاية كل مرحلة لتتمكن من طلب استئناف العمل. |
 | `/ecu:new-editor-plugin <Name> [what]` | معاينة إضافة للمحرر أو لوقت التشغيل أو لكليهما ثم إنشاؤها |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | إضافة وحدة وتحديث ملف الوصف |
 | `/ecu:add-menu-button <where> <label>` | إضافة إجراء إلى قائمة أو شريط أدوات |
@@ -215,8 +215,8 @@ node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offli
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | تحديد الهدف وبناؤه أو إعداد ملف التشغيل |
 | `/ecu:validate-content <scope>` | تشغيل أدوات التحقق الحالية المكتوبة بلغة C++ على الأصول |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | إنشاء أرشيف للعبة مع خيار اختبار خريطة بدء التشغيل |
-| `/ecu:test [filter]` | تشغيل الاختبارات الآلية في المحرر أو دون واجهة رسومية. عند مراجعة استعادة المخزون بعد إعادة تشغيل اللعبة، يقارن معرّفات العناصر (ID) من السجلات المقدّمة فقط. |
-| `/ecu:review [base or files]` | مراجعة التغييرات بشكل مستقل وترتيب الملاحظات حسب الخطورة |
+| `/ecu:test [filter]` | تشغيل الاختبارات الآلية في المحرر أو دون واجهة رسومية. عند مراجعة استعادة المخزون بعد إعادة تشغيل اللعبة، يقارن معرّفات العناصر (ID) من السجلات المقدّمة فقط. للتحقق من الحركة أو الوميض، يفحص الإطارات قبل الحدث وأثناءه وبعده. |
+| `/ecu:review [base or files]` | يرتّب الملاحظات حسب الخطورة ويبيّن بصورة منفصلة ما إذا كانت المراجعة مستقلة أو ذاتية أو تعذّر التحقق منها. يعيد فحص الإصلاحات المعتمدة في ثلاث جولات على الأكثر. |
 | `/ecu:fix-bug <what goes wrong>` | إعادة إنتاج الخلل باختبار والتحقق من الإصلاح |
 | `/ecu:refactor <what>` | إعادة تنظيم الشفرة مع الحفاظ على السلوك |
 | `/ecu:refactor-clean [scope]` | حذف الشفرة التي تأكد عدم استخدامها بعد الموافقة فقط |
@@ -297,9 +297,9 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 | ECU | الوظيفة |
 | --- | --- |
 | `ecu:ue-planner` | تصميم الوحدات وتحديد المسؤوليات والاختبارات |
-| `ecu:ue-test-writer` | كتابة الاختبارات الآلية قبل التنفيذ |
+| `ecu:ue-test-writer` | يكتب الاختبارات الآلية قبل التنفيذ ويعدّل ملفات الاختبار المخصّصة له فقط |
 | `ecu:ue-build-resolver` | معالجة أخطاء البناء بأقل تغيير ممكن |
-| `ecu:ue-cpp-reviewer` | مراجعة شفرة C++ بشكل مستقل دون تعديلها |
+| `ecu:ue-cpp-reviewer` | يراجع شفرة C++ دون تعديلها. تكون المراجعة مستقلة حين يتحقق شخص غير صاحب التغييرات من مطابقة التغييرات الحالية للمتطلبات. |
 
 يحصل مستخدمو المهارات المحمولة على أدلة للأدوار. تشرح المهارتان المشتركتان `unreal-standards` و`unreal-mcp` قواعد العمل والتكامل مع المحرر. اكتب منطق اللعب بلغة C++، واقصر استخدام Python على المحرر، وحافظ على مراجع Blueprint عند تغيير أسماء الرموز.
 

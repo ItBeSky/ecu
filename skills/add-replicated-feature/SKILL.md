@@ -17,7 +17,7 @@ For persistent inventory or account progression, plan `/ecu:add-backend-service`
    - who needs to see each value: everyone, only the owner, or everyone but the owner.
 
    For anything bigger than one component, use `ecu:ue-planner` and wait for the user's OK.
-3. **Tests first** (`ecu:ue-test-writer`). Put the rules (damage, cooldowns, limits, what a request may change) in plain C++ with no networking, and test them directly. Include the cheating cases: out-of-range values, requests made too often, requests for things the player doesn't own.
+3. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Put the rules (damage, cooldowns, limits, what a request may change) in plain C++ with no networking, and test them directly. Include the cheating cases: out-of-range values, requests made too often, requests for things the player doesn't own.
 4. Write the networking layer, following `networking.md`:
    - replicated properties are push-based, changed only through setters that check authority and mark them dirty;
    - `GetLifetimeReplicatedProps` calls `Super` and uses conditions to send less;

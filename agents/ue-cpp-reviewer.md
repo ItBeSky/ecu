@@ -115,6 +115,8 @@ Use supplied `ue-api.mjs` results only as leads. Do not run scripts. Read or gre
 
 ## Output
 
+Identify the reviewer, revision, files inspected and evidence. Only a separate reviewer who checked the current changes against the requirements can claim independent review. If you authored any reviewed change, report self-review. Never call that independent. Mark missing evidence unverified.
+
 A table: Severity | File:line | Problem | Why it matters | Fix.
 
 When recommending removal of a layer, name any adjacent adapter that must stay and explain what would break without it.

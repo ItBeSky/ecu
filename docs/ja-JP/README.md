@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 ご支援は、実際の Unreal プロジェクトでの互換性テストに役立てています。サンプルプロジェクトの提供やテストにご協力いただける方は、ご使用のプラットフォーム、エンジンのバージョン、クライアントを Discord でお知らせください。
 
-[ECU を支援する](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU を支援する](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [対応クライアント](#clients) · [インストールと更新](#installation) · [エディタと Unreal MCP](#mcp) · [初めてのプラグイン作成](#first-plugin) · [ワークフロー](#workflows) · [プロジェクトまたはプラグインのビルド](#build) · [エージェントと Unreal の開発規約](#agents) · [フックと安全対策](#hooks) · [設定とツール](#settings) · [トラブルシューティング](#troubleshooting) · [よくある質問](#faq) · [コントリビューションとサポート](#contribute)
 
@@ -175,7 +175,7 @@ ECU は Claude Code、Codex、Antigravity に設定されたホスト、ポー�
 | コマンド | 用途 |
 | --- | --- |
 | `/ecu:doctor [folder]` | Node.js、プロジェクト、エンジン、ツールチェーン、Unreal MCP、clang-format、.gitignore を診断し、対処方法を示します。 |
-| `/ecu:plan <what>` | 依頼内容とプロジェクトを確認し、モジュール構成とテストを計画します。計画を保存し、承認を待ちます。 |
+| `/ecu:plan <what>` | プロジェクトを確認し、モジュール構成、手順、テストを計画して承認を待ちます。許可があれば節目ごとに同じ計画に進捗を記録し、依頼に応じて作業を再開します。 |
 | `/ecu:new-editor-plugin <Name> [what]` | エディタ用、ランタイム用、または両方のモジュールを含むプラグインの構成をプレビューし、作成、ビルド、テスト、レビューを行います。 |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Editor または Runtime モジュールの追加内容を確認し、モジュールとプラグイン記述ファイルを更新します。 |
 | `/ecu:add-menu-button <where> <label>` | ツールメニュー、ツールバー、またはコンテンツブラウザのコンテキストメニューに項目を追加します。 |
@@ -215,8 +215,8 @@ ECU は Claude Code、Codex、Antigravity に設定されたホスト、ポー�
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | プロジェクトとターゲットを選び、ビルドを実行するか起動スクリプトを用意します。別に用意したコピーからプラグインをパッケージ化することもできます。 |
 | `/ecu:validate-content <scope>` | 既存の C++ バリデータで指定したアセットを検査し、検証範囲の不足を特定します。 |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | ゲームを新しい出力先にパッケージ化します。起動マップの確認も選択できます。 |
-| `/ecu:test [filter]` | エディタ内またはヘッドレスで自動テストを実行し、結果を個別に報告します。ヘッドレスでは予定したテスト一覧と照合できます。ゲーム再起動後の所持品の復元をレビューする場合は、提供された記録だけでアイテム ID を照合します。 |
-| `/ecu:review [base or files]` | 独立したレビューで指摘を重要度別に分類し、CRITICAL と HIGH の指摘がなくなるまで修正と再確認を繰り返します。 |
+| `/ecu:test [filter]` | エディタ内またはヘッドレスで自動テストを実行し、結果を個別に報告します。ヘッドレスでは予定したテスト一覧と照合できます。ゲーム再起動後の所持品の復元をレビューする場合は、提供された記録だけでアイテム ID を照合します。動きやちらつきを検証する際は、イベントの前後と発生中のフレームを確認します。 |
+| `/ecu:review [base or files]` | 指摘を重大度別に分類し、第三者によるレビュー、自己レビュー、確認不能のいずれかを別途報告します。承認された修正を最大 3 回まで再確認します。 |
 | `/ecu:fix-bug <what goes wrong>` | まず失敗するテストでバグを再現し、最小限の修正を加えて効果を確認します。 |
 | `/ecu:refactor <what>` | 動作を保ちながら小さな単位でリファクタリングし、都度テストします。名前の変更には CoreRedirects を使います。 |
 | `/ecu:refactor-clean [scope]` | 使われていないコードや不要になったファイルを根拠とともに示し、承認された項目だけを削除します。 |
@@ -297,9 +297,9 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 | ECU | 用途 |
 | --- | --- |
 | `ecu:ue-planner` | モジュール構成、責務の分担、テストを設計 |
-| `ecu:ue-test-writer` | 実装前に自動テストを作成 |
+| `ecu:ue-test-writer` | 実装前に自動テストを作成し、割り当てられたテストファイルだけを編集します。 |
 | `ecu:ue-build-resolver` | 最小限の変更でビルドエラーを解消 |
-| `ecu:ue-cpp-reviewer` | ファイルを編集せずに独立した視点で C++ をレビュー |
+| `ecu:ue-cpp-reviewer` | C++ コードを変更せずにレビューします。作成者以外のレビュアーが現在の変更を要件と照合した場合に限り、独立したレビューとみなします。 |
 
 ポータブルスキルを使うクライアントには、役割ごとのガイドが付属します。共通スキルの `unreal-standards` は開発規約を、`unreal-mcp` はエディタとの連携を扱います。ゲームプレイは C++ で実装し、Python の使用はエディタ内に限定します。シンボル名を変更するときはブループリントからの参照を維持します。ランタイムモジュールがエディタモジュールに依存しないようにし、依存関係は各モジュールの Build.cs に明記します。モジュール起動時の登録は終了時に解除します。
 

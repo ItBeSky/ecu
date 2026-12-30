@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 赞助经费用于在实际的 Unreal 项目中测试兼容性。如果你想提供示例项目或参与测试，请在 Discord 上告诉我们你使用的平台、引擎版本和客户端。
 
-[赞助 ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[赞助 ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [支持的客户端](#clients) · [安装与更新](#installation) · [编辑器与 Unreal MCP](#mcp) · [创建第一个插件](#first-plugin) · [工作流](#workflows) · [构建项目或插件](#build) · [智能体与 Unreal 开发规范](#agents) · [钩子与安全](#hooks) · [设置与工具](#settings) · [故障排查](#troubleshooting) · [常见问题](#faq) · [参与贡献与获取帮助](#contribute)
 
@@ -175,7 +175,7 @@ ECU 会比较 Claude Code、Codex 和 Antigravity 配置中的主机、端口和
 | 命令 | 用途 |
 | --- | --- |
 | `/ecu:doctor [folder]` | 检查 Node.js、项目、引擎、工具链、Unreal MCP、clang-format 和 .gitignore，并给出修复建议。 |
-| `/ecu:plan <what>` | 核对需求和项目结构，规划模块与测试，保存方案并等待你确认。 |
+| `/ecu:plan <what>` | 核对需求和项目结构，规划模块与测试并等待你确认。经你许可，ECU 会在同一份计划中记录各阶段的进度，以便按你的要求继续工作。 |
 | `/ecu:new-editor-plugin <Name> [what]` | 预览编辑器插件、运行时插件或混合插件的结构，再创建、编译、测试和审查插件。 |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | 预览并添加 Editor 或 Runtime 模块，同步更新插件描述文件。 |
 | `/ecu:add-menu-button <where> <label>` | 向工具菜单、工具栏或内容浏览器的上下文菜单添加入口。 |
@@ -215,8 +215,8 @@ ECU 会比较 Claude Code、Codex 和 Antigravity 配置中的主机、端口和
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 选择项目和目标。直接构建或生成启动脚本，也可从独立副本打包插件。 |
 | `/ecu:validate-content <scope>` | 用现有 C++ 验证器检查指定资产，找出尚未覆盖的情况。 |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | 将游戏打包到新的归档目录，还可检查启动地图。 |
-| `/ecu:test [filter]` | 在编辑器中或以无界面模式运行自动化测试，逐项报告结果。无界面模式还可核对预期测试清单。复核游戏重启后物品栏是否恢复时，仅根据提供的记录比对物品 ID。 |
-| `/ecu:review [base or files]` | 独立审查改动并按严重程度分级，反复修复和复查，直到没有 CRITICAL 或 HIGH 级问题。 |
+| `/ecu:test [filter]` | 在编辑器中或以无界面模式运行自动化测试，逐项报告结果。无界面模式还可核对预期测试清单。复核游戏重启后物品栏是否恢复时，仅根据提供的记录比对物品 ID。验证运动或闪烁时，会查看事件开始前、进行中和结束后的多个画面。 |
+| `/ecu:review [base or files]` | 按严重程度对问题分级，并单独说明是独立审查、作者自查还是无法核实。对获批的修复最多复查三轮。 |
 | `/ecu:fix-bug <what goes wrong>` | 先用失败的测试复现缺陷，再用最小的改动修复并验证。 |
 | `/ecu:refactor <what>` | 在保持行为不变的前提下分步重构，每步都要测试。重命名时使用 CoreRedirects。 |
 | `/ecu:refactor-clean [scope]` | 找出无用代码和遗留文件，列出依据，只删除你批准的内容。 |
@@ -297,9 +297,9 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 | ECU | 用途 |
 | --- | --- |
 | `ecu:ue-planner` | 设计模块、划分职责并规划测试 |
-| `ecu:ue-test-writer` | 在实现功能前编写自动化测试 |
+| `ecu:ue-test-writer` | 在实现功能前编写自动化测试，只编辑分配给自己的测试文件。 |
 | `ecu:ue-build-resolver` | 以最小的改动解决构建错误 |
-| `ecu:ue-cpp-reviewer` | 独立审查 C++ 代码，不修改文件 |
+| `ecu:ue-cpp-reviewer` | 以只读方式审查 C++ 代码。只有作者以外的审查者根据需求核对了当前改动，才算独立审查。 |
 
 使用可移植技能的客户端会获得各个角色的操作指南。共享技能 `unreal-standards` 和 `unreal-mcp` 分别介绍开发规范与编辑器集成。游戏逻辑使用 C++ 编写，Python 仅用于编辑器内的任务。重命名符号时请保留已有的蓝图引用。运行时模块不能依赖编辑器模块。请在各模块的 Build.cs 中声明依赖，并在关闭模块时撤销启动阶段的注册。
 

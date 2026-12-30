@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/ecu-overview.svg" width="100%" alt="ECU for Unreal Engine — C++ development, read-only Blueprint inspection and approved Actor Blueprint creation and edits" />
+  <img src="docs/ecu-overview.svg" width="100%" alt="ECU (Engine Control Unit) — Unreal Engine for AI agents. C++ plugins, Blueprint tracing and profiling." />
 </h1>
 
 <p align="center">
@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.12.0-informational" alt="Version 0.12.0" />
+  <img src="https://img.shields.io/badge/version-0.13.0-informational" alt="Version 0.13.0" />
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-313131" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus&logoColor=white" alt="C++ gameplay" />
   <a href="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml"><img src="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -62,7 +62,6 @@ npx @mrbusysky/ecu@latest setup
 Sponsorship helps us test ECU on real Unreal projects and keep it compatible with new engine versions. [See what your support funds](https://github.com/mrbusysky/ecu/blob/main/SPONSORING.md).
 
 <p align="center">
-  <a href="https://www.patreon.com/cw/mrbusysky"><img src="https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&amp;logoColor=white" alt="Support ECU on Patreon" /></a>
   <a href="https://buymeacoffee.com/mrsky"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
 
@@ -127,7 +126,7 @@ The name is a pun. A car’s ECU runs the engine, and this one helps you work in
 | What you get | |
 | --- | --- |
 | **44 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **47 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, review mesh, lighting and foliage settings, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
-| **4 specialist roles** | Planner, test writer, build-error fixer and independent C++ reviewer. The plugins support agents and portable clients receive role guides. |
+| **4 specialist roles** | Planner, test writer, build-error fixer and read-only C++ reviewer. The plugins support agents and portable clients receive role guides. |
 | **39 rule files** plus two Fab guides for [comparison](skills/unreal-mcp/references/fab.md) and [installation](skills/unreal-mcp/references/fab-install.md), **41 references** in total | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
 | **Hooks** | The three managed plugins include session, edit and review checks. Optional portable integrations vary by client. |
 | **16 helper scripts** | Engine discovery, scaffolding, version checks, native builds, plugin packaging, headless tests, evidence checks, module analysis, CoreRedirects and installers |
@@ -213,29 +212,29 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.12.0.tgz` and `SHA256SUMS` from [v0.12.0](https://github.com/mrbusysky/ecu/releases/tag/v0.12.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.13.0.tgz` and `SHA256SUMS` from [v0.13.0](https://github.com/mrbusysky/ecu/releases/tag/v0.13.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
 ```powershell
-Get-FileHash .\ecu-0.12.0.tgz -Algorithm SHA256
+Get-FileHash .\ecu-0.13.0.tgz -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 Choose one preview. Replace `all` with your client IDs. **Setup replaces your current selection.** To add clients, use `install` instead.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.12.0.tgz -- ecu setup --target all --offline --dry-run
+npx --yes --offline --ignore-scripts --package=./ecu-0.13.0.tgz -- ecu setup --target all --offline --dry-run
 ```
 
 ```sh
-pnpm dlx ./ecu-0.12.0.tgz setup --target all --offline --dry-run
+pnpm dlx ./ecu-0.13.0.tgz setup --target all --offline --dry-run
 ```
 
 Review the changes, repeat without `--dry-run`, then follow the printed client registration steps. Check that `problems` is empty.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.12.0.tgz -- ecu status --offline
+npx --yes --offline --ignore-scripts --package=./ecu-0.13.0.tgz -- ecu status --offline
 ```
 
 </details>
@@ -426,7 +425,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:doctor [folder]` | Checks Node, project, engine, toolchain, Unreal MCP, clang-format and `.gitignore`, with fixes |
 | `/ecu:install-rules` | Claude Code only. Installs common rules and an index for C++ and descriptors, with specialty guides scoped to matching paths |
 | **Plan and scaffold** | |
-| `/ecu:plan <what>` | Restates the request, checks the project, plans the module layout and steps, saves the plan, and **waits for your OK** |
+| `/ecu:plan <what>` | Checks the project, plans modules, steps and tests, then **waits for your OK**. With permission, ECU records milestones in the same plan so you can ask to resume it. |
 | `/ecu:new-editor-plugin <Name> [what]` | Plan and preview an Editor, Runtime or mixed plugin, then scaffold, build, test and review it |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Preview and add an Editor or Runtime module and update the plugin descriptor |
 | `/ecu:add-menu-button <where> <label>` | Tools menu, toolbar, or Content Browser menu entry |
@@ -471,8 +470,8 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:validate-content <scope>` | Review cross-asset links from supplied records or run existing C++ validators on explicitly requested assets |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Package a fresh game archive and optionally check the startup map. Use `Shipping` in place of `Development` to request it explicitly. |
 | **Test, review and improve** | |
-| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. For a playthrough review, compare inventory IDs across the restart using only the supplied records. |
-| `/ecu:review [base or files]` | An independent review with CRITICAL/HIGH/MEDIUM/LOW findings, and fix rounds until no CRITICAL or HIGH remain |
+| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. For a playthrough review, compare inventory IDs across the restart using only the supplied records. For motion or flicker, ECU checks frames before, during and after the event. |
+| `/ecu:review [base or files]` | Ranks findings by severity (CRITICAL/HIGH/MEDIUM/LOW). Reports independent review, self-review or unverified status separately from the verdict. Rechecks approved fixes for up to three rounds. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduces the bug as a failing test, makes the smallest fix, and proves it |
 | `/ecu:refactor <what>` | The same behavior in a better shape, in small tested steps, with CoreRedirects for renames |
 | `/ecu:refactor-clean [scope]` | Finds dead code and leftovers, and removes only what you approve, with evidence |
@@ -525,9 +524,9 @@ Agents are separate workers with their own context. **None of them talk to the e
 | Agent | Role |
 | --- | --- |
 | `ecu:ue-planner` | Plans the module layout and classes, each with one job, plus tests and in-editor checks. Writes no code |
-| `ecu:ue-test-writer` | Writes automation tests before the feature |
+| `ecu:ue-test-writer` | Writes automation tests before implementation, editing only the assigned test files |
 | `ecu:ue-build-resolver` | Fixes build errors with the smallest change. Never disables warnings or edits the engine |
-| `ecu:ue-cpp-reviewer` | An independent review, with no shell and no editing |
+| `ecu:ue-cpp-reviewer` | Reviews C++ without shell access or edits. Only a reviewer who did not author the changes and checked them against the current requirements can report an independent review. |
 
 ## The Unreal standard
 

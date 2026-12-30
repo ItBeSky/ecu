@@ -11,6 +11,8 @@ Inspect an existing effect before editing assets. Record the exact system, ownin
 
 NullRHI can exercise logic. Appearance requires rendered evidence. A camera projection or component count alone cannot certify visibility.
 
+For intermittent dropouts, use [multi-frame visual verification](build-and-test.md#multi-frame-visual-verification) across the expected visible lifetime. Check that a gap in visibility precedes the intended end of the effect.
+
 ## Lifecycle and cost
 
 Use the same world, effect, camera path, hardware, resolution, frame cap and quality settings. Warm up assets and shaders. Collect at least three matched baseline and effect intervals where feasible. Keep screenshot capture, startup and compilation outside timing samples.

@@ -9,6 +9,16 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-30
+
+### Changed
+
+- Each delegated file has one owner. Workflows that call the test writer directly now assign exact test paths. Review reports distinguish independent review, self-review and unverified evidence from the verdict.
+- Multi-stage work records progress, evidence and the next approved step in the existing plan when saving is allowed. You can ask ECU to resume from that plan.
+- Visual checks for motion, flicker or sustained visibility now require matching frames before, during and after the event. A single frame can still show a static defect.
+- Refreshed the README banner to highlight C++ plugins, Blueprint tracing and profiling.
+- The Sponsor menu and documentation now list only Buy Me a Coffee. The Code of Conduct directs reports to GitHub.
+
 ## [0.12.0] - 2026-12-30
 
 ### Added
@@ -495,7 +505,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.13.0
 [0.12.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.12.0
 [0.11.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.11.0
 [0.10.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.1

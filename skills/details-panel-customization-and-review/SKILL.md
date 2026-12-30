@@ -13,7 +13,7 @@ Request: `$ARGUMENTS`
    - A `UCLASS` (an asset, actor or settings object): `IDetailCustomization`, registered with `RegisterCustomClassLayout`.
    - A `USTRUCT` used as a property: `IPropertyTypeCustomization`, registered with `RegisterCustomPropertyTypeLayout`.
 4. Check whether plain `UPROPERTY` metadata does the job first: `meta = (EditCondition = "bUseX", ClampMin = "0", DisplayName = "...")`, `Category`, `AdvancedDisplay`. If it does, use metadata instead. It's simpler and needs no editor code.
-5. **Tests first** (`ecu:ue-test-writer`): test any logic behind buttons or computed values directly. The layout itself is checked in the editor in step 8.
+5. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Test any logic behind buttons or computed values directly. The layout itself is checked in the editor in step 8.
 6. Write the code:
    - `F<Type>Details` with a static `MakeInstance()`.
    - Hide or reorder properties with `DetailBuilder.HideProperty`, `EditCategory`, and `AddCustomRow` + `WholeRowContent()` / `NameContent()` + `ValueContent()`.

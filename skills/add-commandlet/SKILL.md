@@ -17,7 +17,7 @@ For an existing `CompileAllBlueprints` scope or log question, follow **Review a 
    - its exit codes (`0` success, non-zero failure).
 
    A commandlet that changes assets defaults to a dry run, and only saves with an explicit flag such as `-Save`.
-3. **Tests first** (`ecu:ue-test-writer`). Test the job's logic class directly, with parameters parsed into a struct. The commandlet itself only parses parameters, calls the logic and turns the result into an exit code.
+3. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Test the job's logic class directly, with parameters parsed into a struct. The commandlet itself only parses parameters, calls the logic and turns the result into an exit code.
 4. Write the code:
    - `U<Name>Commandlet final : public UCommandlet`, with `int32 Main(const FString& Params) override`. Keep `Main` under 50 lines.
    - Parse parameters with `FParse::Value` and `FParse::Param`. Reject unknown or missing ones with a clear message and a non-zero exit code.

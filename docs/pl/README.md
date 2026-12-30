@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Dzięki wsparciu sponsorów testujemy zgodność ECU na rzeczywistych projektach Unreal Engine. Jeśli chcesz udostępnić przykładowy projekt lub pomóc w testach, podaj na Discordzie swoją platformę, wersję silnika i nazwę klienta.
 
-[Wesprzyj ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Wesprzyj ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Obsługiwani klienci](#clients) · [Instalacja i aktualizacje](#installation) · [Edytor i Unreal MCP](#mcp) · [Pierwsza wtyczka](#first-plugin) · [Dostępne zadania](#workflows) · [Kompilacja projektu lub wtyczki](#build) · [Agenci i konwencje Unreal Engine](#agents) · [Hooki i bezpieczeństwo](#hooks) · [Ustawienia i narzędzia](#settings) · [Rozwiązywanie problemów](#troubleshooting) · [Najczęstsze pytania](#faq) · [Współtworzenie i pomoc](#contribute)
 
@@ -175,7 +175,7 @@ Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym
 | Polecenie | Działanie |
 | --- | --- |
 | `/ecu:doctor [folder]` | Sprawdza środowisko i podpowiada, jak rozwiązać problemy |
-| `/ecu:plan <what>` | Planuje moduły i testy, a następnie czeka na zatwierdzenie |
+| `/ecu:plan <what>` | Planuje moduły i testy, a następnie czeka na zatwierdzenie. Za Twoją zgodą zapisuje postępy w tym samym planie po każdym etapie, aby na życzenie wznowić pracę. |
 | `/ecu:new-editor-plugin <Name> [what]` | Pokazuje strukturę i tworzy wtyczkę z modułami Editor, Runtime lub obu typów |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Dodaje moduł i aktualizuje deskryptor wtyczki |
 | `/ecu:add-menu-button <where> <label>` | Dodaje polecenie do menu lub paska narzędzi |
@@ -215,8 +215,8 @@ Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Wybiera cel i uruchamia kompilację lub przygotowuje skrypt do jej uruchomienia |
 | `/ecu:validate-content <scope>` | Sprawdza zasoby za pomocą istniejących walidatorów C++ |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Tworzy archiwum gry i opcjonalnie sprawdza mapę startową |
-| `/ecu:test [filter]` | Uruchamia testy automatyczne w edytorze lub bez interfejsu graficznego. Przy ocenie odtworzenia ekwipunku po ponownym uruchomieniu gry porównuje identyfikatory (ID) przedmiotów wyłącznie na podstawie dostarczonych zapisów. |
-| `/ecu:review [base or files]` | Niezależnie ocenia zmiany i klasyfikuje problemy według wagi |
+| `/ecu:test [filter]` | Uruchamia testy automatyczne w edytorze lub bez interfejsu graficznego. Przy ocenie odtworzenia ekwipunku po ponownym uruchomieniu gry porównuje identyfikatory (ID) przedmiotów wyłącznie na podstawie dostarczonych zapisów. Przy ocenie ruchu lub migotania sprawdza klatki przed zdarzeniem, w jego trakcie i po nim. |
+| `/ecu:review [base or files]` | Klasyfikuje problemy według wagi i osobno podaje, czy przegląd był niezależny, wykonał go sam autor czy nie udało się tego zweryfikować. Ponownie sprawdza zatwierdzone poprawki w maksymalnie trzech rundach. |
 | `/ecu:fix-bug <what goes wrong>` | Odtwarza błąd w teście i potwierdza skuteczność poprawki |
 | `/ecu:refactor <what>` | Zmienia strukturę kodu bez zmiany jego zachowania |
 | `/ecu:refactor-clean [scope]` | Po potwierdzeniu, że kod jest zbędny, usuwa go wyłącznie za Twoją zgodą |
@@ -297,9 +297,9 @@ Pakowanie gry to osobny krok. Zastąp przykładową mapę swoją mapą startową
 | ECU | Działanie |
 | --- | --- |
 | `ecu:ue-planner` | Planuje moduły, podział odpowiedzialności i testy |
-| `ecu:ue-test-writer` | Pisze testy automatyczne przed implementacją |
+| `ecu:ue-test-writer` | Pisze testy automatyczne przed implementacją i edytuje wyłącznie przydzielone pliki testowe |
 | `ecu:ue-build-resolver` | Usuwa błędy kompilacji, ograniczając zmiany do minimum |
-| `ecu:ue-cpp-reviewer` | Niezależnie przegląda kod C++ bez edycji plików |
+| `ecu:ue-cpp-reviewer` | Sprawdza kod C++ bez wprowadzania zmian. Przegląd jest niezależny tylko wtedy, gdy ktoś inny niż autor porówna bieżące zmiany z wymaganiami. |
 
 Klienci korzystający z przenośnych umiejętności otrzymują opisy ról. Wspólne umiejętności `unreal-standards` i `unreal-mcp` opisują konwencje i integrację z edytorem. Logikę rozgrywki pisz w C++, używaj Pythona tylko w edytorze i zachowaj odwołania z Blueprintów przy zmianie nazw symboli.
 

@@ -4,6 +4,8 @@ Use supplied evidence only. Make no editor calls, including discovery, even if t
 
 Never request a live graph export or call `AnimBlueprintDslToolset.Read` or `Schema`. Even when the graph is resident and the tool advertises `readOnlyHint=true`, UE 5.9 can create temporary nodes in the graph to inspect connected data pins. Unreal can restore the dirty flag afterward. A clean final state cannot prove the read was passive. Pin defaults can resolve additional references.
 
+For visible jitter or a pose popping during a transition, apply [multi-frame visual verification](build-and-test.md#multi-frame-visual-verification) to supplied frames only. Align the visible movement with the recorded pose interval before attributing it to animation.
+
 Do not load assets or dependencies. Do not use Python, the console, shell commands, another tool or a different workflow to fetch missing evidence. Do not ask the user to generate a new export. If a fact is missing, explain what the supplied records establish, ask for the smallest existing record that would resolve it (such as an export or screenshot) and stop.
 
 Keep diagnosis read-only. Never start recording, force playback, send input, change a debug target, scrub a preview, add a Pose Watch, rewire, compile or save. Leave play sessions, trace settings, assets and plugins untouched. Decline shortcuts and answer the diagnostic part. Do not propose edits, retargeting or a new capture to fill a gap.
