@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PACKAGE, REPO } from '../cli/version.mjs';
@@ -9,6 +8,7 @@ import { checkDraft, planRelease } from './plan.mjs';
 import { ensureCurrent, isReleaseBot, request, submitDraft } from './promotion.mjs';
 import { drivePromotion, drivePull } from './drive.mjs';
 import { canResumeSync } from './recovery.mjs';
+import { writeReleaseSummary } from './summary.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
 
@@ -112,18 +112,27 @@ export async function verifyBaseline({ source, base, current, next }, { main, gi
   if (env.ECU_PUBLISH_ENABLED === 'true') await checkRegistry(current, next, fetcher);
 }
 
-export async function prepareRequest({ root, main, env, git, api = github, submit = submitDraft, fetcher, open }) {
+export async function prepareRequest({
+  root,
+  main,
+  env,
+  git,
+  api = github,
+  submit = submitDraft,
+  fetcher,
+  open,
+  report,
+}) {
   const pr = await verifyRequest({ main, env, git, api });
   const dev = pr.merge_commit_sha;
   const preview = planRelease(root, [], git);
   if (preview.head !== dev) throw new Error('Stale release request');
-  const run = 'https://github.com/' + REPO + '/actions/runs/' + env.GITHUB_RUN_ID;
-  const report = (line) => fs.appendFileSync(env.GITHUB_STEP_SUMMARY, line + '\n');
-  report('### ECU release request by ' + env.GITHUB_ACTOR + ' · [Run](' + run + ')');
-  report('Dev `' + dev + '` · Main `' + main + '`');
   if (preview.review.length) throw new Error('Manual review required for ' + preview.review.join(', '));
-  if (!preview.ready) return report('No version change. No proposal created.');
-  report('Proposed version `' + preview.next + '`');
+  if (!preview.ready) {
+    if (!report) await writeReleaseSummary(env, main, {}, api);
+    return;
+  }
+  report?.('version', preview.next);
   await verifyDevChecks(pr, api, git);
   await verifyBaseline(preview, { main, git, api, env, fetcher });
   checkDraft(git, dev);
@@ -160,23 +169,34 @@ export async function runRequest({
   promote = drivePromotion,
 }) {
   const app = appWriter(env);
-  const report = (line) => fs.appendFileSync(env.GITHUB_STEP_SUMMARY, line + '\n');
+  const state = {};
+  const report = (field, value) => {
+    state[field] = value;
+  };
   const deps = { api, review, app, report };
   try {
     const prepared = await preparedRelease({ main, env, git, api });
     if (prepared) {
+      state.resumed = prepared;
       if (!app) throw new Error('Finish or reverse the prepared release');
       return await promote(prepared, deps);
     }
-    const pr = await prepare({ root, main, env, git, api, open: app ?? undefined });
+    const pr = await prepare({ root, main, env, git, api, open: app ?? undefined, report });
+    state.metadata = pr;
     if (!pr || !app) return pr;
-    report('Waiting for the checks on release PR #' + pr.number + '.');
     const dev = await pull(pr.number, { api, review, app });
-    report('Merged release PR #' + pr.number + ' into dev as `' + dev + '`.');
+    state.prepared = dev;
     return await promote(dev, deps);
   } catch (error) {
-    report('**Stopped:** ' + error.message);
+    state.stopped = error.message;
     throw error;
+  } finally {
+    // Reporting must never change the outcome of the owner request.
+    try {
+      await writeReleaseSummary(env, main, state, api);
+    } catch {
+      console.warn('Could not write the release summary. See the Prepare ECU release log.');
+    }
   }
 }
 

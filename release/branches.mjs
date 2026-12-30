@@ -3,57 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REPO } from '../cli/version.mjs';
 import { github, mergedPull } from './gates.mjs';
-import { releasePaths } from './metadata.mjs';
-import { ensureCurrent, isReleaseBot, promotionDetails, request } from './promotion.mjs';
+import { ensureCurrent, requireBotPull, verifyMetadata, promotionDetails, request } from './promotion.mjs';
 import { reader } from './history.mjs';
 import { planRelease } from './plan.mjs';
 import { canResumeSync } from './recovery.mjs';
 import { finishSync } from './sync.mjs';
 
-const bot = 'github-actions[bot]';
 const sha = /^[a-f0-9]{40}$/;
-
-function requireBotPull(pr, head, base) {
-  if (
-    pr.base?.repo?.full_name !== REPO ||
-    pr.base.ref !== base ||
-    pr.head?.repo?.full_name !== REPO ||
-    pr.head.ref !== head ||
-    !isReleaseBot(pr.user?.login) ||
-    !sha.test(pr.head.sha) ||
-    !sha.test(pr.base.sha)
-  )
-    throw new Error('Expected an ECU release bot PR from ' + head + ' into ' + base);
-}
-
-function matchesPaths(files, next) {
-  const paths = releasePaths(next);
-  return (
-    files?.length === paths.size &&
-    files.every((f) => ['added', 'modified'].includes(f.status) && paths.delete(f.filename))
-  );
-}
-
-async function verifyMetadata(pr, main, api) {
-  requireBotPull(pr, 'automation/ecu-release', 'dev');
-  const commit = await api('commits/' + pr.head.sha);
-  const source = pr.base.sha;
-  const next = /^chore: release ECU (\S+)$/.exec(pr.title)?.[1];
-  const { title, marker } = promotionDetails(next, source, main);
-  if (
-    commit.sha !== pr.head.sha ||
-    commit.author?.login !== bot ||
-    commit.commit?.verification?.verified !== true ||
-    !sha.test(commit.commit.tree?.sha) ||
-    commit.parents?.length !== 1 ||
-    commit.parents[0].sha !== source ||
-    commit.commit.message !== title ||
-    !pr.body?.includes(marker) ||
-    !matchesPaths(commit.files, next)
-  )
-    throw new Error('Expected one verified release commit with the planned metadata and PR marker');
-  return { next, source, metadata: commit.sha, tree: commit.commit.tree.sha };
-}
 
 // The dev merge must preserve the exact signed tree, including file modes.
 export async function verifiedPreparation(dev, main, api) {

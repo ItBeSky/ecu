@@ -13,6 +13,10 @@ import { markdownInputs } from '../quality/markdown.mjs';
 import { checkoutFiles } from '../scripts/lib/targets/checkout.mjs';
 import { REPO } from '../cli/version.mjs';
 import { reuseChecks, reuseMain } from '../quality/sync.mjs';
+import { metadataFixture } from './fixtures/release-metadata.mjs';
+import { verifyReleaseMetadata } from '../quality/metadata.mjs';
+import { validateGate } from '../release/gates.mjs';
+import { testedArchive } from '../release/automatic.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
@@ -257,8 +261,115 @@ function promotionFixture({ full = false, branch = 'dev' } = {}) {
       ? reuseChecks(push, push.after, api)
       : reuseChecks({ repository: repo, pull_request: promotion.pr }, promotion.tested.sha, api);
   };
-  return { check, prior, promotion, comparison, push, routes };
+  return { check, prior, promotion, comparison, push, routes, merged, api };
 }
+
+test('metadata CI reuses only the six platform suites for an exact signed release', async (t) => {
+  const f = metadataFixture(t, promotionFixture());
+  assert.equal(f.signed.files.length, 8);
+  assert.equal(await verifyReleaseMetadata(f.input), true);
+  const ci = read('.github/workflows/ci.yml');
+  const matrix = ci.split('\n  test:')[1].split('\n  macos-result:')[0];
+  assert.match(
+    matrix,
+    /name: Test [^\n]+\n +if: needs.sync.outputs.reuse != 'true' && needs.sync.outputs.metadata != 'true'\s+run: node --test/,
+  );
+  assert.match(ci, /macos-tests: .*needs.sync.outputs.reuse != 'true' && needs.sync.outputs.metadata != 'true'/);
+  assert.match(ci, /metadata: .*steps.metadata.outcome == 'success' && steps.metadata.outputs.metadata == 'true'/);
+  assert.match(ci, /name: Verify release metadata .*\bgithub.sha\b/);
+  assert.match(ci, /run: node quality\/metadata.mjs/);
+  assert.match(ci, /reuse: \$\{\{ github.event_name == 'pull_request' && needs.sync.outputs.reuse == 'true' \}\}/);
+  assert.match(ci, /quality.yml\s+with:\s+reuse: \$\{\{ needs.sync.outputs.reuse == 'true' \}\}/);
+  assert.match(matrix, /node release\/metadata.mjs/);
+  assert.match(matrix, /node scripts\/build-targets.mjs/);
+});
+
+test('metadata CI falls back to full testing on changed files, untrusted inputs or missing evidence', async (t) => {
+  const f = metadataFixture(t, promotionFixture());
+  const check = (changes) => verifyReleaseMetadata({ ...f.input, ...changes });
+  for (const { filename } of f.signed.files) {
+    const file = path.join(f.input.root, filename);
+    const bytes = readFileSync(file);
+    writeFileSync(file, Buffer.concat([bytes, Buffer.from(' ')]));
+    assert.equal(await check(), false, filename);
+    writeFileSync(file, bytes);
+  }
+  const { event } = f.input;
+  const pr = event.pull_request;
+  for (const change of [
+    { title: 'chore: unrelated change' },
+    { body: '' },
+    { user: { login: 'owner' } },
+    { head: { ...pr.head, repo: { full_name: 'other/ecu' } } },
+    { head: { ...pr.head, ref: 'feature' } },
+  ])
+    assert.equal(await check({ event: { ...event, pull_request: { ...pr, ...change } } }), false);
+  assert.equal(
+    await check({
+      api: async () => {
+        throw new Error('unavailable');
+      },
+    }),
+    false,
+  );
+  assert.equal(await check({ revision: '9'.repeat(40) }), false);
+  for (const [object, key, value] of [
+    [f.signed.commit.verification, 'verified', false],
+    [f.signed.files[0], 'filename', 'cli/ecu.mjs'],
+    [f.delta, 0, f.delta[0].replace(' 100644 ', ' 100755 ')],
+    [f.feature.jobs.find((job) => job.name === 'distribution / lifecycle (ubuntu-latest)'), 'steps', []],
+    [f.feature.jobs.find((job) => job.name === 'Tests (windows-latest, Node 22)'), 'conclusion', 'failure'],
+    [f.feature.runs[0], 'status', 'queued'],
+    [f.feature.tested, 'parents', []],
+    [f.prior.tested, 'tree', f.feature.tested.tree],
+  ]) {
+    const before = object[key];
+    object[key] = value;
+    assert.equal(await check(), false, key);
+    object[key] = before;
+  }
+  assert.equal(await check(), true);
+});
+
+test('metadata CI requires the complete evidence chain for promotion and verified main publication', async (t) => {
+  const f = metadataFixture(t, promotionFixture());
+  assert.equal(await f.check(), true);
+  assert.equal(await f.check(true), true);
+  const job = (name) => f.prior.jobs.find((item) => item.name === name);
+  for (const [object, key, value] of [
+    [job('sync'), 'steps', []],
+    [job('distribution / pack'), 'conclusion', 'skipped'],
+    [job('quality / quality'), 'conclusion', 'skipped'],
+    [job('distribution / lifecycle (windows-latest)'), 'steps', []],
+    [job('distribution / lifecycle (macos-latest)'), 'conclusion', 'failure'],
+    [f.feature.jobs.find((item) => item.name === 'distribution / lifecycle (ubuntu-latest)'), 'steps', []],
+    [f.feature.jobs.find((item) => item.name === 'Tests (ubuntu-latest, Node 24)'), 'steps', []],
+    [f.feature.runs[0], 'conclusion', 'cancelled'],
+    [f.prior.tested, 'parents', []],
+    [f.signed.commit.verification, 'verified', false],
+  ]) {
+    const before = object[key];
+    object[key] = value;
+    assert.equal(await f.check(), false, key);
+    assert.equal(await f.check(true), false, key);
+    object[key] = before;
+  }
+  const sha = f.push.after;
+  const run = {
+    id: 100,
+    head_sha: sha,
+    head_branch: 'main',
+    event: 'push',
+    path: '.github/workflows/ci.yml',
+    conclusion: 'failure',
+  };
+  const gate = { version: f.next, tag: 'v' + f.next, main: sha, sha, verified: true, tagSha: sha, ci: run };
+  assert.throws(() => validateGate(gate), /main CI/);
+  await assert.rejects(
+    testedArchive(run, async () => ({ total_count: 0, artifacts: [] })),
+    /tested CI archive/,
+  );
+});
 
 test('release requests require the exact tested PR tree even after branch deletion', async () => {
   const { prior, routes } = promotionFixture();

@@ -25,7 +25,7 @@ function expectedPull(pr, sync) {
 }
 
 // A green push isn't evidence that the new PR has run its own checks.
-export async function checksPassed(pr, api, branch = 'main') {
+export async function checksPassed(pr, api, branch = 'main', { timedOut, explain } = {}) {
   const runs = await api('actions/runs?event=pull_request&head_sha=' + pr.head.sha + '&per_page=100');
   if (runs.total_count !== runs.workflow_runs.length) throw new Error('Incomplete workflow history');
   const current = runs.workflow_runs.filter(
@@ -39,9 +39,13 @@ export async function checksPassed(pr, api, branch = 'main') {
         (pull) => pull.number === pr.number && pull.head.sha === pr.head.sha && pull.base.sha === pr.base.sha,
       ),
   );
-  if (!workflows.every((path) => current.some((run) => run.path === path))) return false;
-  if (current.some((run) => run.status !== 'completed')) return false;
-  if (current.some((run) => run.conclusion !== 'success')) throw new Error('Unsuccessful PR checks');
+  const missing = workflows.filter((path) => !current.some((run) => run.path === path));
+  const pending = missing.length > 0 || current.some((run) => run.status !== 'completed');
+  if (pending && !timedOut) return false;
+  if (pending || current.some((run) => run.conclusion !== 'success')) {
+    // Diagnostics are read only after a stop. They can never authorize a merge.
+    throw new Error(explain ? await explain(pr, api, current, missing) : 'Unsuccessful PR checks');
+  }
   return true;
 }
 
