@@ -6,7 +6,7 @@ For current setup, use the [installer guide](docs/installation.md), [client cove
 
 The [source snapshot](https://github.com/mrbusysky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. That comparison recorded hashes for the new Antigravity output.
 
-The current inventory below includes `optimize-level` and its two reference guides.
+The current inventory below includes `optimize-level` and its two reference guides. Analyze and Preview work without the [optional UE 5.9 editor plugin](docs/installation.md#optional-level-edits-in-ue-59). Apply and Undo require the plugin in the project and a compatible Unreal MCP connection. A generated client layout alone does not establish live editing support.
 
 | Layout | Skill entries | Explicit only | Eligible for selection | Reference files | Roles |
 | --- | ---: | ---: | ---: | ---: | ---: |

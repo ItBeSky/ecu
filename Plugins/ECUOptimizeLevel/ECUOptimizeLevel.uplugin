@@ -1,0 +1,33 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "ECU Optimize Level",
+	"Description": "Optional confirmed SM19, SM09, SM17, L01 and L03 edits for the UE 5.9 editor. No automatic saves.",
+	"EnabledByDefault": true,
+	"Plugins": [
+		{ "Name": "ToolsetRegistry", "Enabled": true }
+	],
+	"Category": "Editor",
+	"CreatedBy": "ECUOptimizeLevel authors",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "ECUOptimizeEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "ECUOptimizeToolsets",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
+		}
+	]
+}
