@@ -200,7 +200,7 @@ ECU 会比较 Claude Code、Codex 和 Antigravity 配置中的主机、端口和
 | `/ecu:diagnose-packaging-failure <question>` | 仅读取提供的 UAT 和 `COOK` 日志，报告退出码和首个缺失的包，不重新打包。故障原因、是否归档和游戏是否启动都需要各自的证据。 |
 | `/ecu:review-game-features <question>` | 仅根据提供的记录检查可选 Game Feature 插件的依赖关系以及组件的添加与清理情况，不更改项目。 |
 | `/ecu:review-level-switches <question>` | 比较编辑器中的当前值与已保存的值，指出切换、重新加载或新建关卡时可能丢失的未保存更改。不会改变编辑器状态。 |
-| `/ecu:trace-ability <question>` | 根据现有记录排查 GAS 中的技能授予、激活、资源消耗、冷却和客户端预测问题，不激活技能或更改游戏状态。 |
+| `/ecu:trace-ability <question>` | 根据现有记录排查 GAS 中的技能授予、激活、资源消耗、冷却和客户端预测问题，不激活技能或更改游戏状态。也可追踪 GAS 和自定义技能系统中装备与效果的相互作用。 |
 | `/ecu:trace-mass-smart-objects <question>` | 仅根据提供的记录检查 Mass Entity 处理器执行的数据更新、从 Mass 到 Actor 的数据同步以及 Smart Object 槽位的预留情况，不更改项目。 |
 | `/ecu:trace-pcg <question>` | 仅根据你提供的记录，排查 Unreal PCG 图在各个单元格中输出缺失、结果不一致或生成缓慢的问题。不重新生成内容。 |
 | `/ecu:check-generated-layout <question>` | 仅根据你提供的记录，分别检查生成的关卡布局能否复现，以及能否到达所有必需的出口。不重新运行生成器。 |
@@ -220,6 +220,15 @@ ECU 会比较 Claude Code、Codex 和 Antigravity 配置中的主机、端口和
 | `/ecu:fix-bug <what goes wrong>` | 先用失败的测试复现缺陷，再用最小的改动修复并验证。 |
 | `/ecu:refactor <what>` | 在保持行为不变的前提下分步重构，每步都要测试。重命名时使用 CoreRedirects。 |
 | `/ecu:refactor-clean [scope]` | 找出无用代码和遗留文件，列出依据，只删除你批准的内容。 |
+
+### 检查游戏机制
+
+如需只读检查，请向 `/ecu:review` 说明预期规则，提供同一玩家在同一次尝试中的记录，并要求只使用这些记录。如果证据不足，ECU 会指出缺少的内容并停止检查，不会启动 Unreal、运行测试或修改存档。
+
+- [规则之间的相互作用](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu)。用 `/ecu:plan` 确定每个数值由哪个系统管理、变更何时生效，以及玩家在同一个 Tick 内松开按键并取消操作时应如何处理。
+- [操作、移动与战斗](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu)。请 `/ecu:test` 只设计测试方案。如果玩家在商店里断开手柄，选中的商品是否保持不变，操作提示是否切换为键盘按键，确认一次是否只购买一件商品？其他示例包括不同帧率下的跳跃高度、攻击和碰撞时机、换弹中断、蓄力射击，以及不依赖颜色辨认可拾取物品。
+- [技能与装备](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu)。用 `/ecu:trace-ability` 检查卸下武器后，玩家是否仍保留其他来源也授予的同一技能。对比效果叠加、套装加成、状态冲突、连锁触发，以及取消技能后的资源消耗和冷却时间。
+- [进度、物品栏与存档](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu)。玩家有 10 枚金币，花 3 枚金币坐船过河。抵达时应剩 7 枚，继续游戏后仍应有 7 枚。请同时核对抵达地点和余额。检查存档迁移后的任务奖励、提前拾取物品、物品制作与转移、一次升多级和等级上限时，也要对比前后的状态。
 
 ### 用 Unreal 记录排查问题
 

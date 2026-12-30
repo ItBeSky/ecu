@@ -71,6 +71,55 @@ test('review consolidation preserves disputes and limits verdicts to supported f
 });
 
 const references = 'unreal-standards/references/';
+const interactions = (text) => text.split('## Gameplay interactions (ECU)')[1]?.split('\n## ')[0] ?? '';
+
+function checkInteractionRoute(name, instruction) {
+  const guide = references + 'build-and-test.md';
+  const source = interactions(read('skills/' + guide));
+  for (const [client, files, prefix, base] of [
+    ['claude', [], 'skills/', '${CLAUDE_PLUGIN_ROOT}/skills/'],
+    ['codex', codexBuild(root), '.codex-build/skills/', '<ecu>/.codex-build/skills/'],
+    ['antigravity', antigravityFiles(root), 'skills/ecu-', '<ecu>/skills/ecu-'],
+    ['portable', portableFiles(root), 'skills/ecu-', '<skills>/ecu-'],
+  ]) {
+    const output = new Map(files.map(({ path, content }) => [path, content]));
+    const get = (path) => (client === 'claude' ? claudeText(read(prefix + path)) : output.get(prefix + path));
+    const label = client + ' ' + name;
+    const route = get(name + '/SKILL.md').split('\n').find((line) => line.includes('**Gameplay interactions'));
+    assert.ok(route?.includes(base + guide), label);
+    assert.match(route, instruction, label);
+    assert.equal(interactions(get(guide)), source, label);
+  }
+}
+
+test('gameplay interactions identify the owner and commit point for each state change', () => {
+  const guide = interactions(read('skills/' + references + 'build-and-test.md'));
+  assert.match(guide, /each.*state.*owner.*commit/i);
+  assert.match(guide, /request.*predict.*display/i);
+  assert.match(guide, /missing.*competing writers/i);
+  assert.match(guide, /depends on/i);
+  checkInteractionRoute('plan', /owner.*commit.*planner/i);
+});
+
+test('gameplay interactions resolve competing events from project rules and flag unknown ties', () => {
+  const guide = interactions(read('skills/' + references + 'build-and-test.md'));
+  assert.match(guide, /both orders.*same tick/i);
+  assert.match(guide, /cancel.*before.*after.*commit/i);
+  assert.match(guide, /project.*rule.*unresolved.*callback order/i);
+  assert.match(guide, /same tick.*both.*orders.*1 charge.*0 pulses/i);
+  checkInteractionRoute('review', /competing events.*unresolved.*supplied.*stop before/i);
+});
+
+test('gameplay interactions specify repeatable success, failure and interaction evidence', () => {
+  const guide = interactions(read('skills/' + references + 'build-and-test.md'));
+  assert.match(guide, /reset.*each case.*1 charge.*0 pulses/i);
+  assert.match(guide, /success.*release.*10.*0 charges.*1 pulse/i);
+  assert.match(guide, /failure.*cancel.*9.*release.*10.*1 charge.*0 pulses/i);
+  assert.match(guide, /interaction.*cancel.*release.*same tick/i);
+  assert.match(guide, /expected.*observed.*evidence.*unverified/i);
+  checkInteractionRoute('test', /design.*stop before.*discovery.*execution.*requested suite/i);
+});
+
 const visualSection = (text) => text.split('## Multi-frame visual verification')[1]?.split('\n## ')[0] ?? '';
 
 test('multi-frame evidence matches the subject, view and event across rendered sequences', () => {

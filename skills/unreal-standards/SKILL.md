@@ -69,11 +69,11 @@ Read relevant sections together. Reuse loaded rules. Use this index outside stan
 - `${ECU_ROOT}/skills/unreal-standards/references/blueprint-authoring.md` — create one Actor Blueprint or make a single-scope edit to an existing one after preview and approval.
 - `${ECU_ROOT}/skills/unreal-standards/references/enhanced-input.md` — local bindings, respawn and menu focus.
 - `${ECU_ROOT}/skills/unreal-standards/references/gameplay-ui.md` — read-only gameplay widget diagnosis, focus, input routing, duplicate callbacks and stale displays.
-- `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md` — read-only Gameplay Ability System diagnosis, grants, avatar changes, activation, costs and prediction.
+- `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md` — read-only Gameplay Ability System diagnosis, grants, avatar changes, activation, costs and prediction. Also covers equipment, stacking and synergies in custom ability systems.
 - `${ECU_ROOT}/skills/unreal-standards/references/gameplay-animation.md` — diagnose skeletal poses, Animation Blueprints, transitions, montages, slots, layers and notifies from supplied evidence only. Skip editor discovery and live graph exports.
 - `${ECU_ROOT}/skills/unreal-standards/references/materials.md` — trace visible material slots, effective parameters and graph connections. Separate shader statistics from GPU measurements. Use supplied evidence only, without editor calls or new captures.
 - `${ECU_ROOT}/skills/unreal-standards/references/gameplay-tags.md` — only for Gameplay Tag comparisons, including exact and hierarchical matches outside GAS.
-- `${ECU_ROOT}/skills/unreal-standards/references/save-games.md` — local checkpoints, migration and recovery.
+- `${ECU_ROOT}/skills/unreal-standards/references/save-games.md` — local checkpoints, migration, recovery, quest order, crafting, inventory transfers, level rewards and caps.
 - `${ECU_ROOT}/skills/unreal-standards/references/npc-ai.md` — NPC decisions, tasks and navigation.
 - `${ECU_ROOT}/skills/unreal-standards/references/niagara.md` — effect visibility, lifetime and cost.
 - `${ECU_ROOT}/skills/unreal-standards/references/rdg-shaders.md` — C++ render graph passes, compute shader bindings, buffer extraction and GPU readback.

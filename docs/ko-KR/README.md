@@ -200,7 +200,7 @@ ECU는 Claude Code, Codex, Antigravity에 설정된 호스트, 포트, URL 경�
 | `/ecu:diagnose-packaging-failure <question>` | 제공된 UAT 및 `COOK` 로그만 읽고 종료 코드와 처음 누락된 패키지 이름을 보고합니다. 원인, 아카이브 생성, 게임 실행은 각각 별도 근거가 필요합니다. 패키징을 다시 실행하지 않습니다. |
 | `/ecu:review-game-features <question>` | 프로젝트를 변경하지 않고 제공된 기록만으로 선택적 Game Feature 플러그인의 의존성과 컴포넌트 추가 및 제거 과정을 검토합니다. |
 | `/ecu:review-level-switches <question>` | 현재 값과 저장된 값을 비교하고 레벨을 전환하거나 다시 불러오거나 새로 만들 때 잃을 수 있는 미저장 변경 사항을 알려 줍니다. 에디터 상태는 변경하지 않습니다. |
-| `/ecu:trace-ability <question>` | 기존 기록을 바탕으로 GAS의 어빌리티 부여, 활성화, 비용, 쿨다운, 클라이언트 예측 관련 문제를 진단합니다. 어빌리티를 활성화하거나 게임 상태를 변경하지 않습니다. |
+| `/ecu:trace-ability <question>` | 기존 기록을 바탕으로 GAS의 어빌리티 부여, 활성화, 비용, 쿨다운, 클라이언트 예측 관련 문제를 진단합니다. 어빌리티를 활성화하거나 게임 상태를 변경하지 않습니다. GAS와 자체 어빌리티 시스템에서 장비와 효과가 상호 작용하는 방식도 추적합니다. |
 | `/ecu:trace-mass-smart-objects <question>` | 제공된 기록만으로 Mass Entity 프로세서의 데이터 갱신, Mass에서 액터로의 데이터 동기화, Smart Object 슬롯 예약을 점검합니다. 프로젝트는 변경하지 않습니다. |
 | `/ecu:trace-pcg <question>` | 제공된 기록만으로 Unreal PCG 그래프의 셀별 출력 누락, 결과 불일치, 생성 지연을 진단합니다. 콘텐츠를 다시 생성하지 않습니다. |
 | `/ecu:check-generated-layout <question>` | 제공된 기록만으로 생성된 레벨의 배치가 재현되는지와 필수 출구에 도달할 수 있는지를 각각 확인합니다. 생성 과정을 다시 실행하지 않습니다. |
@@ -220,6 +220,15 @@ ECU는 Claude Code, Codex, Antigravity에 설정된 호스트, 포트, URL 경�
 | `/ecu:fix-bug <what goes wrong>` | 실패하는 테스트로 버그를 재현한 뒤 최소한의 수정으로 해결하고 검증합니다. |
 | `/ecu:refactor <what>` | 동작을 유지하면서 작은 단위로 리팩터링하고 매번 테스트합니다. 이름을 변경할 때는 CoreRedirects를 사용합니다. |
 | `/ecu:refactor-clean [scope]` | 쓰이지 않는 코드와 남은 파일을 찾아 근거를 제시하고 승인된 항목만 제거합니다. |
+
+### 게임플레이 검토하기
+
+읽기 전용으로 검토하려면 `/ecu:review`에 예상 규칙과 한 플레이어의 단일 시도에서 나온 기록을 전달하고 해당 기록만 사용하도록 요청하세요. 근거가 부족하면 ECU는 어떤 정보가 필요한지 알리고 중단합니다. Unreal을 열거나 테스트를 실행하거나 저장 데이터를 변경하지 않습니다.
+
+- [규칙 간 상호 작용](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). `/ecu:plan`으로 각 값을 관리하는 시스템, 변경이 적용되는 시점, 같은 틱에 버튼에서 손을 떼고 동작을 취소했을 때의 처리 방식을 정하세요.
+- [조작, 이동, 전투](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). `/ecu:test`에는 테스트 설계만 요청하세요. 상점에서 컨트롤러 연결이 끊기면 선택한 상품이 그대로 유지되고 안내가 키보드 입력으로 바뀌며 한 번 확인했을 때 상품이 하나만 구매되나요? 다른 사례로는 프레임 속도에 따른 점프 높이, 공격 및 충돌 시점, 재장전 중단, 충전 사격, 색상에 의존하지 않고 획득할 수 있는 아이템을 구별하는 방법이 있습니다.
+- [어빌리티와 장비](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). `/ecu:trace-ability`로 무기 장착을 해제해도 다른 출처에서 부여한 동일한 어빌리티가 유지되는지 확인하세요. 효과 중첩, 세트 보너스, 상태 충돌, 연쇄 발동, 취소한 어빌리티의 비용과 쿨다운을 비교하세요.
+- [진행 상황, 인벤토리, 저장 데이터](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). 플레이어가 동전 10개 중 3개를 뱃삯으로 지불합니다. 도착했을 때 7개가 남고 게임을 재개한 뒤에도 7개여야 합니다. 도착 지점과 잔액을 모두 확인하세요. 데이터 이전 후의 퀘스트 보상, 예정보다 이른 아이템 획득, 제작, 아이템 이전, 한 번에 여러 레벨 상승, 레벨 상한도 같은 방식으로 전후 상태를 비교하세요.
 
 ### Unreal 기록으로 문제 진단하기
 

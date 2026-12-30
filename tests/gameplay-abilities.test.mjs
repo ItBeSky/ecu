@@ -1,11 +1,98 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { parseFrontmatter } from '../scripts/lib/targets/text.mjs';
+import { fileURLToPath } from 'node:url';
+import { skillFiles, sourceAgents, sourceSkills } from '../scripts/lib/targets/common.mjs';
+import { claudeText, parseFrontmatter } from '../scripts/lib/targets/text.mjs';
 
 const read = (file) => readFileSync(new URL('../skills/' + file, import.meta.url), 'utf8');
 const guide = (name) => read('unreal-standards/references/' + name + '.md');
 const abilities = () => guide('gameplay-abilities');
+
+const heading = 'Abilities, equipment and synergies (ECU)';
+const shared = (text) => text.split('## ' + heading + '\n')[1]?.split('\n## ')[0] ?? '';
+
+function scenario(title) {
+  const section = shared(abilities()).split('### ' + title + '\n')[1]?.split('\n### ')[0];
+  assert.ok(section, 'Missing ability guidance for ' + title);
+  return section;
+}
+
+function* abilityClients() {
+  yield ['${CLAUDE_PLUGIN_ROOT}/skills/', (path) => claudeText(read(path))];
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const ctx = { skills: sourceSkills(root), agents: sourceAgents(root) };
+  for (const [client, base] of [
+    ['codex', '<ecu>/.codex-build/skills/'],
+    ['antigravity', '<ecu>/skills/ecu-'],
+    ['portable', '<skills>/ecu-'],
+  ]) {
+    const files = new Map(skillFiles(root, client, ctx).map(({ path, content }) => [path, content]));
+    const prefix = base.replace('<ecu>/', '').replace('<skills>/', 'skills/');
+    yield [base, (path) => files.get(prefix + path)];
+  }
+}
+
+test('equipment removal preserves independent grants in GAS and custom ability systems', () => {
+  const text = scenario('Equipment grants');
+  assert.match(text, /item instance.*slot.*source.*grant/i);
+  assert.match(text, /equip.*unequip.*re-equip/i);
+  assert.match(text, /only.*contribution.*independent/i);
+  assert.match(text, /pending.*removal.*active/i);
+  const ref = 'unreal-standards/references/gameplay-abilities.md';
+  for (const [base, get] of abilityClients()) {
+    assert.equal(shared(get(ref)), shared(abilities()), base);
+    for (const name of ['trace-ability', 'plan', 'review', 'test']) {
+      const entry = get(name + '/SKILL.md').split('\nFilter:')[0];
+      const route = entry.split('\n').find((line) => line.includes(heading));
+      assert.ok(route?.includes(base + ref), base + name);
+      if (name !== 'plan') assert.match(route, /supplied.*only.*stop before.*discovery/i);
+    }
+    const trace = get('trace-ability/SKILL.md');
+    assert.match(trace, /description:.*equipment.*custom/i, base);
+    assert.match(shared(get(ref)), /custom.*project.*identifiers.*skip.*GAS/i, base);
+  }
+});
+
+test('buff and debuff stacking distinguishes refresh, caps and source expiry', () => {
+  const text = scenario('Buff and debuff stacking');
+  assert.match(text, /same source.*second source.*target/i);
+  assert.match(text, /cap.*overflow.*refresh/i);
+  assert.match(text, /expire.*remaining.*magnitude/i);
+  assert.match(text, /count alone cannot/i);
+});
+
+test('set bonuses cross the eligibility threshold in both directions without duplicate grants', () => {
+  const text = scenario('Set bonuses');
+  assert.match(text, /eligible.*duplicate.*slot/i);
+  assert.match(text, /1 → 2 → 3 → 2 → 1/);
+  assert.match(text, /0 → 1 → 1 → 1 → 0/);
+  assert.match(text, /independent.*bonus/i);
+});
+
+test('status conflicts distinguish rejection, suppression and removal in both orders', () => {
+  const text = scenario('Status interactions');
+  assert.match(text, /alone.*both orders.*tie/i);
+  assert.match(text, /reject.*suppress.*remov/i);
+  assert.match(text, /ends.*resum/i);
+  assert.match(text, /unknown|unresolved/i);
+});
+
+test('effect chains require causal links and a bounded stopping condition', () => {
+  const text = scenario('Effect chains');
+  assert.match(text, /root event.*parent.*source.*target/i);
+  assert.match(text, /A → B → A.*guard/i);
+  assert.match(text, /bound.*stop/i);
+  assert.match(text, /truncated.*cannot.*infinite/i);
+});
+
+test('ability cancellation separates payment, refund and cooldown before and after commit', () => {
+  const text = scenario('Costs and cooldowns');
+  assert.match(text, /success.*reject.*cancel.*before.*after.*commit/i);
+  assert.match(text, /debit.*refund.*balance/i);
+  assert.match(text, /cooldown.*start.*expir.*eligib/i);
+  assert.match(text, /predict.*authoritative.*unverified/i);
+});
 
 test('trace-ability uses the shared read-only guide for supplied records and scopes tag reads', () => {
   const { data, body } = parseFrontmatter(read('trace-ability/SKILL.md'));

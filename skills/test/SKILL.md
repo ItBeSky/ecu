@@ -9,6 +9,14 @@ For flicker, jitter, intermittent visibility or camera transitions, use **Multi-
 
 For CQTest design or review alone, read **CQTest fixtures** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md` for the Editor build gate, per-method lifecycle and evidence report. Stop before discovery or execution. Even in an outline, report build, discovery, execution and packaged dependency exclusion separately. Mark each missing result unverified.
 
+For interacting gameplay rules, use **Gameplay interactions (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. For test design or evidence review alone, use only supplied records and stop before filter selection, discovery or execution. For an authorized run, keep the requested suite unchanged.
+
+For device handoff, movement across frame rates, attack timing, reloads, charged fire or pickup readability, use **Player controls, movement and combat (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. For test design or evidence review alone, use supplied records only and stop before filter selection, discovery or execution. Keep the requested suite unchanged.
+
+For equipment grants, stacking, set bonuses, statuses, effect chains or cancellation costs, use **Abilities, equipment and synergies (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md`. For test design or evidence review alone, use supplied records only and stop before filter selection, discovery or execution. Keep the requested suite unchanged.
+
+For save migration, interrupted transactions, quest order, crafting, item transfers or level rewards and caps, use **Progression, inventory and persistence (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. For test design or evidence review alone, use supplied records only and stop before filter selection, discovery or execution. Keep the requested suite unchanged.
+
 Filter: `$ARGUMENTS`. If it's empty, use the plugin's name, from the plugin you're working on or the only plugin under `Plugins/`.
 
 Map affected consumers to known checks. Preserve the requested suite. Report gaps without guessing filters. Reuse only complete, successful evidence from this task when inputs, scope and editor state match. Never reuse a pass with changed binaries, a partial suite or an explicit request for a fresh run.

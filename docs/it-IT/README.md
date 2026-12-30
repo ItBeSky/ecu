@@ -200,7 +200,7 @@ Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al
 | `/ecu:diagnose-packaging-failure <question>` | Legge solo i log UAT e `COOK` forniti e indica il codice di uscita e il primo pacchetto mancante senza ripetere il packaging. Servono prove distinte per la causa, la creazione dell’archivio e l’avvio del gioco. |
 | `/ecu:review-game-features <question>` | Verifica le dipendenze dei plugin Game Feature opzionali e l’aggiunta e la rimozione dei componenti degli attori usando solo i dati forniti, senza modificare il progetto. |
 | `/ecu:review-level-switches <question>` | Confronta i valori correnti con quelli salvati e indica quali modifiche non salvate si rischia di perdere cambiando livello, ricaricandolo o creandone uno nuovo. Lascia invariato lo stato dell’editor. |
-| `/ecu:trace-ability <question>` | Esamina i log esistenti per individuare problemi di assegnazione e attivazione delle abilità, costi, tempi di recupero e predizione lato client nel GAS, senza attivare abilità né modificare lo stato del gioco. |
+| `/ecu:trace-ability <question>` | Esamina i log esistenti per individuare problemi di assegnazione e attivazione delle abilità, costi, tempi di recupero e predizione lato client nel GAS, senza attivare abilità né modificare lo stato del gioco. Ricostruisce anche le interazioni tra equipaggiamento ed effetti nel GAS e nei sistemi di abilità personalizzati. |
 | `/ecu:trace-mass-smart-objects <question>` | Esamina gli aggiornamenti eseguiti dai processori di Mass Entity, la sincronizzazione da Mass agli attori e la prenotazione degli slot degli Smart Object usando solo i dati forniti, senza modificare il progetto. |
 | `/ecu:trace-pcg <question>` | Usa solo i dati forniti per capire perché il grafo PCG di Unreal Engine non produce risultati in alcune celle, restituisce risultati incoerenti o impiega troppo tempo. Non rigenera i contenuti. |
 | `/ecu:check-generated-layout <question>` | Verifica separatamente se la generazione del livello è riproducibile e se tutte le uscite obbligatorie sono raggiungibili. Usa solo i dati forniti e non ripete la generazione. |
@@ -220,6 +220,15 @@ Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al
 | `/ecu:fix-bug <what goes wrong>` | Riproduce il bug con un test che fallisce, applica la correzione minima e verifica il risultato. |
 | `/ecu:refactor <what>` | Riorganizza il codice preservandone il comportamento, con test a ogni passaggio e CoreRedirects in caso di rinomina. |
 | `/ecu:refactor-clean [scope]` | Individua codice inutilizzato e file obsoleti, documenta i riscontri e rimuove solo ciò che approvi. |
+
+### Verificare le meccaniche di gioco
+
+Per un’analisi in sola lettura, indica a `/ecu:review` la regola prevista e fornisci i dati di un singolo tentativo dello stesso giocatore. Chiedi di usare solo quei dati. Se mancano informazioni, ECU segnala quali e si ferma senza avviare Unreal, eseguire test o modificare i salvataggi.
+
+- [Interazioni tra regole](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). Usa `/ecu:plan` per individuare quale sistema gestisce ogni valore, quando ha effetto una modifica e cosa deve succedere se il giocatore rilascia il pulsante e annulla l’azione nello stesso tick.
+- [Comandi, movimento e combattimento](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). Chiedi a `/ecu:test` solo di progettare il test. Se il controller si disconnette in un negozio, la selezione rimane invariata, i suggerimenti mostrano i tasti della tastiera e una singola conferma acquista un solo articolo? Altri casi riguardano l’altezza del salto a diverse frequenze dei fotogrammi, i tempi di attacco e le collisioni, le ricariche interrotte, i colpi caricati e il riconoscimento degli oggetti da raccogliere senza affidarsi al colore.
+- [Abilità ed equipaggiamento](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Con `/ecu:trace-ability` verifica se, quando si rimuove un’arma, il giocatore conserva un’abilità conferita anche da un’altra fonte. Confronta il cumulo degli effetti, i bonus dei set, gli stati incompatibili, le attivazioni a catena e il costo e il tempo di recupero di un’abilità annullata.
+- [Progressione, inventario e salvataggi](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). Un giocatore ha 10 monete e ne paga 3 per una traversata. Deve averne 7 all’arrivo e ancora 7 alla ripresa della partita. Controlla sia la destinazione sia il saldo. Confronta il prima e il dopo anche per le ricompense delle missioni dopo una migrazione, gli oggetti raccolti in anticipo, la creazione di oggetti, i trasferimenti, i passaggi di più livelli e i limiti di livello.
 
 ### Usare i dati registrati in Unreal
 

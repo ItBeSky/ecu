@@ -200,7 +200,7 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 | `/ecu:diagnose-packaging-failure <question>` | Yalnızca sağlanan UAT ve `COOK` günlüklerini okur. Paketlemeyi tekrarlamadan çıkış kodunu ve ilk eksik paketi bildirir. Neden, arşiv oluşturma ve oyunun başlatılması için ayrı kanıt gerekir. |
 | `/ecu:review-game-features <question>` | Projeyi değiştirmeden yalnızca sağlanan kayıtlara dayanarak isteğe bağlı Game Feature eklentilerinin bağımlılıklarını ve bileşenlerin aktörlere eklenip aktörlerden kaldırılmasını inceler. |
 | `/ecu:review-level-switches <question>` | Mevcut değerleri kayıtlı değerlerle karşılaştırır. Başka bir seviyeye geçerken, seviyeyi yeniden yüklerken veya yeni bir seviye oluştururken hangi kaydedilmemiş değişikliklerin kaybolabileceğini belirtir. Editörün durumunu değiştirmez. |
-| `/ecu:trace-ability <question>` | Mevcut kayıtlardan GAS’ta yeteneklerin nasıl verildiğini ve etkinleştirildiğini, maliyetleri, bekleme sürelerini ve istemci tarafındaki tahminleri inceler. Yetenekleri etkinleştirmez veya oyun durumunu değiştirmez. |
+| `/ecu:trace-ability <question>` | Mevcut kayıtlardan GAS’ta yeteneklerin nasıl verildiğini ve etkinleştirildiğini, maliyetleri, bekleme sürelerini ve istemci tarafındaki tahminleri inceler. Yetenekleri etkinleştirmez veya oyun durumunu değiştirmez. GAS’ta ve özel yetenek sistemlerinde ekipman ile etkiler arasındaki etkileşimleri de izler. |
 | `/ecu:trace-mass-smart-objects <question>` | Yalnızca sağlanan kayıtları kullanarak Mass Entity işlemcilerinin yaptığı güncellemeleri, Mass’ten aktörlere veri eşitlemeyi ve Smart Object yuvalarının ayrılmasını inceler. Projeyi değiştirmez. |
 | `/ecu:trace-pcg <question>` | Yalnızca sağlanan kayıtları kullanarak Unreal PCG grafiğinin hücrelerde neden eksik, tutarsız veya geç çıktı ürettiğini inceler. İçeriği yeniden üretmez. |
 | `/ecu:check-generated-layout <question>` | Yalnızca sağlanan kayıtlardan aynı seviye düzeninin tekrar üretilebilirliğini ve gerekli çıkışlara erişilip erişilemediğini ayrı ayrı inceler. Üreticiyi yeniden çalıştırmaz. |
@@ -220,6 +220,15 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 | `/ecu:fix-bug <what goes wrong>` | Hatayı bir testle yeniden üretir ve düzeltmeyi doğrular |
 | `/ecu:refactor <what>` | Davranışı koruyarak kodu yeniden düzenler |
 | `/ecu:refactor-clean [scope]` | Yalnızca kullanılmadığı doğrulanan kodu onayınızla kaldırır |
+
+### Oynanışı gözden geçirme
+
+Salt okunur inceleme için `/ecu:review` komutuna beklenen kuralı ve aynı oyuncunun tek bir denemesine ait kayıtları verin. Yalnızca bu kayıtları kullanmasını isteyin. Kanıt yetersizse ECU neyin eksik olduğunu belirtir ve Unreal’ı açmadan, test çalıştırmadan veya kayıtlı oyunları değiştirmeden durur.
+
+- [Kuralların etkileşimi](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). Her değeri hangi sistemin yönettiğini, değişikliğin ne zaman geçerli olacağını ve oyuncu aynı oyun adımında düğmeyi bırakıp eylemi iptal ederse ne olması gerektiğini `/ecu:plan` ile belirleyin.
+- [Kontroller, hareket ve savaş](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). `/ecu:test` komutundan yalnızca test tasarımı isteyin. Mağazada oyun kumandasının bağlantısı kesilirse seçili ürün aynı kalıyor mu, ipuçları klavye tuşlarını gösteriyor mu ve tek onayla yalnızca bir ürün satın alınıyor mu? Diğer örnekler farklı kare hızlarında zıplama yüksekliğini, saldırı ve çarpışma zamanlamasını, yarıda kalan şarjör değişimini, şarjlı atışları ve toplanabilir nesneleri renge bağlı kalmadan ayırt etmeyi kapsar.
+- [Yetenekler ve ekipman](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Oyuncunun bir silahı çıkardığında başka bir kaynaktan da aldığı yeteneği koruyup korumadığını `/ecu:trace-ability` ile kontrol edin. Etkilerin birikmesini, set bonuslarını, çakışan durumları, zincirleme tetiklemeleri ve iptal edilen yeteneğin maliyeti ile bekleme süresini karşılaştırın.
+- [İlerleme, envanter ve oyun kayıtları](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). Oyuncunun 10 altını var ve karşı kıyıya geçmek için 3 altın ödüyor. Vardığında 7 altını kalmalı, oyuna devam ettiğinde de hâlâ 7 altını olmalı. Hem varış noktasını hem de bakiyeyi kontrol edin. Kayıt aktarımından sonraki görev ödülleri, erken toplanan eşyalar, üretim, eşya aktarımı, aynı anda birden fazla seviye atlama ve seviye sınırları için de önceki ve sonraki durumu karşılaştırın.
 
 ### Unreal kayıtlarını kullanma
 

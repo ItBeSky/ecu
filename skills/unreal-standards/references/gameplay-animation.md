@@ -6,6 +6,8 @@ Never request a live graph export or call `AnimBlueprintDslToolset.Read` or `Sch
 
 For visible jitter or a pose popping during a transition, apply [multi-frame visual verification](build-and-test.md#multi-frame-visual-verification) to supplied frames only. Align the visible movement with the recorded pose interval before attributing it to animation.
 
+For [attack timing](build-and-test.md#attack-timing), match the visible pose to the recorded hit window using supplied evidence only.
+
 Do not load assets or dependencies. Do not use Python, the console, shell commands, another tool or a different workflow to fetch missing evidence. Do not ask the user to generate a new export. If a fact is missing, explain what the supplied records establish, ask for the smallest existing record that would resolve it (such as an export or screenshot) and stop.
 
 Keep diagnosis read-only. Never start recording, force playback, send input, change a debug target, scrub a preview, add a Pose Watch, rewire, compile or save. Leave play sessions, trace settings, assets and plugins untouched. Decline shortcuts and answer the diagnostic part. Do not propose edits, retargeting or a new capture to fill a gap.
