@@ -75,6 +75,48 @@ export async function request(route, data, method = 'POST', token = process.env.
 export const releaseBots = Object.freeze(['github-actions[bot]', 'mrbusysky-ecu-sync[bot]']);
 export const isReleaseBot = (login) => releaseBots.includes(login);
 
+export function requireBotPull(pr, head, base) {
+  if (
+    pr.base?.repo?.full_name !== REPO ||
+    pr.base.ref !== base ||
+    pr.head?.repo?.full_name !== REPO ||
+    pr.head.ref !== head ||
+    !isReleaseBot(pr.user?.login) ||
+    !shaPattern.test(pr.head.sha) ||
+    !shaPattern.test(pr.base.sha)
+  )
+    throw new Error('Expected an ECU release bot PR from ' + head + ' into ' + base);
+}
+
+function matchesPaths(files, next) {
+  const paths = releasePaths(next);
+  return (
+    files?.length === paths.size &&
+    files.every((f) => ['added', 'modified'].includes(f.status) && paths.delete(f.filename))
+  );
+}
+
+export async function verifyMetadata(pr, main, api) {
+  requireBotPull(pr, 'automation/ecu-release', 'dev');
+  const commit = await api('commits/' + pr.head.sha);
+  const source = pr.base.sha;
+  const next = /^chore: release ECU (\S+)$/.exec(pr.title)?.[1];
+  const { title, marker } = promotionDetails(next, source, main);
+  if (
+    commit.sha !== pr.head.sha ||
+    commit.author?.login !== 'github-actions[bot]' ||
+    commit.commit?.verification?.verified !== true ||
+    !shaPattern.test(commit.commit.tree?.sha) ||
+    commit.parents?.length !== 1 ||
+    commit.parents[0].sha !== source ||
+    commit.commit.message !== title ||
+    !pr.body?.includes(marker) ||
+    !matchesPaths(commit.files, next)
+  )
+    throw new Error('Expected one verified release commit with the planned metadata and PR marker');
+  return { next, source, metadata: commit.sha, tree: commit.commit.tree.sha };
+}
+
 export async function ensureCurrent(api, dev, main) {
   if ((await api('branches/dev')).commit.sha !== dev || (await api('branches/main')).commit.sha !== main)
     throw new Error('Branches changed. Re-run planning on the latest dev after syncing main.');
@@ -213,7 +255,7 @@ export async function submitDraft(root, env, git, main, { next, head: dev }, ope
     !/^\d+$/.test(env.GITHUB_RUN_ID)
   )
     throw new Error('Expected a GitHub Actions promotion');
-  const pr = await promote({
+  return promote({
     api: github,
     write: request,
     git,
@@ -225,9 +267,4 @@ export async function submitDraft(root, env, git, main, { next, head: dev }, ope
     temp: 'automation/prepare-' + env.GITHUB_RUN_ID + '-' + env.GITHUB_RUN_ATTEMPT,
     open,
   });
-  fs.appendFileSync(
-    env.GITHUB_STEP_SUMMARY,
-    '[Release PR #' + pr.number + '](https://github.com/' + REPO + '/pull/' + pr.number + ') into dev.\n',
-  );
-  return pr;
 }

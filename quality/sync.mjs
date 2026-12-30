@@ -2,7 +2,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { REPO } from '../cli/version.mjs';
 import { github, mergedPull, requireCI } from '../release/gates.mjs';
-import { ensureCurrent } from '../release/promotion.mjs';
+import { ensureCurrent, verifyMetadata } from '../release/promotion.mjs';
 import { testedMerge } from './evidence.mjs';
 
 const sha = /^[0-9a-f]{40}$/;
@@ -35,7 +35,7 @@ export async function reuseMain(pr, merge, api = github, { identicalBranches = f
   if (tested.sha !== head.sha || !sha.test(tested.tree?.sha) || !matchesMerge(candidate, merge, pr, tree))
     return false;
   if (tree !== tested.tree.sha) {
-    if (identicalBranches || !(await fullDevChecks(base.sha, tree, api))) return false;
+    if (identicalBranches || (await devEvidence(base.sha, tree, api))?.run.full !== true) return false;
   } else if (identicalBranches) {
     const dev = await api('git/commits/' + base.sha);
     if (!matchesTree(dev, base.sha, tested.tree.sha)) return false;
@@ -54,15 +54,38 @@ async function priorChecks(commit, pr, api) {
   return run;
 }
 
-async function fullDevChecks(dev, tree, api) {
-  const commit = await api('git/commits/' + dev);
-  if (!matchesTree(commit, dev, tree)) return false;
+async function devEvidence(dev, tree, api, knownCommit) {
+  const commit = knownCommit ?? (await api('git/commits/' + dev));
+  if (!matchesTree(commit, dev, tree)) return null;
   const source = await mergedPull(dev, 'dev', api);
-  return source.head.ref !== 'main' && (await priorChecks(commit, source, api))?.full === true;
+  if (source.head.ref === 'main') return null;
+  const run = await priorChecks(commit, source, api);
+  return run && { source, run };
+}
+
+export async function fullSourceChecks(dev, api, expectedTree) {
+  const commit = await api('git/commits/' + dev);
+  const evidence = await devEvidence(dev, expectedTree ?? commit.tree?.sha, api, commit);
+  return evidence?.run.full === true && evidence.run.archive === true;
+}
+
+// A targeted run is never full evidence for another metadata PR or a return
+// sync. Revalidate its signature and its original, fully tested parent.
+async function verifiedSource(pr, main, tree, api) {
+  try {
+    const signed = await verifyMetadata(pr, main, api);
+    if (signed.tree !== tree) return false;
+    return await fullSourceChecks(signed.source, api);
+  } catch {
+    return false;
+  }
 }
 
 async function testedDev(dev, main, tree, api) {
-  if (!(await fullDevChecks(dev, tree, api))) return false;
+  const evidence = await devEvidence(dev, tree, api);
+  if (!evidence) return false;
+  const { source, run } = evidence;
+  if (!run.full && !(run.metadata && (await verifiedSource(source, main, tree, api)))) return false;
   const comparison = await api('compare/' + main + '...' + dev);
   return comparison.status === 'ahead' && comparison.merge_base_commit?.sha === main;
 }

@@ -23,6 +23,7 @@ jobs:
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
         ((github.head_ref == 'main' && github.base_ref == 'dev') ||
+         (github.head_ref == 'automation/ecu-release' && github.base_ref == 'dev') ||
          (github.head_ref == 'dev' && github.base_ref == 'main'))))
     runs-on: ubuntu-latest
     permissions:
@@ -31,17 +32,35 @@ jobs:
       pull-requests: read
     outputs:
       reuse: ${{ steps.verify.outcome == 'success' && steps.verify.outputs.reuse == 'true' }}
+      metadata: ${{ steps.metadata.outcome == 'success' && steps.metadata.outputs.metadata == 'true' }}
     steps:
       # Only run the verifier from the protected main revision.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.base_ref == 'main' && github.event.pull_request.base.sha || github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.head_ref == 'automation/ecu-release' && 'refs/heads/main' || github.base_ref == 'main' && github.event.pull_request.base.sha || github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
         continue-on-error: true
         id: checkout
+      # Inspect the candidate as data. Never run its scripts in the verifier.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: candidate
+        if: steps.checkout.outcome == 'success' && github.head_ref == 'automation/ecu-release'
+        continue-on-error: true
+        with:
+          ref: ${{ github.sha }}
+          path: release-candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release metadata ${{ github.ref }} at ${{ github.sha }}
+        id: metadata
+        if: steps.candidate.outcome == 'success' && hashFiles('quality/metadata.mjs') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node quality/metadata.mjs
       - name: Verify the tested tree and merge parents
         id: verify
-        if: steps.checkout.outcome == 'success'
+        if: steps.checkout.outcome == 'success' && github.head_ref != 'automation/ecu-release'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,7 +80,7 @@ jobs:
     with:
       # Release jobs consume only the archive built and exercised on this main push.
       reuse: ${{ github.event_name == 'pull_request' && needs.sync.outputs.reuse == 'true' }}
-      macos-tests: ${{ needs.sync.outputs.reuse != 'true' }}
+      macos-tests: ${{ needs.sync.outputs.reuse != 'true' && needs.sync.outputs.metadata != 'true' }}
   test:
     needs: sync
     if: >-
@@ -77,8 +96,8 @@ jobs:
         node: [22, 24]
     steps:
       - name: Reuse ${{ github.ref }} at ${{ github.sha }}
-        if: needs.sync.outputs.reuse == 'true'
-        run: echo "Reusing verified CI for the identical tree."
+        if: needs.sync.outputs.reuse == 'true' || needs.sync.outputs.metadata == 'true'
+        run: echo "Reusing verified platform tests."
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.sync.outputs.reuse != 'true'
         with:
@@ -96,7 +115,7 @@ jobs:
           node release/metadata.mjs
       # The run's head_sha identifies the PR branch, not the merge that checkout tested.
       - name: Test ${{ github.ref }} at ${{ github.sha }}
-        if: needs.sync.outputs.reuse != 'true'
+        if: needs.sync.outputs.reuse != 'true' && needs.sync.outputs.metadata != 'true'
         run: node --test
       - name: Check client discovery files and the local Codex build
         if: needs.sync.outputs.reuse != 'true' && matrix.os == 'ubuntu-latest' && matrix.node == 24
@@ -123,10 +142,10 @@ jobs:
         node: [22, 24]
     steps:
       - name: Reuse ${{ github.ref }} at ${{ github.sha }}
-        if: needs.sync.outputs.reuse == 'true'
+        if: needs.sync.outputs.reuse == 'true' || needs.sync.outputs.metadata == 'true'
         run: test "${{ needs.distribution.result }}" = success
       - name: Test ${{ github.ref }} at ${{ github.sha }}
-        if: needs.sync.outputs.reuse != 'true'
+        if: needs.sync.outputs.reuse != 'true' && needs.sync.outputs.metadata != 'true'
         env:
           TESTED_SHA: ${{ needs.distribution.outputs[format('node{0}', matrix.node)] }}
         run: test "$TESTED_SHA" = "$GITHUB_SHA"
