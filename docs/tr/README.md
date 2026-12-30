@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Sponsorluk desteğiyle gerçek Unreal Engine projelerinde uyumluluk testleri yapıyoruz. Örnek bir proje paylaşmak veya testlere yardımcı olmak için Discord üzerinden platformunuzu, motor sürümünüzü ve istemcinizi belirtin.
 
-[ECU’yu destekleyin](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU’yu destekleyin](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Desteklenen istemciler](#clients) · [Kurulum ve güncellemeler](#installation) · [Editör ve Unreal MCP](#mcp) · [İlk eklentiniz](#first-plugin) · [İş akışları](#workflows) · [Proje veya eklenti derleme](#build) · [Ajanlar ve Unreal Engine kuralları](#agents) · [Kancalar ve güvenlik](#hooks) · [Ayarlar ve araçlar](#settings) · [Sorun giderme](#troubleshooting) · [Sık sorulan sorular](#faq) · [Katkı ve destek](#contribute)
 

@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 赞助经费用于在实际的 Unreal 项目中测试兼容性。如果你想提供示例项目或参与测试，请在 Discord 上告诉我们你使用的平台、引擎版本和客户端。
 
-[赞助 ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[赞助 ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [支持的客户端](#clients) · [安装与更新](#installation) · [编辑器与 Unreal MCP](#mcp) · [创建第一个插件](#first-plugin) · [工作流](#workflows) · [构建项目或插件](#build) · [智能体与 Unreal 开发规范](#agents) · [钩子与安全](#hooks) · [设置与工具](#settings) · [故障排查](#troubleshooting) · [常见问题](#faq) · [参与贡献与获取帮助](#contribute)
 

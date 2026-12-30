@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 후원금은 실제 Unreal 프로젝트에서 호환성을 테스트하는 데 쓰입니다. 샘플 프로젝트를 공유하거나 테스트에 참여하려면 사용 중인 플랫폼, 엔진 버전, 클라이언트를 Discord에서 알려 주세요.
 
-[ECU 후원하기](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU 후원하기](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [지원하는 클라이언트](#clients) · [설치 및 업데이트](#installation) · [에디터와 Unreal MCP](#mcp) · [첫 번째 플러그인 만들기](#first-plugin) · [워크플로](#workflows) · [프로젝트 또는 플러그인 빌드](#build) · [에이전트와 Unreal 개발 규칙](#agents) · [훅과 안전 수칙](#hooks) · [설정 및 도구](#settings) · [문제 해결](#troubleshooting) · [자주 묻는 질문](#faq) · [기여 및 지원](#contribute)
 

@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 تموّل الرعاية اختبارات التوافق على مشاريع Unreal فعلية. إذا أردت مشاركة مشروع نموذجي أو المساعدة في الاختبار، فأخبرنا عبر Discord بالمنصة وإصدار المحرك والعميل الذي تستخدمه.
 
-[دعم ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[دعم ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [العملاء المدعومون](#clients) · [التثبيت والتحديث](#installation) · [المحرر وUnreal MCP](#mcp) · [إضافتك الأولى](#first-plugin) · [مسارات العمل](#workflows) · [بناء مشروع أو إضافة](#build) · [الوكلاء وقواعد Unreal](#agents) · [الخطافات وإجراءات الأمان](#hooks) · [الإعدادات والأدوات](#settings) · [استكشاف الأخطاء وإصلاحها](#troubleshooting) · [الأسئلة الشائعة](#faq) · [المساهمة والدعم](#contribute)
 

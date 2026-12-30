@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Спонсорская поддержка помогает проверять совместимость ECU на реальных проектах Unreal Engine. Чтобы поделиться примером проекта или помочь с тестированием, укажите в Discord свою платформу, версию движка и клиент.
 
-[Поддержать ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Поддержать ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Поддерживаемые клиенты](#clients) · [Установка и обновления](#installation) · [Редактор и Unreal MCP](#mcp) · [Первый плагин](#first-plugin) · [Рабочие процессы](#workflows) · [Сборка проекта или плагина](#build) · [Агенты и соглашения Unreal Engine](#agents) · [Хуки и безопасность](#hooks) · [Настройки и инструменты](#settings) · [Устранение неполадок](#troubleshooting) · [Частые вопросы](#faq) · [Участие в проекте и поддержка](#contribute)
 

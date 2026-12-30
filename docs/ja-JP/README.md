@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 ご支援は、実際の Unreal プロジェクトでの互換性テストに役立てています。サンプルプロジェクトの提供やテストにご協力いただける方は、ご使用のプラットフォーム、エンジンのバージョン、クライアントを Discord でお知らせください。
 
-[ECU を支援する](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU を支援する](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [対応クライアント](#clients) · [インストールと更新](#installation) · [エディタと Unreal MCP](#mcp) · [初めてのプラグイン作成](#first-plugin) · [ワークフロー](#workflows) · [プロジェクトまたはプラグインのビルド](#build) · [エージェントと Unreal の開発規約](#agents) · [フックと安全対策](#hooks) · [設定とツール](#settings) · [トラブルシューティング](#troubleshooting) · [よくある質問](#faq) · [コントリビューションとサポート](#contribute)
 

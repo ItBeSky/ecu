@@ -9,6 +9,11 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed the README banner to highlight C++ plugins, Blueprint tracing and profiling.
+- The Sponsor menu and documentation now list only Buy Me a Coffee. The Code of Conduct directs reports to GitHub.
+
 ## [0.12.0] - 2026-12-30
 
 ### Added

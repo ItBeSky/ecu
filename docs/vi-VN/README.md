@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Nguồn tài trợ giúp chúng tôi thử nghiệm khả năng tương thích trên các dự án Unreal thực tế. Nếu muốn chia sẻ dự án mẫu hoặc tham gia thử nghiệm, hãy cho chúng tôi biết nền tảng, phiên bản Unreal và ứng dụng bạn dùng trên Discord.
 
-[Ủng hộ ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Ủng hộ ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Ứng dụng được hỗ trợ](#clients) · [Cài đặt và cập nhật](#installation) · [Trình biên tập và Unreal MCP](#mcp) · [Plugin đầu tiên](#first-plugin) · [Quy trình làm việc](#workflows) · [Biên dịch dự án hoặc plugin](#build) · [Tác nhân và quy ước Unreal](#agents) · [Hook và an toàn](#hooks) · [Thiết lập và công cụ](#settings) · [Khắc phục sự cố](#troubleshooting) · [Câu hỏi thường gặp](#faq) · [Đóng góp và hỗ trợ](#contribute)
 

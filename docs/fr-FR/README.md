@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Les dons financent les tests de compatibilité sur des projets Unreal réels. Pour proposer un projet d’exemple ou participer aux tests, indiquez sur Discord votre plateforme, la version du moteur et le client utilisé.
 
-[Soutenir ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Soutenir ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Clients compatibles](#clients) · [Installation et mises à jour](#installation) · [Éditeur et Unreal MCP](#mcp) · [Votre premier plugin](#first-plugin) · [Flux de travail](#workflows) · [Compiler un projet ou un plugin](#build) · [Agents et conventions d’Unreal](#agents) · [Hooks et sécurité](#hooks) · [Paramètres et outils](#settings) · [Dépannage](#troubleshooting) · [Questions fréquentes](#faq) · [Contributions et assistance](#contribute)
 
