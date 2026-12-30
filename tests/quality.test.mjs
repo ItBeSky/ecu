@@ -14,6 +14,7 @@ import { checkoutFiles } from '../scripts/lib/targets/checkout.mjs';
 import { REPO } from '../cli/version.mjs';
 import { reuseChecks, reuseMain } from '../quality/sync.mjs';
 import { metadataFixture } from './fixtures/release-metadata.mjs';
+import { reopenedFixture } from './fixtures/reopened-ci.mjs';
 import { verifyReleaseMetadata } from '../quality/metadata.mjs';
 import { validateGate } from '../release/gates.mjs';
 import { testedArchive } from '../release/automatic.mjs';
@@ -391,6 +392,56 @@ test('release requests require the exact tested PR tree even after branch deleti
   await assert.rejects(check(), /tested merge/);
   prior.jobs[2].conclusion = 'failure';
   await assert.rejects(check(), /platform CI/);
+});
+
+test('reopened CI recovery accepts the newer full run in either API order', async () => {
+  const { prior, api, check } = reopenedFixture(promotionFixture());
+  await verifyDevChecks(prior.pr, api, () => prior.actual.tree.sha);
+  prior.runs.reverse();
+  assert.equal(await check(), true);
+  assert.equal(await check(true), true);
+});
+
+test('reopened CI safety rejects failed, pending, incomplete or ambiguous history', async () => {
+  const { check, ci, feedback, cancelled, original, history, reopen } = reopenedFixture(promotionFixture());
+  for (const [record, key, value] of [
+    [cancelled, 'conclusion', 'failure'],
+    [cancelled, 'conclusion', 'success'],
+    [cancelled, 'status', 'in_progress'],
+    [cancelled, 'updated_at', ci.created_at],
+    [cancelled, 'run_number', ci.run_number + 1],
+    [cancelled, 'id', ci.id],
+    [cancelled, 'workflow_id', 99],
+    [ci, 'status', 'queued'],
+    [ci, 'created_at', cancelled.created_at],
+    [feedback, 'created_at', original.created_at],
+    [original, 'conclusion', 'cancelled'],
+    [reopen, 'event', 'closed'],
+    [history, 'total_count', history.total_count + 1],
+  ]) {
+    const before = record[key];
+    record[key] = value;
+    assert.equal(await check(), false, key);
+    record[key] = before;
+  }
+});
+
+test('reopened CI integrity requires platform, archive, tree and parent evidence', async () => {
+  const { check, job, prior } = reopenedFixture(promotionFixture());
+  for (const [record, key, value] of [
+    [job('Tests (windows-latest, Node 24)'), 'conclusion', 'failure'],
+    [job('distribution / lifecycle (macos-latest)'), 'steps', []],
+    [job('distribution / lifecycle (ubuntu-latest)'), 'steps', []],
+    [job('distribution / pack'), 'steps', []],
+    [job('quality / quality'), 'conclusion', 'skipped'],
+    [prior.tested, 'tree', { sha: '9'.repeat(40) }],
+    [prior.tested, 'parents', [...prior.tested.parents].reverse()],
+  ]) {
+    const before = record[key];
+    record[key] = value;
+    assert.equal(await check(), false, key);
+    record[key] = before;
+  }
 });
 
 test('an unchanged promotion reuses full dev PR checks and revalidates them after merge', async () => {
