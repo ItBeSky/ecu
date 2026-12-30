@@ -199,7 +199,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-gameplay-ui <question>` | 追查 UMG、Slate 和 CommonUI 中的焦點、輸入傳遞路徑、回呼重複執行及數值顯示錯誤等問題，不變更遊戲或編輯器的狀態。 |
 | `/ecu:fab <question>` | 搜尋 Fab 商品、賣家與個人資源庫中的資產，比較各授權方案的價格與資產相容性，並根據現有紀錄說明匯入狀態，無須下載檔案。明確要求匯入指定內容時，ECU 會先顯示匯入選項，經你確認後才開始下載。 |
 | `/ecu:fix-crash <symptom or report>` | 核對當機報告與建置版本，重現問題，並驗證修正結果。 |
-| `/ecu:optimize-level [scope]` | 以唯讀方式檢查已載入關卡或所選 Actor 的 40 項靜態網格、光照與植被設定。 |
+| `/ecu:optimize-level [scope]` | 以唯讀方式檢查已載入關卡或所選 Actor 的 40 項靜態網格、光照與植被設定。預設分析與預覽（`preview`）皆為唯讀操作。安裝 [UE 5.9 選用外掛程式](../installation.md#optional-level-edits-in-ue-59)後，僅有 5 個檢查項目支援套用（`apply`）與復原（`undo`）變更。每次操作都需要個別確認。 |
 | `/ecu:profile <scenario and metric>` | 在相同條件下重複量測並比較結果，標明哪些項目還無法下結論。 |
 | `/ecu:upgrade-engine <current> to <target>` | 先以唯讀方式評估相容性、目標建置與復原方案。 |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 選擇專案與目標。直接建置或產生啟動指令碼，也可以從獨立副本封裝外掛程式。 |

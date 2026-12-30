@@ -315,7 +315,7 @@ The first command inspects files and launcher paths. `--probe-acp` starts the av
 
 ### Enable Apply and Undo for one project
 
-The ECU client installer leaves Unreal projects untouched. To opt in, use the [editor plugin source](../Plugins/ECUOptimizeLevel) from the ECU checkout or source tag matching your client.
+The ECU client installer leaves Unreal projects untouched. The optional plugin source is available in the ECU repository. Use the checkout matching your client or download the **Source code** archive for the matching version from [ECU releases](https://github.com/mrbusysky/ecu/releases). The client installation archive omits the plugin.
 
 1. With the project closed, copy the `ECUOptimizeLevel.uplugin` descriptor and `Source` folder from `Plugins/ECUOptimizeLevel` into `<Project>/Plugins/ECUOptimizeLevel/`. Keep generated binaries and build folders out of the copy.
 2. Build the project's Editor target with UE 5.9 and open the project. Confirm that **ECU Optimize Level** and its Toolset Registry dependency are enabled.

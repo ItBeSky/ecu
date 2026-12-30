@@ -199,7 +199,7 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 | `/ecu:trace-gameplay-ui <question>` | Oyunu veya editörü değiştirmeden UMG, Slate ve CommonUI arayüzlerinde odağı, girdi yönlendirmesini, yinelenen geri çağrıları ve yanlış görüntülenen değerleri inceler. |
 | `/ecu:fab <question>` | Fab’da ürün ve satıcıları, kitaplığınızda ise varlıkları arar. Lisans türüne göre fiyatları ve uyumluluğu karşılaştırır, dosya indirmeden mevcut kayıtlara göre içe aktarma durumunu açıklar. Belirli bir içeriği içe aktarmasını isterseniz ayrıntıları gösterir ve indirmeden önce onayınızı bekler. |
 | `/ecu:fix-crash <symptom or report>` | Çökme raporunu ilgili derlemeyle eşleştirir ve hatayı yeniden üretir |
-| `/ecu:optimize-level [scope]` | Yüklü seviyede veya seçili aktörlerde statik mesh, aydınlatma ve bitki örtüsüne ilişkin 40 ayarı değişiklik yapmadan denetler. |
+| `/ecu:optimize-level [scope]` | Yüklü seviyede veya seçili aktörlerde statik mesh, aydınlatma ve bitki örtüsüne ilişkin 40 ayarı değişiklik yapmadan denetler. Varsayılan analiz ve önizleme (`preview`) salt okunurdur. [UE 5.9 için isteğe bağlı eklenti](../installation.md#optional-level-edits-in-ue-59) ile yalnızca beş kontrolde değişiklik uygulayabilir (`apply`) ve geri alabilirsiniz (`undo`). Her işlem için ayrı onay gerekir. |
 | `/ecu:profile <scenario and metric>` | Tekrarlanabilir performans ölçümlerini karşılaştırır |
 | `/ecu:upgrade-engine <current> to <target>` | Uyumluluğu denetler ve güvenli bir motor yükseltmesi planlar |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Hedefi seçip derlemeyi başlatır veya bir başlatma betiği hazırlar |
