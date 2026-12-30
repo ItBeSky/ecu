@@ -2,8 +2,30 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { REPO } from '../cli/version.mjs';
 import { openMainPromotion, verifyPromotion } from './branches.mjs';
 import { checksPassed } from './sync.mjs';
+import { explainChecks } from './check-diagnostics.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
+
+// Pin both sides once so polling and the final merge use the same PR identity.
+function pinPull(number, pr, manual) {
+  const head = pr.head?.sha;
+  const branch = pr.head?.ref;
+  const base = pr.base?.sha;
+  const target = pr.base?.ref;
+  const current = (pull) =>
+    pull.number === number &&
+    pull.state === 'open' &&
+    pull.draft === false &&
+    pull.head?.sha === head &&
+    pull.head?.ref === branch &&
+    pull.base?.sha === base &&
+    pull.base?.ref === target &&
+    pull.head?.repo?.full_name === REPO &&
+    pull.base?.repo?.full_name === REPO;
+  if (!sha.test(head) || !sha.test(base) || !current(pr))
+    throw new Error('Unexpected release PR #' + number + '.' + manual);
+  return { head, branch, current };
+}
 
 // Drive one release bot PR: wait for its own checks, verify it again against the
 // current branches, approve the exact head with GitHub Actions and merge it with
@@ -15,20 +37,11 @@ export async function drivePull(
   { api, review, app, checks = checksPassed, verify = verifyPromotion, wait = delay, polls = 150 },
 ) {
   const route = 'pulls/' + number;
-  const manual = ' Review PR #' + number + ' manually, then run Prepare ECU release again.';
+  const manual = ' Review PR #' + number + ' before starting a new Prepare ECU release run on main.';
   let pr = await api(route);
-  const head = pr.head?.sha;
-  const branch = pr.head?.ref;
-  const current = (pull) =>
-    pull.state === 'open' &&
-    pull.draft === false &&
-    pull.head?.sha === head &&
-    pull.head?.ref === branch &&
-    pull.head?.repo?.full_name === REPO &&
-    pull.base?.repo?.full_name === REPO;
-  if (!sha.test(head) || !current(pr)) throw new Error('Unexpected release PR #' + number + '.' + manual);
+  const { head, branch, current } = pinPull(number, pr, manual);
   for (let poll = 0; ; poll++) {
-    if (await checks(pr, api, branch)) break;
+    if (await checks(pr, api, branch, { timedOut: poll >= polls, explain: explainChecks })) break;
     if (poll >= polls) throw new Error('Checks on PR #' + number + ' did not finish in time.' + manual);
     await wait(10000);
     pr = await api(route);
@@ -66,7 +79,7 @@ export async function drivePromotion(
   const main = (await api('branches/main')).commit.sha;
   const { status } = await api('compare/' + main + '...' + dev);
   if (status === 'identical' || status === 'behind') {
-    report('Main already contains dev ' + dev + '. Nothing to promote.');
+    report('alreadyCurrent', dev);
     return null;
   }
   // GitHub can take a moment to list the merged release PR.
@@ -80,8 +93,8 @@ export async function drivePromotion(
       await wait(5000);
     }
   }
-  report('Dev to main PR #' + pr.number + ' opened. Waiting for its checks.');
+  report('promotion', pr);
   const merged = await drive(pr.number, { api, review, app, wait });
-  report('Merged PR #' + pr.number + ' into main as `' + merged + '`. The ECU release workflow publishes it.');
+  report('promoted', merged);
   return { number: pr.number, merged };
 }

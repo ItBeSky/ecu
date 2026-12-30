@@ -60,6 +60,28 @@ async function restoreSteps(run, jobs, api) {
   return true;
 }
 
+function passedStep(job, name) {
+  const steps = job?.steps?.filter((step) => step.name === name);
+  return job?.conclusion === 'success' && steps?.length === 1 && steps[0].conclusion === 'success';
+}
+
+function archiveEvidence(jobs) {
+  return (
+    passedStep(jobs.get('distribution / pack'), 'Build the allowlisted archive') &&
+    lifecycle.every((name) => passedStep(jobs.get(name), 'Exercise installed CLI with isolated client homes'))
+  );
+}
+
+// Only the six platform suites can be inherited by a metadata PR. The
+// protected verifier, repository quality and fresh archive checks must run.
+function metadataEvidence(jobs, label) {
+  return (
+    passedStep(jobs.get('sync'), label.replace(/^Reuse /, 'Verify release metadata ')) &&
+    jobs.get('quality / quality')?.conclusion === 'success' &&
+    archiveEvidence(jobs)
+  );
+}
+
 // GitHub reports the source SHA on PR runs and can drop the PR link after merge.
 // Each successful check records the actual refs/pull/N/merge checkout instead.
 export async function testedMerge(pr, api, sourceRepo = REPO) {
@@ -70,20 +92,29 @@ export async function testedMerge(pr, api, sourceRepo = REPO) {
   if (result.total_count !== jobs.size || jobs.size !== result.jobs.length) return null;
   if (Number.isSafeInteger(run.run_attempt) && run.run_attempt > 1 && !(await restoreSteps(run, jobs, api)))
     return null;
+  return classifyMerge(pr, jobs);
+}
+
+function classifyMerge(pr, jobs) {
   if (![...tests, ...lifecycle].every((name) => jobs.get(name)?.conclusion === 'success')) return null;
-  const steps = tests.map((name) =>
-    jobs
-      .get(name)
-      .steps.filter((step) => step.conclusion === 'success' && /^(Test|Reuse) refs\/pull\//.test(step.name)),
+  const steps = tests.map(
+    (name) =>
+      jobs
+        .get(name)
+        .steps?.filter((step) => step.conclusion === 'success' && /^(Test|Reuse) refs\/pull\//.test(step.name)) ??
+      [],
   );
   const label = steps[0][0]?.name;
   if (!label || steps.some((list) => list.length !== 1 || list[0].name !== label)) return null;
   const match = /^(Test|Reuse) refs\/pull\/(\d+)\/merge at ([0-9a-f]{40})$/.exec(label);
   if (!match || match[2] !== String(pr.number)) return null;
   const full = match[1] === 'Test';
+  if (!full && pr.head.ref === 'automation/ecu-release' && pr.base.ref === 'dev') {
+    return metadataEvidence(jobs, label) ? { sha: match[3], full: false, metadata: true } : null;
+  }
   if (full && !testedOnMac(jobs.get('distribution / lifecycle (macos-latest)'), match[3])) return null;
   const expected = full ? 'success' : 'skipped';
   if (['quality / quality', 'distribution / pack'].some((name) => jobs.get(name)?.conclusion !== expected))
     return null;
-  return { sha: match[3], full };
+  return { sha: match[3], full, archive: full && archiveEvidence(jobs) };
 }

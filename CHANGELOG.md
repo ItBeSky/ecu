@@ -9,6 +9,11 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Changed
+
+- **Prepare ECU release** now shows both PRs, which checks ran or reused verified results, and how to resume after an interruption.
+- Signed release metadata PRs can reuse six platform test suites when all eight generated files and the original full CI results match. Quality, archive and installation checks still run. Missing evidence triggers full CI.
+
 ## [0.11.0] - 2026-12-30
 
 ### Added
