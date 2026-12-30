@@ -308,6 +308,16 @@ Remove `--dry-run` to install. Restart the client and ask it to run `ecu-doctor`
 
   Then start the agent from the project folder (the one with the `.uproject`).
 
+### Compare Unreal MCP addresses offline
+
+Run this command from the root of the ECU repository. Replace the example path with the path to your project folder or `.uproject` file.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+ECU compares the host, port and URL path configured for Claude Code, Codex and Antigravity. It leaves files unchanged and does not test the connection. [How to read the results](docs/troubleshooting.md#unreal-mcp-addresses-differ-between-clients)
+
 ### Check it
 
 For npm, run `npx @mrbusysky/ecu@latest status --offline`. From a managed checkout, run `node cli/ecu.mjs status --offline` at the repository root. Check the version, selected clients and any reported problems.
