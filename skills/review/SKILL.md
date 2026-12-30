@@ -29,16 +29,16 @@ For Mass Entity (MassEntity) processors, Actor synchronization with Mass or Smar
 For C++ review with an empty scope, review uncommitted changes plus commits not on the main branch.
 
 1. Collect the change: `git diff` (and `git diff <base>...HEAD` if a base was given). Include staged changes and relevant untracked paths. Supply the changed paths and scope so the reviewer can read current files directly. Share missing content only when inaccessible.
-2. Launch the `ecu:ue-cpp-reviewer` agent with:
-   - the list of changed files;
-   - the goal of the change in one or two sentences;
+2. Give a separate, read-only `ecu:ue-cpp-reviewer` the following:
+   - the current revision, changed files, local edits and who authored them
+   - the original requirements, exclusions and acceptance checks
    - paths to the plugin's `.uplugin` and relevant `Build.cs` files;
    - the relevant dependencies and findings from the current project graph. If scope, descriptors, module layout or build rules changed or the graph is missing, run `node "${ECU_ROOT}/scripts/module-graph.mjs" --path <projectDir>`, the module dependency check;
    - For public, reflected or cross-module changes compare the plan with the actual diff. Include new consumers and removed edges from the earlier graph when available. Flag missing coverage. Check affected data with `/ecu:validate-content` within the agreed scope.
    - the current `engineDir` (if missing or stale, use `node "${ECU_ROOT}/scripts/ue-env.mjs"`) to check engine headers. The reviewer has no shell.
 
-   Don't pass your own opinion of the code, because the review must be independent.
-3. If the change touches files, processes, network, the MCP server, Python execution, secrets or settings, ask the same agent for a separate security pass against `${ECU_ROOT}/skills/unreal-standards/references/security.md`.
+   Leave out your opinion. If a separate reviewer is unavailable, use the reviewer guide in a read-only pass and disclose the fallback.
+3. If the change touches files, processes, network, the MCP server, Python execution, secrets or settings, have the reviewer perform a separate security pass against `${ECU_ROOT}/skills/unreal-standards/references/security.md`. Include that pass in the fallback too.
 4. Reconcile findings from all reviewers and passes on the same revision before choosing fixes.
    - Merge findings only when the location, root cause and affected behavior all match. Keep independent defects on the same line separate.
    - Report each duplicate once at the highest supported severity regardless of review order. Keep that finding's evidence, impact and proposed fix together.
@@ -51,6 +51,8 @@ For C++ review with an empty scope, review uncommitted changes plus commits not 
    - On handoff, match the operation ID, input digest and products using the build skill's `--status`. Require a fresh process and loaded path evidence after restart. Compare expected test names against the new report. Keep partial runs pending.
    - After fixes, independently review changes again. Unless awaiting handoff, rebuild and retest affected behavior and repeat affected editor checks. Stop after a clean round without further edits or after three rounds. Report unresolved findings and unverified checks.
 6. Report the findings table (severity · file:line · issue · fix · status). Include the evidence and impact in the issue column. Give the verdict **APPROVE** (no CRITICAL or HIGH), **WARN** (HIGH remain) or **BLOCK** (CRITICAL remain).
+   - Report the review mode separately from the verdict for each pass. Name the reviewer, revision, files inspected and supporting evidence. Use **Independent** only when a separate reviewer who did not author the changes inspected the current diff against the requirements. Reassess after edits.
+   - Use **Self-review** when the same agent wrote and reviewed the change, even in a separate pass. Use **Unverified** for missing authorship, reviewer, revision or inspection evidence. Neither satisfies a required independent review. In either case, mark that requirement blocked even with an **APPROVE** verdict.
    - Report verification separately from the verdict. Give each full test path, result and evidence source. Use **Fresh** only for checks executed in this run. Count new executions separately.
    - For **Reused** successes, cite the original run or report and its exact scope. Reused checks count as zero new executions.
    - Never reuse a pass with changed binaries, a partial suite or a requested fresh run. Keep confirmed failures visible and name any missing checks as unverified.

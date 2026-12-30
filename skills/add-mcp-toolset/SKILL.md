@@ -20,7 +20,7 @@ For a plugin that needs instructions, read **Plugin agent skills** in `${ECU_ROO
    Prefer a few small, focused tools to one tool with many modes. Tools that delete, overwrite or save are `Write`, and say so in their description.
    For a one-off batch use `/ecu:editor-script`. For a reusable editor-only Python toolset, follow the registration, testing and cleanup steps in `${ECU_ROOT}/skills/unreal-standards/references/python.md` and finish with step 10. Use steps 4–9 for the default C++ implementation.
 4. **Where it goes:** a separate Editor module, such as `<Plugin>Toolsets`, that depends on the plugin's logic module, added with `${ECU_ROOT}/skills/add-module/SKILL.md`. The tools call the plugin's existing logic classes. They don't duplicate logic.
-5. **Tests first** (`ecu:ue-test-writer`): call each static tool function directly, with good and bad inputs. Check that errors are clear.
+5. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Call each static tool function directly, with good and bad inputs. Check that errors are clear.
 6. Write the code:
    - `U<Name>Toolset final : public UToolsetDefinition`, marked `UCLASS(BlueprintType, Hidden)`.
    - Each tool is a `static` `UFUNCTION(meta = (AICallable, AIAccessMode = "..."), Category = "...")`, with a JavaDoc comment for the tool and each parameter: this is what the agent reads.

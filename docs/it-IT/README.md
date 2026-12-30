@@ -175,7 +175,7 @@ Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al
 | Comando | Funzione |
 | --- | --- |
 | `/ecu:doctor [folder]` | Controlla Node.js, il progetto, il motore, gli strumenti di compilazione, Unreal MCP, clang-format e .gitignore. Suggerisce le correzioni. |
-| `/ecu:plan <what>` | Riformula la richiesta, esamina il progetto, definisce i moduli e i passaggi, salva il piano e attende la tua approvazione. |
+| `/ecu:plan <what>` | Esamina il progetto, pianifica moduli, passaggi e test, poi attende la tua approvazione. Con il tuo permesso, registra i progressi di ogni fase nello stesso piano per riprendere il lavoro su richiesta. |
 | `/ecu:new-editor-plugin <Name> [what]` | Mostra la struttura di un plugin di tipo Editor, Runtime o misto. Dopo l’approvazione, lo crea, lo compila, lo testa e lo revisiona. |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Mostra le modifiche, aggiunge un modulo Editor o Runtime e aggiorna il descrittore del plugin. |
 | `/ecu:add-menu-button <where> <label>` | Aggiunge un’azione al menu Strumenti, alla barra degli strumenti o al menu del Content Browser. |
@@ -215,8 +215,8 @@ Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleziona progetto e target, avvia la compilazione o prepara uno script di avvio. Su richiesta crea il pacchetto del plugin da una copia isolata. |
 | `/ecu:validate-content <scope>` | Esegue i validatori C++ esistenti sugli asset indicati e individua i controlli mancanti. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Crea un nuovo archivio del gioco e consente di verificare la mappa iniziale. |
-| `/ecu:test [filter]` | Esegue i test automatici nell’editor o senza interfaccia grafica e riporta ogni risultato. In modalità senza interfaccia può verificare l’elenco esatto dei test previsti. Per verificare il ripristino dell’inventario dopo il riavvio del gioco, confronta gli ID degli oggetti solo nei dati forniti. |
-| `/ecu:review [base or files]` | Esamina le modifiche in modo indipendente, classifica i problemi per gravità e ripete la revisione finché non vengono risolti quelli critici o gravi. |
+| `/ecu:test [filter]` | Esegue i test automatici nell’editor o senza interfaccia grafica e riporta ogni risultato. In modalità senza interfaccia può verificare l’elenco esatto dei test previsti. Per verificare il ripristino dell’inventario dopo il riavvio del gioco, confronta gli ID degli oggetti solo nei dati forniti. Per valutare il movimento o lo sfarfallio, esamina i fotogrammi prima, durante e dopo l’evento. |
+| `/ecu:review [base or files]` | Classifica i problemi per gravità e indica separatamente se la revisione è indipendente, svolta dall’autore o non verificata. Ricontrolla le correzioni approvate per un massimo di tre cicli. |
 | `/ecu:fix-bug <what goes wrong>` | Riproduce il bug con un test che fallisce, applica la correzione minima e verifica il risultato. |
 | `/ecu:refactor <what>` | Riorganizza il codice preservandone il comportamento, con test a ogni passaggio e CoreRedirects in caso di rinomina. |
 | `/ecu:refactor-clean [scope]` | Individua codice inutilizzato e file obsoleti, documenta i riscontri e rimuove solo ciò che approvi. |
@@ -297,9 +297,9 @@ Il pacchetto di gioco va creato separatamente. Sostituisci la mappa dell’esemp
 | ECU | Funzione |
 | --- | --- |
 | `ecu:ue-planner` | Definisce i moduli, le loro responsabilità e i test |
-| `ecu:ue-test-writer` | Scrive test automatici prima dell’implementazione |
+| `ecu:ue-test-writer` | Scrive i test automatici prima dell’implementazione e modifica solo i file di test assegnati |
 | `ecu:ue-build-resolver` | Risolve gli errori di compilazione con modifiche minime |
-| `ecu:ue-cpp-reviewer` | Esamina il codice C++ in modo indipendente senza modificarlo |
+| `ecu:ue-cpp-reviewer` | Esamina il codice C++ senza modificarlo. La revisione è indipendente solo se un revisore diverso dall’autore confronta le modifiche attuali con i requisiti. |
 
 I client con skill portabili ricevono una guida per ciascun ruolo. Le skill condivise `unreal-standards` e `unreal-mcp` trattano le convenzioni e l’integrazione con l’editor. Mantieni la logica di gioco in C++, usa Python solo nell’editor e conserva i riferimenti dei Blueprint quando rinomini i simboli.
 

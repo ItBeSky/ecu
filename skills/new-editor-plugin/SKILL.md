@@ -61,7 +61,7 @@ Check for duplicate module names across the project and engine. Run the reviewed
 
 ## 4. Tests first
 
-Use the `ecu:ue-test-writer` agent to write automation tests for the planned behavior (named `<PluginName>.<Module>.<Feature>.<Behavior>`). Each test must fail or not compile yet, which is expected.
+Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Have it write automation tests for the planned behavior (named `<PluginName>.<Module>.<Feature>.<Behavior>`). Each test must fail or not compile yet, which is expected.
 
 ## 5. Build the feature
 

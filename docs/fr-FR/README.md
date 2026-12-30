@@ -175,7 +175,7 @@ Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent
 | Commande | Fonction |
 | --- | --- |
 | `/ecu:doctor [folder]` | Vérifie Node.js, le projet, le moteur, les outils de compilation, Unreal MCP, clang-format et .gitignore. Propose des corrections. |
-| `/ecu:plan <what>` | Reformule votre demande, examine le projet et propose une organisation des modules et des étapes. Enregistre le plan et attend votre accord. |
+| `/ecu:plan <what>` | Examine le projet, propose les modules, les étapes et les tests, puis attend votre accord. Avec votre autorisation, ECU consigne les jalons dans le même plan pour reprendre le travail à votre demande. |
 | `/ecu:new-editor-plugin <Name> [what]` | Présente la structure d’un plugin de type Editor, Runtime ou mixte. Après validation, le crée, le compile, le teste et le passe en revue. |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Présente les changements, ajoute un module Editor ou Runtime et met à jour le descripteur du plugin. |
 | `/ecu:add-menu-button <where> <label>` | Ajoute une action au menu Outils, à la barre d’outils ou au menu du navigateur de contenu. |
@@ -215,8 +215,8 @@ Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Sélectionne le projet et la cible, lance la compilation ou prépare un script à exécuter plus tard. Peut aussi créer le paquet du plugin à partir d’une copie isolée. |
 | `/ecu:validate-content <scope>` | Applique les validateurs C++ existants aux ressources indiquées et repère les contrôles manquants. |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Crée une nouvelle archive du jeu et permet de vérifier la carte de démarrage. |
-| `/ecu:test [filter]` | Lance les tests automatisés dans l’éditeur ou sans interface graphique et présente chaque résultat. Le mode sans interface permet de vérifier la liste exacte des tests attendus. Pour vérifier l’inventaire après le redémarrage du jeu, compare les identifiants (ID) des objets à partir des seuls relevés fournis. |
-| `/ecu:review [base or files]` | Effectue une revue indépendante, classe les problèmes par gravité et renouvelle la revue jusqu’à résolution des problèmes critiques ou graves. |
+| `/ecu:test [filter]` | Lance les tests automatisés dans l’éditeur ou sans interface graphique et présente chaque résultat. Le mode sans interface permet de vérifier la liste exacte des tests attendus. Pour vérifier l’inventaire après le redémarrage du jeu, compare les identifiants (ID) des objets à partir des seuls relevés fournis. Pour évaluer un mouvement ou un scintillement, ECU examine les images avant, pendant et après l’événement. |
+| `/ecu:review [base or files]` | Classe les problèmes par gravité et précise séparément si la revue est indépendante, réalisée par l’auteur ou non vérifiée. Vérifie à nouveau les corrections approuvées sur trois cycles au maximum. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduit le bogue avec un test qui échoue, applique la correction minimale et en vérifie le résultat. |
 | `/ecu:refactor <what>` | Réorganise le code sans modifier son comportement, avec des tests à chaque étape et des CoreRedirects en cas de renommage. |
 | `/ecu:refactor-clean [scope]` | Repère le code inutilisé et les fichiers obsolètes, justifie ses conclusions et ne supprime que les éléments approuvés. |
@@ -297,9 +297,9 @@ Le paquet du jeu se crée séparément. Remplacez la carte de l’exemple par vo
 | ECU | Fonction |
 | --- | --- |
 | `ecu:ue-planner` | Définit les modules, leurs responsabilités et les tests |
-| `ecu:ue-test-writer` | Écrit les tests automatisés avant l’implémentation |
+| `ecu:ue-test-writer` | Écrit les tests automatisés avant l’implémentation et ne modifie que les fichiers de test qui lui sont attribués |
 | `ecu:ue-build-resolver` | Corrige les erreurs de compilation avec un minimum de modifications |
-| `ecu:ue-cpp-reviewer` | Effectue une revue indépendante du code C++ sans le modifier |
+| `ecu:ue-cpp-reviewer` | Examine le code C++ sans le modifier. La revue est indépendante uniquement si une autre personne que l’auteur compare les modifications actuelles aux exigences. |
 
 Les clients qui utilisent les skills portables reçoivent un guide pour chaque rôle. Les skills communes `unreal-standards` et `unreal-mcp` couvrent les conventions et l’intégration à l’éditeur. Gardez la logique du jeu en C++, réservez Python à l’éditeur et préservez les références des Blueprints quand vous renommez des symboles.
 

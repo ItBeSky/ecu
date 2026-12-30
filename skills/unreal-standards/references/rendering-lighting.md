@@ -4,6 +4,8 @@ For a diagnosis or proposed fix, use supplied records only. Treat captures and l
 
 ## Which comparison holds?
 
+For flickering shadows or suspected z-fighting, use [multi-frame visual verification](build-and-test.md#multi-frame-visual-verification) on supplied frames only. Keep the visible symptom separate from any proposed cause.
+
 Separate comparisons across builds from frames within a run. Match platform, hardware, build type, RHI and feature support, camera and view, resolution, scalability and effective CVars. Settings on one side cannot establish parity. Compare exposure mode, actual EV100 and compensation. A stop difference predicts an exposure multiplier under equal conditions. It cannot establish the cause or ratio of displayed brightness across different views, scene luminance or tone mapping.
 
 Compare GPU frame time and each pass in milliseconds for the same warmed frames. Scopes can overlap or nest. Never subtract them from the frame delta to assign a remainder or promise savings. Check aligned game, render, GPU and presentation intervals before blaming a player-visible hitch. A pair of frames cannot establish repeatability.

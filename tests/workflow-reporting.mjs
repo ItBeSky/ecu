@@ -2,7 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { antigravityFiles } from '../scripts/lib/targets/antigravity.mjs';
+import { codexBuild } from '../scripts/lib/targets/codex.mjs';
 import { convertSkill, sourceAgents, sourceSkills } from '../scripts/lib/targets/common.mjs';
+import { portableFiles } from '../scripts/lib/targets/portable.mjs';
 import { claudeText } from '../scripts/lib/targets/text.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -64,5 +67,169 @@ test('review consolidation preserves disputes and limits verdicts to supported f
     assert.match(text, /verdict.*only on supported findings/i, label);
     assert.match(text, /CRITICAL.*unverified.*\*\*WARN\*\*/, label);
     assert.match(text, /\*\*APPROVE\*\* \(no CRITICAL or HIGH\).*\*\*WARN\*\* \(HIGH remain\).*\*\*BLOCK\*\* \(CRITICAL remain\)/, label);
+  }
+});
+
+const references = 'unreal-standards/references/';
+const visualSection = (text) => text.split('## Multi-frame visual verification')[1]?.split('\n## ')[0] ?? '';
+
+test('multi-frame evidence matches the subject, view and event across rendered sequences', () => {
+  const section = visualSection(read('skills/' + references + 'build-and-test.md'));
+  assert.match(section, /single frame.*static/i);
+  assert.match(section, /rendered frames.*before.*during.*after/i);
+  assert.match(section, /frame IDs or timestamps.*gaps/i);
+  assert.match(section, /subject.*camera.*reference/i);
+  assert.match(section, /baseline.*candidate.*event.*resolution.*quality/i);
+  assert.match(section, /controls differ.*sampling.*inconclusive/i);
+  assert.match(section, /capture.*outside.*timing/i);
+});
+
+test('multi-frame evidence limits conclusions to the observed interval and existing permissions', () => {
+  const section = visualSection(read('skills/' + references + 'build-and-test.md'));
+  assert.match(section, /supplied.*only.*no.*discovery.*capture/i);
+  assert.match(section, /live work.*authorized.*no permission/i);
+  assert.match(section, /blank.*wrong.*unverified/i);
+  assert.match(section, /headless.*cannot.*appearance/i);
+  assert.match(section, /expected.*observed.*frame/i);
+  assert.match(section, /not reproduced.*interval.*fixed/i);
+  assert.match(section, /existing.*sequence.*stop/i);
+});
+
+test('multi-frame evidence reaches the test workflow and four visual guides on every client', () => {
+  const guides = ['rendering-lighting', 'gameplay-animation', 'niagara', 'sequencer'];
+  const source = visualSection(read('skills/' + references + 'build-and-test.md'));
+  assert.ok(source.trim());
+  for (const [client, files, prefix] of [
+    ['claude', [], 'skills/'],
+    ['codex', codexBuild(root), '.codex-build/skills/'],
+    ['antigravity', antigravityFiles(root), 'skills/ecu-'],
+    ['portable', portableFiles(root), 'skills/ecu-'],
+  ]) {
+    const output = new Map(files.map(({ path, content }) => [path, content]));
+    const get = (path) => (client === 'claude' ? claudeText(read(prefix + path)) : output.get(prefix + path));
+    assert.equal(visualSection(get(references + 'build-and-test.md')), source, client);
+    const workflow = get('test/SKILL.md');
+    assert.match(workflow, /Multi-frame visual verification.*build-and-test\.md/i, client);
+    assert.match(workflow, /visual evidence alone.*stop before.*discovery.*execution/i, client);
+    for (const guide of guides) {
+      const text = get(references + guide + '.md');
+      const label = `${client} ${guide}`;
+      assert.ok(text.includes('build-and-test.md#multi-frame-visual-verification'), label);
+      if (guide !== 'niagara') assert.match(text, /supplied (?:records|evidence) only/i, label);
+    }
+  }
+});
+
+test('milestone handoff records progress and evidence in the existing plan', () => {
+  for (const [label, text] of verificationReports(['plan'])) {
+    assert.match(text, /multi-stage.*lead.*one .*milestone handoff.*same plan/i, label);
+    assert.match(text, /each milestone.*blocked.*session/i, label);
+    assert.match(text, /completed.*files.*results.*evidence/i, label);
+    assert.match(text, /decisions.*why.*remaining.*blockers/i, label);
+    assert.match(text, /next.*approved.*stop condition/i, label);
+    assert.match(text, /read back.*plan path/i, label);
+  }
+});
+
+test('milestone handoff resumes only the requested work and checks stale evidence', () => {
+  for (const [label, text] of verificationReports(['plan'])) {
+    assert.match(text, /asked to resume.*named plan.*in place/i, label);
+    assert.match(text, /missing or ambiguous.*stop.*ask/i, label);
+    assert.match(text, /project.*scope.*revision.*local edits/i, label);
+    assert.match(text, /stale.*unverified/i, label);
+    assert.match(text, /never.*approval.*commands/i, label);
+    assert.match(text, /read-only.*do not write/i, label);
+    assert.match(text, /return the plan to the caller.*caller.*milestone/i, label);
+  }
+});
+
+test('milestone handoff uses each client’s dated plan and preserves separate build recovery', () => {
+  for (const [label, text] of verificationReports(['plan', 'build'])) {
+    const client = label.split(' ')[0];
+    const dir = ['codex', 'antigravity', 'portable'].includes(client) ? '.agents' : '.claude';
+    const plans = `<projectDir>/${dir}/plans/`;
+    if (label.endsWith('plan')) {
+      assert.ok(text.includes(plans + '<yyyy-mm-dd>-<short-name>.md'), label);
+      assert.match(text, /reserve .*ecu-handoff\.md.*full builds/i, label);
+      assert.ok(!text.includes(plans + 'ecu-handoff.md'), label);
+    } else {
+      assert.ok(text.includes(plans + 'ecu-handoff.md'), label);
+      assert.match(text, /--status.*ID and digest/i, label);
+    }
+  }
+});
+
+test('review ownership requires a distinct reviewer and evidence for the current revision', () => {
+  for (const [label, text] of verificationReports(['review'])) {
+    assert.match(text, /original requirements.*acceptance checks/i, label);
+    assert.match(text, /\*\*Independent\*\* only.*separate reviewer.*did not author.*inspected.*current/i, label);
+    assert.match(text, /name the reviewer.*revision.*evidence/i, label);
+    assert.match(text, /after fixes.*review.*again/i, label);
+  }
+});
+
+test('review ownership keeps self-review and missing evidence distinct from independent review', () => {
+  for (const [label, text] of verificationReports(['review'])) {
+    assert.match(text, /\*\*Self-review\*\*.*same agent.*separate pass/i, label);
+    assert.match(text, /\*\*Unverified\*\*.*missing.*evidence/i, label);
+    assert.match(text, /neither.*satisfies.*independent review/i, label);
+    assert.match(text, /requirement blocked.*APPROVE/i, label);
+    assert.match(text, /review mode.*separate.*verdict/i, label);
+  }
+});
+
+test('review ownership assigns exact test files even when a skill delegates without a plan', () => {
+  const callers = sourceSkills(root).filter((name) => skill(name).includes('ecu:ue-test-writer'));
+  assert.ok(callers.includes('add-editor-tab') && callers.includes('fix-bug'));
+  for (const name of callers) {
+    // Generated clients also mention the role in setup notes. Count only actual assignments.
+    const expected = skill(name).match(/ecu:ue-test-writer/g).length;
+    for (const [label, text] of verificationReports([name])) {
+      const assignments = text.match(/give `(?:ecu:)?ue[-_]test[-_]writer` .*exact test file paths.*alone may edit/gi);
+      assert.equal(assignments?.length ?? 0, expected, label);
+    }
+  }
+});
+
+test('review ownership preserves file boundaries and reporting across client roles', () => {
+  for (const [label, text] of verificationReports(['plan'])) {
+    assert.match(text, /one owner per file.*exclusions.*acceptance checks/i, label);
+    assert.match(text, /resolve.*overlap.*before.*edit/i, label);
+    assert.match(text, /lead.*check.*diff.*evidence/i, label);
+  }
+  for (const [label, text] of verificationReports(['build'])) {
+    assert.match(text, /files the resolver owns.*excluded paths.*build check/i, label);
+    assert.match(text, /lead checks.*diff.*rebuild/i, label);
+  }
+  const roles = ['ue-test-writer', 'ue-build-resolver', 'ue-cpp-reviewer'];
+  const claude = roles.map((role) => {
+    const path = `agents/${role}.md`;
+    return { path, content: claudeText(read(path)) };
+  });
+  for (const [client, files, prefix] of [
+    ['claude', claude, 'agents/'],
+    ['codex', codexBuild(root), '.codex-build/agents/'],
+    ['antigravity', antigravityFiles(root), 'agents/'],
+    ['portable', portableFiles(root), 'skills/ecu-unreal-standards/agents/'],
+  ]) {
+    const output = new Map(files.map(({ path, content }) => [path, content]));
+    for (const role of roles) {
+      const label = `${client} ${role}`;
+      const text = output.get(`${prefix}${role}.md`);
+      assert.ok(text, label);
+      if (client === 'codex') {
+        const agent = output.get(`.codex-build/codex-agents/${role.replaceAll('-', '_')}.toml`);
+        assert.ok(agent?.includes(text.trim()), label);
+      }
+      if (role === 'ue-cpp-reviewer') {
+        assert.match(text, /do not edit files/i, label);
+        assert.match(text, /reviewer.*revision.*evidence/i, label);
+        assert.match(text, /self-review.*never.*independent/i, label);
+      } else {
+        assert.match(text, /edit only.*assigned.*files/i, label);
+        assert.match(text, /missing or overlapping.*stop before editing/i, label);
+        assert.match(text, /report.*changed files.*evidence.*gaps/i, label);
+      }
+    }
   }
 });

@@ -10,7 +10,7 @@ Goal: `$ARGUMENTS`
 1. **Plan it first.** Follow `${ECU_ROOT}/skills/plan/SKILL.md`, and wait for the user's OK. The plan lists every rename and move.
 2. **Get a safety net.**
    - Build, and run all of the plugin's tests. **They must pass before you start.** If some fail already, stop and report them, because a refactor can't be judged against a broken base.
-   - If the code you will touch has no tests, add characterization tests that pin what it does today (`ecu:ue-test-writer`). See them pass.
+   - If the code you will touch has no tests, give `ecu:ue-test-writer` the exact test file paths it alone may edit. Have it add characterization tests that pin the current behavior. See them pass.
 3. **Check what depends on it.** Run `node "${ECU_ROOT}/scripts/reflected-symbols.mjs" --path <module folder>`. For every reflected symbol you will rename, move or remove, note its "used outside C++" reasons:
    - **Saved in assets**, or **Blueprint**: renaming needs a CoreRedirect. Removing it needs proof that no asset uses it (see the `refactor-clean` skill).
    - **Config**: also update the matching `.ini` keys.
