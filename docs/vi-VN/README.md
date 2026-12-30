@@ -133,6 +133,16 @@ Codex chỉ tạo `.codex/config.toml` nếu tệp chưa tồn tại. Giữ lạ
 "unreal-mcp": { "serverUrl": "http://127.0.0.1:8000/mcp" }
 ```
 
+### So sánh địa chỉ Unreal MCP khi ngoại tuyến
+
+Chạy lệnh sau từ thư mục gốc của kho mã ECU. Thay đường dẫn trong ví dụ bằng đường dẫn đến thư mục dự án hoặc tệp `.uproject` của bạn.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+ECU so sánh máy chủ, cổng và đường dẫn URL trong cấu hình của Claude Code, Codex và Antigravity. Lệnh này không sửa tệp hay kiểm tra kết nối. [Cách đọc kết quả](../troubleshooting.md#unreal-mcp-addresses-differ-between-clients)
+
 ### Kiểm tra thiết lập
 
 | Ứng dụng | Chẩn đoán | Lập kế hoạch |
