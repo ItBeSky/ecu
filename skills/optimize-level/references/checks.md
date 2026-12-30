@@ -64,3 +64,17 @@ Local lights are point, spot and rect lights. The directional component inherits
 Use the verified type and component together. Report each type's instance count. Never infer type identity from a mesh path. Keep standard and Nanite-specific material assignments separate. A confirmed null mesh excludes F01, F06, F08 and F11. Zero slots exclude F08 and F11.
 
 In `foliageFilters`, use `mobility` for Static, Stationary or Movable. Set `castShadow`, `nanite`, `twoSided` or `collision` to false for disabled settings. Collision modes describe configuration only.
+
+## Read-only Preview
+
+Preview uses the same 40 checks, filters and observations. Each matching actor and component retains its own row, even when the report groups identical findings. The decision describes a check. Only a matching observation with sufficient evidence can have a proposed value. Clear, unknown and inapplicable readings stay in the original report.
+
+| Decision | Checks | Meaning |
+|---|---|---|
+| Candidate (5) | SM09, SM17, SM19, L01, L03 | A possible change for review. The report cannot edit. Only SM19, SM09, SM17, L01 and L03 support separately confirmed editor changes. L03 requires a visible, contributing native movable point light with shadows on. A disabled filter match cannot enable them. L01 requires a visible, contributing native movable point light, unlimited distance, the user's exact positive distance and a compatible fade range. SM09 requires verified closed shadow geometry. SM17 requires a decorative movable mesh with no hidden, static or baked shadow dependency. |
+| Preview (13) | SM03, SM07, SM08, SM14, L02, L05, L06, L08, F02, F03, F05, F07, F09 | Show a conditional alternative with the relevant [supporting evidence](evidence.md). |
+| Report (22) | SM01, SM02, SM04–06, SM10–13, SM15, SM16, SM18, SM20, L04, L07, F01, F04, F06, F08, F10–12 | Explain the risk without proposing a replacement. |
+
+Mesh candidates only illustrate turning off an enabled setting on a movable component with an assigned mesh. SM09 also requires shadow casting. Light candidates require a movable local light that is visible and affects the world. L03 never turns shadows on, even with an inverted filter. Review each suggestion independently. Do not combine alternative shadow changes into a batch.
+
+Foliage alternatives describe the shared type. Only loaded owners in scope are known. Keep the instance count and type path visible and disclose incomplete owner coverage. No suggestion authorizes a type, instance, component or asset edit.

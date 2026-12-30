@@ -199,7 +199,7 @@ Codex용 `.codex/config.toml` 파일은 해당 파일이 없을 때만 생성됩
 | `/ecu:trace-gameplay-ui <question>` | 게임이나 에디터를 변경하지 않고 UMG, Slate, CommonUI에서 포커스, 입력 전달 경로, 콜백 중복 실행, 잘못 표시된 값을 추적합니다. |
 | `/ecu:fab <question>` | Fab 상품과 판매자, 내 라이브러리의 에셋을 검색합니다. 라이선스별 가격과 호환성을 비교하고 다운로드 없이 기존 기록을 바탕으로 임포트 상태를 설명합니다. 특정 콘텐츠를 가져오도록 요청하면 설정을 먼저 보여 주고 승인을 받은 후에만 다운로드합니다. |
 | `/ecu:fix-crash <symptom or report>` | 크래시 보고서가 빌드와 일치하는지 확인하고 문제를 재현한 뒤 원인에 맞게 수정하고 검증합니다. |
-| `/ecu:optimize-level [scope]` | 로드된 레벨이나 선택한 액터에서 스태틱 메시, 조명, 폴리지 설정 40개를 변경 없이 확인합니다. |
+| `/ecu:optimize-level [scope]` | 로드된 레벨이나 선택한 액터에서 스태틱 메시, 조명, 폴리지 설정 40개를 변경 없이 확인합니다. 기본 분석과 미리 보기(`preview`)는 읽기 전용입니다. [UE 5.9용 선택적 플러그인](../installation.md#optional-level-edits-in-ue-59)을 설치하면 5개 항목에 한해 변경 사항을 적용(`apply`)하거나 실행 취소(`undo`)할 수 있습니다. 각 작업은 별도로 확인해야 합니다. |
 | `/ecu:profile <scenario and metric>` | 동일한 조건에서 반복 측정한 결과를 비교하고 결론을 내리기 어려운 항목을 표시합니다. |
 | `/ecu:upgrade-engine <current> to <target>` | 먼저 파일을 변경하지 않고 호환성, 타깃 빌드, 복구 방법을 평가합니다. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 프로젝트와 타깃을 선택해 빌드하거나 실행 스크립트를 준비합니다. 별도 복사본에서 플러그인을 패키징할 수도 있습니다. |

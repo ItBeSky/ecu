@@ -12,6 +12,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 ### Added
 
 - Review 40 static mesh, lighting and foliage settings with `/ecu:optimize-level` using read-only level or selected actor evidence.
+- Preview findings per component without editing the level. An [optional UE 5.9 editor plugin](docs/installation.md#optional-level-edits-in-ue-59) adds separately confirmed Apply and Undo for SM19, SM09, SM17, L01 and L03. Analyze remains the read-only default.
 
 ## [0.10.1] - 2026-12-29
 

@@ -1,7 +1,7 @@
 // Presentation only. Keep full identities in the target index and raw values in JSON.
 const cell=x=>String(x).replace(/[\r\n]+/g,' ').replace(/[&<>|*_[\]\\`]/g,ch=>'&#'+ch.charCodeAt(0)+';');
 const code=x=>'`'+String(x).replace(/[\r\n`|]/g,' ')+'`';
-function display(value) {
+export function display(value) {
   if (typeof value==='boolean') return value?'On':'Off';
   if (typeof value==='string') return value.startsWith('/')?code(value):cell(value);
   if (Array.isArray(value)) return value.map(display).join(', ');

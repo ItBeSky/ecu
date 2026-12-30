@@ -3,6 +3,7 @@
 // Read a single JSON object from stdin. Never discover a project or execute supplied operations.
 import { isDeepStrictEqual } from 'node:util';
 import { collect, inventoryReads } from './lib/optimize-level/ue-reporting.mjs';
+import { buildPreview, previewMarkdown } from './lib/optimize-level/preview.mjs';
 import { combine, markdown, selectionPaths, verifyPreservation } from './lib/optimize-level/reporting.mjs';
 
 const scopes = new Map([
@@ -35,7 +36,7 @@ function recordedBatch(reads) {
   };
 }
 
-async function inspect(input) {
+async function inspect(input, showPreview) {
   const { scope = 'all', reads = [], links, paint, lightFilters, foliageFilters } = input;
   if (!scopes.has(scope)) throw Error('Unknown level scope');
   const selection = scope === 'selected' ? input.selection : undefined;
@@ -60,20 +61,25 @@ async function inspect(input) {
   const report = combine(scan, selection);
   if (scope !== 'all') report.scope = scope;
   const state = input.before || input.after ? verifyPreservation(input.before, input.after) : undefined;
-  return { status: report.totals.unknown ? 'partial' : 'complete', report, preservation: state,
+  const result = { status: report.totals.unknown ? 'partial' : 'complete', report, preservation: state,
     markdown: markdown(report, state) };
+  if (showPreview) {
+    result.preview = buildPreview(report, scan, input.previewContext);
+    result.markdown += previewMarkdown(report, result.preview);
+  }
+  return result;
 }
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.length > 1 || (args.length === 1 && args[0] !== '--json'))
-    throw Error('Usage: node optimize-level.mjs [--json] < evidence.json');
+  if (new Set(args).size !== args.length || args.some(arg => !['--json', '--preview'].includes(arg)))
+    throw Error('Usage: node optimize-level.mjs [--json] [--preview] < evidence.json');
   let source = '';
   for await (const chunk of process.stdin.setEncoding('utf8')) source += chunk;
   const input = JSON.parse(source.replace(/^\uFEFF/, ''));
   if (!input || Array.isArray(input) || typeof input !== 'object') throw Error('Expected an evidence object');
-  const result = await inspect(input);
-  process.stdout.write(args.length ? JSON.stringify(result) + '\n' : result.markdown);
+  const result = await inspect(input, args.includes('--preview'));
+  process.stdout.write(args.includes('--json') ? JSON.stringify(result) + '\n' : result.markdown);
 }
 
 main().catch(error => {

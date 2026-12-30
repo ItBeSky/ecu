@@ -453,7 +453,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:trace-gameplay-ui <question>` | Traces focus, input, repeated callbacks and incorrect values in UMG, Slate and CommonUI without changing the game or editor. |
 | `/ecu:fab <question>` | Searches Fab listings, sellers and your library, compares licenses and compatibility, and explains import status. On explicit request, previews a named content import and asks for approval before downloading |
 | `/ecu:fix-crash <symptom or report>` | Match crash evidence to the build, reproduce the cause and check a focused fix |
-| `/ecu:optimize-level [scope]` | Run 40 read-only checks on the loaded level or selected actors. Review 20 static mesh, 8 lighting and 12 foliage settings. |
+| `/ecu:optimize-level [scope]` | Analyze 20 static mesh, 8 lighting and 12 foliage settings. Analyze and Preview are read-only. Five checks support [optional UE 5.9 edits](docs/installation.md#optional-level-edits-in-ue-59) with separate confirmation for Apply and Undo. |
 | `/ecu:profile <scenario and metric>` | Compare repeatable measurements and flag inconclusive results |
 | `/ecu:upgrade-engine <current> to <target>` | Assess compatibility, target builds and recovery in a read-only first pass |
 | **Build** | |
@@ -494,7 +494,7 @@ ECU creates a source plugin in `Plugins/OrbitCheck/`. By default, UE 5.9 package
 
 | Question | What to supply and how to read the answer |
 | --- | --- |
-| “Which settings should I review on the selected actors?” | Run `/ecu:optimize-level selected actors`. The report groups repeated assets and lists the actors and components that use them. An empty selection stays empty. A match flags a setting for review without measuring its performance cost or changing the project. |
+| “Which settings should I review on the selected actors?” | Run `/ecu:optimize-level selected actors` to group findings by asset. Use `/ecu:optimize-level preview selected actors` to see each component's setting, trade-offs and any suggested change. An empty selection stays empty. Neither command measures performance or changes the project. |
 | “Why did packaging fail?” | Supply the UAT and cook logs to `/ecu:diagnose-packaging-failure`. Exit 25 and a missing `/Game/Maps/Lobby` at `COOK` establish the failure. They do not explain why the package is missing or whether an archive or launch followed. Leave the cache intact. |
 | “Why is an item missing from an existing build?” | Give `/ecu:diagnose-missing-assets` the row lookup and package inventory for that build. A missing row and a valid row pointing to an excluded package need separate diagnoses. |
 | “Did my inventory survive a restart?” | Ask `/ecu:test` to review the two records only. Match the build, profile and checkpoint, then compare item IDs. If two items became one, inventory restoration failed even if both processes exited cleanly. |
