@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/ecu-overview.svg" width="100%" alt="ECU for Unreal Engine — C++ development, read-only Blueprint inspection and approved Actor Blueprint creation and edits" />
+  <img src="docs/ecu-overview.svg" width="100%" alt="ECU (Engine Control Unit) — Unreal Engine for AI agents. C++ plugins, Blueprint tracing and profiling." />
 </h1>
 
 <p align="center">
@@ -62,7 +62,6 @@ npx @mrbusysky/ecu@latest setup
 Sponsorship helps us test ECU on real Unreal projects and keep it compatible with new engine versions. [See what your support funds](https://github.com/mrbusysky/ecu/blob/main/SPONSORING.md).
 
 <p align="center">
-  <a href="https://www.patreon.com/cw/mrbusysky"><img src="https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&amp;logoColor=white" alt="Support ECU on Patreon" /></a>
   <a href="https://buymeacoffee.com/mrsky"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
 

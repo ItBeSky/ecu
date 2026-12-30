@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 เงินสนับสนุนช่วยให้เราทดสอบความเข้ากันได้ของ ECU กับโปรเจกต์ Unreal ที่ใช้งานจริง หากต้องการแบ่งปันโปรเจกต์ตัวอย่างหรือช่วยทดสอบ โปรดแจ้งแพลตฟอร์ม เวอร์ชันเอนจิน และไคลเอนต์ที่คุณใช้ทาง Discord
 
-[สนับสนุน ECU](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[สนับสนุน ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [ไคลเอนต์ที่รองรับ](#clients) · [การติดตั้งและอัปเดต](#installation) · [เอดิเตอร์และ Unreal MCP](#mcp) · [สร้างปลั๊กอินตัวแรก](#first-plugin) · [เวิร์กโฟลว์](#workflows) · [บิลด์โปรเจกต์หรือปลั๊กอิน](#build) · [เอเจนต์และแนวทางพัฒนาใน Unreal](#agents) · [ฮุกและความปลอดภัย](#hooks) · [การตั้งค่าและเครื่องมือ](#settings) · [การแก้ปัญหา](#troubleshooting) · [คำถามที่พบบ่อย](#faq) · [การร่วมพัฒนาและการขอความช่วยเหลือ](#contribute)
 

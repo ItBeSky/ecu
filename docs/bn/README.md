@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 পৃষ্ঠপোষকদের সহায়তায় আমরা বাস্তব Unreal Engine প্রকল্পে ECU-এর সামঞ্জস্য পরীক্ষা করি। নমুনা প্রকল্প শেয়ার করতে বা পরীক্ষায় সাহায্য করতে চাইলে Discord-এ আপনার প্ল্যাটফর্ম, ইঞ্জিনের সংস্করণ ও ক্লায়েন্টের নাম জানান।
 
-[ECU-কে সহায়তা করুন](../../SPONSORING.md) · [Patreon](https://www.patreon.com/cw/mrbusysky) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU-কে সহায়তা করুন](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [সমর্থিত ক্লায়েন্ট](#clients) · [ইনস্টলেশন ও আপডেট](#installation) · [এডিটর ও Unreal MCP](#mcp) · [আপনার প্রথম প্লাগইন](#first-plugin) · [কাজের ধারা](#workflows) · [প্রকল্প বা প্লাগইন বিল্ড করা](#build) · [এজেন্ট ও Unreal Engine-এর নিয়মাবলি](#agents) · [হুক ও নিরাপত্তা](#hooks) · [সেটিংস ও টুল](#settings) · [সমস্যা সমাধান](#troubleshooting) · [সাধারণ প্রশ্ন](#faq) · [অবদান ও সহায়তা](#contribute)
 
