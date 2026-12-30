@@ -158,9 +158,9 @@ Controlla la struttura dei moduli, le dipendenze e gli eventuali conflitti tra i
 
 ## Flussi di lavoro
 
-La tabella presenta 43 flussi di lavoro e due nomi precedenti del comando per il pannello Dettagli nella sintassi di Claude Code. Sostituisci `/ecu:` con `$ecu:` in Codex, con `/ecu-` in Antigravity e con `ecu-` per le skill portabili. Richiedi esplicitamente la compilazione, la creazione del pacchetto di gioco e l’ispezione dei materiali.
+La tabella presenta 44 flussi di lavoro e due nomi precedenti del comando per il pannello Dettagli nella sintassi di Claude Code. Sostituisci `/ecu:` con `$ecu:` in Codex, con `/ecu-` in Antigravity e con `ecu-` per le skill portabili. Richiedi esplicitamente la compilazione, la creazione del pacchetto di gioco e l’ispezione dei materiali.
 
-Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al client di scegliere automaticamente fra 42 voci per ciascun formato. Verifica nella sessione quale voce ha scelto.
+Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al client di scegliere automaticamente fra 43 voci per ciascun formato. Verifica nella sessione quale voce ha scelto.
 
 | Comando | Funzione |
 | --- | --- |
@@ -199,6 +199,7 @@ Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al
 | `/ecu:trace-gameplay-ui <question>` | Analizza il focus, l’instradamento degli input, le chiamate ripetute alla stessa callback e i valori errati visualizzati in UMG, Slate e CommonUI senza modificare il gioco o l’editor. |
 | `/ecu:fab <question>` | Cerca prodotti e venditori su Fab e consulta la tua libreria. Confronta i prezzi per licenza e la compatibilità e spiega lo stato dell’importazione in base ai dati disponibili, senza scaricare nulla. Se chiedi di importare un contenuto specifico, mostra i dettagli e attende la tua approvazione prima di scaricarlo. |
 | `/ecu:fix-crash <symptom or report>` | Verifica che il rapporto di arresto anomalo corrisponda alla build, riproduce il problema e testa una correzione mirata. |
+| `/ecu:optimize-level [scope]` | Verifica 40 impostazioni di mesh statiche, illuminazione e vegetazione nel livello caricato o negli attori selezionati senza apportare modifiche. |
 | `/ecu:profile <scenario and metric>` | Confronta misurazioni ripetibili e segnala i risultati non conclusivi. |
 | `/ecu:upgrade-engine <current> to <target>` | Valuta la compatibilità, i target di compilazione e le opzioni di ripristino. La prima analisi avviene in sola lettura. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleziona progetto e target, avvia la compilazione o prepara uno script di avvio. Su richiesta crea il pacchetto del plugin da una copia isolata. |

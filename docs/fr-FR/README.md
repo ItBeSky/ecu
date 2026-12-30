@@ -158,9 +158,9 @@ Vérifiez l’organisation des modules, les dépendances et les éventuels confl
 
 ## Flux de travail
 
-Le tableau présente 43 flux de travail et deux anciens noms de la commande du panneau Détails dans la syntaxe de Claude Code. Remplacez `/ecu:` par `$ecu:` dans Codex, par `/ecu-` dans Antigravity et par `ecu-` pour les skills portables. Demandez explicitement la compilation, la création du paquet du jeu et l’inspection des matériaux.
+Le tableau présente 44 flux de travail et deux anciens noms de la commande du panneau Détails dans la syntaxe de Claude Code. Remplacez `/ecu:` par `$ecu:` dans Codex, par `/ecu-` dans Antigravity et par `ecu-` pour les skills portables. Demandez explicitement la compilation, la création du paquet du jeu et l’inspection des matériaux.
 
-Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent la sélection automatique de 42 entrées par format. Vérifiez dans la session laquelle le client a retenue.
+Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent la sélection automatique de 43 entrées par format. Vérifiez dans la session laquelle le client a retenue.
 
 | Commande | Fonction |
 | --- | --- |
@@ -199,6 +199,7 @@ Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent
 | `/ecu:trace-gameplay-ui <question>` | Analyse le focus, le routage des entrées, les appels répétés à une même fonction de rappel et les valeurs affichées à tort dans UMG, Slate et CommonUI sans modifier le jeu ni l’éditeur. |
 | `/ecu:fab <question>` | Recherche des produits et des vendeurs sur Fab et consulte votre bibliothèque. Compare les prix par licence et la compatibilité, puis explique l’état de l’importation d’après les données disponibles, sans rien télécharger. Sur demande explicite, ECU présente les options d’importation du contenu choisi et attend votre accord avant le téléchargement. |
 | `/ecu:fix-crash <symptom or report>` | Vérifie que le rapport d’incident correspond à la version compilée, reproduit le plantage et teste une correction ciblée. |
+| `/ecu:optimize-level [scope]` | Vérifie 40 réglages de maillages statiques, d’éclairage et de végétation dans le niveau chargé ou sur les acteurs sélectionnés, sans rien modifier. |
 | `/ecu:profile <scenario and metric>` | Compare des mesures reproductibles et signale les résultats non concluants. |
 | `/ecu:upgrade-engine <current> to <target>` | Évalue la compatibilité, les cibles de compilation et les possibilités de restauration. La première analyse se fait en lecture seule. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Sélectionne le projet et la cible, lance la compilation ou prépare un script à exécuter plus tard. Peut aussi créer le paquet du plugin à partir d’une copie isolée. |

@@ -207,7 +207,9 @@ test('audit counts the generated catalog and attributes shared reads once per re
   const { skills, agents, guides, current, perReader } = auditContext(files);
   assert.equal(Object.keys(skills).length, files.filter((f) => f.path.endsWith('/SKILL.md')).length);
   assert.equal(Object.keys(agents).length, 4);
-  assert.equal(Object.keys(guides).length, 41);
+  assert.equal(Object.keys(guides).length, 43);
+  assert.ok(guides['skills/optimize-level/references/checks.md'] > 0);
+  assert.ok(guides['skills/optimize-level/references/evidence.md'] > 0);
   const readsRendering = (reader) => reader.guides.includes('rendering-lighting.md');
   assert.deepEqual(Object.keys(skills).filter((name) => readsRendering(skills[name])), ['profile']);
   assert.ok(!Object.values(agents).some(readsRendering));
