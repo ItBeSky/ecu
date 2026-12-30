@@ -4,6 +4,8 @@ Use this guide only for Sequencer or Movie Render Graph diagnosis and review of 
 
 Use supplied records only. Keep the sequence, shot, playback world and job together. No discovery, Python, editor calls, renders, edits or saves. Never retain PIE objects across teardown.
 
+For a suspected camera jump, apply [multi-frame visual verification](build-and-test.md#multi-frame-visual-verification) to supplied output frames spanning the cut. Report the observed transition in the View row.
+
 **Return exactly one Markdown table.** Start with the header below. Answer each question in its verdict cell. Stop after the **Evidence needed** row. No heading, preamble, recap or separate conclusion.
 
 Report the recorded timeline even for a proposed fix. Mark unrecorded selection, resolution and view **unknown** per tick.

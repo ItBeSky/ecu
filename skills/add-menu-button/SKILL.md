@@ -16,7 +16,7 @@ Request: `$ARGUMENTS`
    - Folder right-click: `ContentBrowser.FolderContextMenu`
 
    For any other place, find the real name with the MCP's Slate inspection, rather than guessing.
-4. **Test first.** Put the action's logic in a plain function or subsystem method, and write an automation test for it (`ecu:ue-test-writer`). For a Content Browser action, the test passes in asset data rather than relying on the current selection.
+4. **Test first.** Put the action's logic in a plain function or subsystem method. Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Have it write an automation test for the action. For a Content Browser action, the test passes in asset data rather than relying on the current selection.
 5. **Register** in `RegisterMenus()`, called from `UToolMenus::RegisterStartupCallback`, inside an `FToolMenuOwnerScoped`. In `ShutdownModule`, call `UToolMenus::UnRegisterStartupCallback(this)` and `UToolMenus::UnregisterOwner(this)`.
    - Labels and tooltips are `LOCTEXT`.
    - The action is undoable when it changes anything (`FScopedTransaction` + `Modify()`).

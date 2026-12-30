@@ -175,7 +175,7 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 | Komut | İşlev |
 | --- | --- |
 | `/ecu:doctor [folder]` | Ortamı denetler ve düzeltmeler önerir |
-| `/ecu:plan <what>` | Modülleri ve testleri planlar, ardından onay bekler |
+| `/ecu:plan <what>` | Modülleri ve testleri planlar, ardından onayınızı bekler. İzninizle her aşamadaki ilerlemeyi aynı plana kaydeder ve istediğinizde çalışmaya kaldığı yerden devam eder. |
 | `/ecu:new-editor-plugin <Name> [what]` | Editor, Runtime veya her iki modül türünü de içeren bir eklentinin yapısını gösterir ve eklentiyi oluşturur |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Modül ekler ve eklenti tanım dosyasını günceller |
 | `/ecu:add-menu-button <where> <label>` | Menüye veya araç çubuğuna bir işlem ekler |
@@ -215,8 +215,8 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Hedefi seçip derlemeyi başlatır veya bir başlatma betiği hazırlar |
 | `/ecu:validate-content <scope>` | Varlıkları mevcut C++ doğrulayıcılarıyla denetler |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Oyunu arşivler ve isteğe bağlı olarak başlangıç haritasını test eder |
-| `/ecu:test [filter]` | Otomasyon testlerini editörde veya grafik arayüzü olmadan çalıştırır. Oyun yeniden başlatıldığında envanterin geri yüklenip yüklenmediğini incelerken öğe kimliklerini (ID) yalnızca sunulan kayıtlardan karşılaştırır. |
-| `/ecu:review [base or files]` | Değişiklikleri bağımsız olarak inceler ve bulguları önem sırasına koyar |
+| `/ecu:test [filter]` | Otomasyon testlerini editörde veya grafik arayüzü olmadan çalıştırır. Oyun yeniden başlatıldığında envanterin geri yüklenip yüklenmediğini incelerken öğe kimliklerini (ID) yalnızca sunulan kayıtlardan karşılaştırır. Hareketi veya titremeyi değerlendirirken olay öncesindeki, sırasındaki ve sonrasındaki kareleri inceler. |
+| `/ecu:review [base or files]` | Bulguları önem derecesine göre sıralar. İnceleme türünü ayrıca belirtir (bağımsız inceleme, öz inceleme veya doğrulanamadı). Onaylanan düzeltmeleri en fazla üç turda yeniden denetler. |
 | `/ecu:fix-bug <what goes wrong>` | Hatayı bir testle yeniden üretir ve düzeltmeyi doğrular |
 | `/ecu:refactor <what>` | Davranışı koruyarak kodu yeniden düzenler |
 | `/ecu:refactor-clean [scope]` | Yalnızca kullanılmadığı doğrulanan kodu onayınızla kaldırır |
@@ -297,9 +297,9 @@ Oyun paketleme ayrı bir işlemdir. Örnekteki haritayı kendi başlangıç hari
 | ECU | İşlev |
 | --- | --- |
 | `ecu:ue-planner` | Modülleri, sorumlulukları ve testleri planlar |
-| `ecu:ue-test-writer` | Uygulama kodundan önce otomasyon testlerini yazar |
+| `ecu:ue-test-writer` | Uygulamaya geçmeden önce otomasyon testlerini yazar ve yalnızca kendisine atanan test dosyalarını düzenler |
 | `ecu:ue-build-resolver` | Derleme hatalarını en az değişiklikle giderir |
-| `ecu:ue-cpp-reviewer` | C++ kodunu değiştirmeden bağımsız bir inceleme yapar |
+| `ecu:ue-cpp-reviewer` | C++ kodunu değiştirmeden inceler. İnceleme ancak yazardan başka bir inceleyici güncel değişiklikleri gereksinimlerle karşılaştırdığında bağımsız sayılır. |
 
 Taşınabilir becerileri kullanan istemciler her rol için bir kılavuz alır. Ortak `unreal-standards` ve `unreal-mcp` becerileri kuralları ve editör entegrasyonunu açıklar. Oynanış kodunu C++ ile yazın, Python dilini yalnızca editörde kullanın ve simgeleri yeniden adlandırırken Blueprint başvurularını koruyun.
 

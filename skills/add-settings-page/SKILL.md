@@ -14,7 +14,7 @@ Request: `$ARGUMENTS`
    - For values the game needs, use an appropriate runtime config such as `config = Game, defaultconfig` in a Runtime module. Verify the intended game target separately.
 
    Never put secrets in settings. Check existing container overrides before predicting page placement.
-3. **Tests first** (`ecu:ue-test-writer`): the code that reads each setting behaves correctly with its default and with a changed value. Change values on a test copy, never on the real defaults.
+3. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Test that the code reading each setting behaves correctly with its default and with a changed value. Change values on a test copy, never on the real defaults.
 4. Write the code:
    - `U<Plugin>Settings final : public UDeveloperSettings`, in the feature's folder, with `GetCategoryName()` returning `"Plugins"` and a `DisplayName` in `meta`.
    - Each setting is a `UPROPERTY(config, EditAnywhere, Category = "...")` with a default member initializer, a JavaDoc comment (it becomes the tooltip), and `ClampMin`/`ClampMax` meta for numbers.

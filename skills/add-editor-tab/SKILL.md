@@ -12,7 +12,7 @@ Request: `$ARGUMENTS`
    - what it shows;
    - what each control does;
    - which plain class or subsystem holds the logic.
-3. **Tests first** (`ecu:ue-test-writer`): test the logic class directly, and add one test that the widget builds: `SNew(S<Name>Panel)` is valid.
+3. **Tests first.** Give `ecu:ue-test-writer` the exact test file paths it alone may edit. Test the logic class directly, and add one test that the widget builds: `SNew(S<Name>Panel)` is valid.
 4. Write the code:
    - `S<Name>Panel : public SCompoundWidget` in the feature's folder (`Private/<Feature>/`), with `Construct` under 50 lines (helper functions build each section).
    - Tab registration in `StartupModule`, using a `static const FName` tab ID, `RegisterNomadTabSpawner(...).SetDisplayName(LOCTEXT(...)).SetMenuType(ETabSpawnerMenuType::Hidden)`. Call `UnregisterNomadTabSpawner` in `ShutdownModule`.

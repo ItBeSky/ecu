@@ -126,7 +126,7 @@ The name is a pun. A car’s ECU runs the engine, and this one helps you work in
 | What you get | |
 | --- | --- |
 | **44 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **47 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, review mesh, lighting and foliage settings, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
-| **4 specialist roles** | Planner, test writer, build-error fixer and independent C++ reviewer. The plugins support agents and portable clients receive role guides. |
+| **4 specialist roles** | Planner, test writer, build-error fixer and read-only C++ reviewer. The plugins support agents and portable clients receive role guides. |
 | **39 rule files** plus two Fab guides for [comparison](skills/unreal-mcp/references/fab.md) and [installation](skills/unreal-mcp/references/fab-install.md), **41 references** in total | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
 | **Hooks** | The three managed plugins include session, edit and review checks. Optional portable integrations vary by client. |
 | **16 helper scripts** | Engine discovery, scaffolding, version checks, native builds, plugin packaging, headless tests, evidence checks, module analysis, CoreRedirects and installers |
@@ -425,7 +425,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:doctor [folder]` | Checks Node, project, engine, toolchain, Unreal MCP, clang-format and `.gitignore`, with fixes |
 | `/ecu:install-rules` | Claude Code only. Installs common rules and an index for C++ and descriptors, with specialty guides scoped to matching paths |
 | **Plan and scaffold** | |
-| `/ecu:plan <what>` | Restates the request, checks the project, plans the module layout and steps, saves the plan, and **waits for your OK** |
+| `/ecu:plan <what>` | Checks the project, plans modules, steps and tests, then **waits for your OK**. With permission, ECU records milestones in the same plan so you can ask to resume it. |
 | `/ecu:new-editor-plugin <Name> [what]` | Plan and preview an Editor, Runtime or mixed plugin, then scaffold, build, test and review it |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Preview and add an Editor or Runtime module and update the plugin descriptor |
 | `/ecu:add-menu-button <where> <label>` | Tools menu, toolbar, or Content Browser menu entry |
@@ -470,8 +470,8 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:validate-content <scope>` | Review cross-asset links from supplied records or run existing C++ validators on explicitly requested assets |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Package a fresh game archive and optionally check the startup map. Use `Shipping` in place of `Development` to request it explicitly. |
 | **Test, review and improve** | |
-| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. For a playthrough review, compare inventory IDs across the restart using only the supplied records. |
-| `/ecu:review [base or files]` | An independent review with CRITICAL/HIGH/MEDIUM/LOW findings, and fix rounds until no CRITICAL or HIGH remain |
+| `/ecu:test [filter]` | Run automation in the editor or headless and report each result. The headless helper can check the exact set of expected tests. For a playthrough review, compare inventory IDs across the restart using only the supplied records. For motion or flicker, ECU checks frames before, during and after the event. |
+| `/ecu:review [base or files]` | Ranks findings by severity (CRITICAL/HIGH/MEDIUM/LOW). Reports independent review, self-review or unverified status separately from the verdict. Rechecks approved fixes for up to three rounds. |
 | `/ecu:fix-bug <what goes wrong>` | Reproduces the bug as a failing test, makes the smallest fix, and proves it |
 | `/ecu:refactor <what>` | The same behavior in a better shape, in small tested steps, with CoreRedirects for renames |
 | `/ecu:refactor-clean [scope]` | Finds dead code and leftovers, and removes only what you approve, with evidence |
@@ -524,9 +524,9 @@ Agents are separate workers with their own context. **None of them talk to the e
 | Agent | Role |
 | --- | --- |
 | `ecu:ue-planner` | Plans the module layout and classes, each with one job, plus tests and in-editor checks. Writes no code |
-| `ecu:ue-test-writer` | Writes automation tests before the feature |
+| `ecu:ue-test-writer` | Writes automation tests before implementation, editing only the assigned test files |
 | `ecu:ue-build-resolver` | Fixes build errors with the smallest change. Never disables warnings or edits the engine |
-| `ecu:ue-cpp-reviewer` | An independent review, with no shell and no editing |
+| `ecu:ue-cpp-reviewer` | Reviews C++ without shell access or edits. Only a reviewer who did not author the changes and checked them against the current requirements can report an independent review. |
 
 ## The Unreal standard
 

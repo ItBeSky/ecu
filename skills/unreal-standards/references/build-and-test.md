@@ -146,6 +146,17 @@ Use this check when the developer requests an end-to-end playthrough. Select one
 
 Report archive, startup, restored state and gameplay completion independently. A lost item, wrong map, duplicate interaction or blocked route fails the affected check even when the process exits zero. Stop on an unexpected profile, build or save destination.
 
+## Multi-frame visual verification
+
+Use this check only when the claim depends on change over time. A single frame can show a static defect. It cannot establish flicker, smooth motion or sustained visibility.
+
+Use existing evidence first. In workflows limited to supplied records only, perform no discovery, editor calls or new captures. If those records are insufficient, ask for the smallest existing sequence that covers the gap and stop. For live work, stay within the authorized checks. This guidance grants no permission to launch, capture or edit.
+
+1. Identify the expected event and observable change. Check the subject, world and actual camera or camera path against a visible reference in the scene. A headless test, property value or projected position cannot establish appearance.
+2. Inspect a short sequence of rendered frames before, during and after the event. Record the source, frame IDs or timestamps, sampling interval and gaps. Check that sampling can resolve the symptom. A blank capture, startup view, wrong camera or missing critical frame leaves the affected claim unverified.
+3. For a baseline and candidate, align by event or playback time. Match the view, inputs, resolution, quality, exposure and warm-up except for the intended change. If controls differ or sampling is too sparse, mark the comparison inconclusive. Keep capture overhead outside performance timing samples.
+4. Report expected and observed behavior with the relevant frame range. For example, a shadow vanishing for one frame while the receiver stays visible establishes a dropout in that view. The cause needs separate evidence. If the symptom was not reproduced, limit that finding to the observed interval. Do not claim it is fixed from a clean sample alone.
+
 ## Reading run evidence
 
 The `check-evidence.mjs` helper reads one new English UE 5.9 log up to 64 MiB and writes JSON to stdout. Pass the start time in UTC epoch milliseconds recorded immediately **before** the operation. Use a fresh file for each requested run. Reuse that same file for analysis. If the format, timestamp, scope or result is ambiguous, inspect the corresponding run manually. Never infer success from exit zero alone.

@@ -175,7 +175,7 @@ Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi k
 | Lệnh | Mục đích |
 | --- | --- |
 | `/ecu:doctor [folder]` | Kiểm tra môi trường và đề xuất cách khắc phục |
-| `/ecu:plan <what>` | Lên kế hoạch cho mô-đun và kiểm thử rồi chờ phê duyệt |
+| `/ecu:plan <what>` | Lập kế hoạch cho mô-đun và kiểm thử rồi chờ bạn phê duyệt. Khi được phép, ECU ghi tiến độ của từng mốc vào cùng kế hoạch để tiếp tục công việc khi bạn yêu cầu. |
 | `/ecu:new-editor-plugin <Name> [what]` | Xem trước và tạo plugin Editor, Runtime hoặc kết hợp cả hai |
 | `/ecu:add-module <plugin> <Name> [Type] [LoadingPhase]` | Thêm mô-đun và cập nhật tệp mô tả |
 | `/ecu:add-menu-button <where> <label>` | Thêm thao tác vào trình đơn hoặc thanh công cụ |
@@ -215,8 +215,8 @@ Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi k
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Chọn đích rồi biên dịch hoặc chuẩn bị tệp khởi chạy |
 | `/ecu:validate-content <scope>` | Dùng các bộ kiểm tra C++ hiện có để xác thực tài nguyên |
 | `/ecu:package-game Win64 Development [--smoke <map>]` | Đóng gói trò chơi và tùy chọn kiểm tra bản đồ khởi động |
-| `/ecu:test [filter]` | Chạy kiểm thử tự động trong trình biên tập hoặc không có giao diện. Khi xem xét việc khôi phục kho đồ sau khi khởi động lại trò chơi, chỉ đối chiếu ID vật phẩm trong các bản ghi được cung cấp. |
-| `/ecu:review [base or files]` | Rà soát độc lập và xếp hạng vấn đề theo mức độ nghiêm trọng |
+| `/ecu:test [filter]` | Chạy kiểm thử tự động trong trình biên tập hoặc không có giao diện. Khi xem xét việc khôi phục kho đồ sau khi khởi động lại trò chơi, chỉ đối chiếu ID vật phẩm trong các bản ghi được cung cấp. Khi đánh giá chuyển động hoặc hiện tượng nhấp nháy, ECU kiểm tra các khung hình trước, trong và sau sự kiện. |
+| `/ecu:review [base or files]` | Phân loại vấn đề theo mức độ nghiêm trọng và báo riêng kết quả xác minh hình thức rà soát (độc lập, tác giả tự rà soát hoặc chưa xác minh). Kiểm tra lại các sửa đổi đã được phê duyệt trong tối đa ba vòng. |
 | `/ecu:fix-bug <what goes wrong>` | Tái hiện lỗi bằng kiểm thử rồi xác minh cách sửa |
 | `/ecu:refactor <what>` | Tổ chức lại mã mà vẫn giữ nguyên hành vi |
 | `/ecu:refactor-clean [scope]` | Chỉ xóa mã đã xác nhận là không dùng sau khi được phê duyệt |
@@ -297,9 +297,9 @@ Trò chơi được đóng gói riêng. Thay bản đồ mẫu bằng bản đ�
 | ECU | Mục đích |
 | --- | --- |
 | `ecu:ue-planner` | Thiết kế mô-đun, phân chia trách nhiệm và lên kế hoạch kiểm thử |
-| `ecu:ue-test-writer` | Viết kiểm thử tự động trước khi triển khai |
+| `ecu:ue-test-writer` | Viết kiểm thử tự động trước khi triển khai và chỉ chỉnh sửa các tệp kiểm thử được giao |
 | `ecu:ue-build-resolver` | Sửa lỗi biên dịch với ít thay đổi nhất |
-| `ecu:ue-cpp-reviewer` | Rà soát C++ độc lập mà không chỉnh sửa mã |
+| `ecu:ue-cpp-reviewer` | Rà soát mã C++ mà không chỉnh sửa. Việc rà soát chỉ được coi là độc lập khi người không tham gia viết mã đối chiếu các thay đổi hiện tại với yêu cầu. |
 
 Các ứng dụng dùng kỹ năng độc lập nhận hướng dẫn theo vai trò. Hai kỹ năng chung `unreal-standards` và `unreal-mcp` hướng dẫn về quy ước và tích hợp trình biên tập. Viết logic trò chơi bằng C++, chỉ dùng Python trong trình biên tập và bảo toàn tham chiếu Blueprint khi đổi tên ký hiệu.
 
