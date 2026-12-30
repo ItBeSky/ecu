@@ -79,7 +79,7 @@ ECU supports **22 installer targets**. Choose a target ID in parentheses. The th
 | Optional hooks | Grok Build editor / Cursor (`cursor`), OpenCode (`opencode`), GitHub Copilot (`copilot`), Grok Build terminal (`grok`), Qwen Code (`qwen`), Mistral Vibe (`mistral-vibe`), Hermes Agent (`hermes`), OpenClaw (`openclaw`), Kiro (`kiro`), Pi Coding Agent (`pi`) |
 | Skills only | Zed (shared Agent Skills) (`zed`), JoyCode (`joycode`), AdaL (`adal`), Trae (`trae`), DeepSeek Harness (`deepseek`) |
 
-All 19 portable targets get 43 workflows, two compatibility commands, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
+All 19 portable targets get 44 workflows, two compatibility commands, two supporting skills and four role guides. Ask your client to use `ecu-plan` or `ecu-doctor`. Command syntax and skill discovery vary by client. Role guides describe separate review passes and do not start subagents.
 
 To preview adding Cursor and OpenCode to the current project, run this from its root. Remove `--dry-run` after reviewing the paths.
 
@@ -126,7 +126,7 @@ The name is a pun. A car’s ECU runs the engine, and this one helps you work in
 
 | What you get | |
 | --- | --- |
-| **43 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **46 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
+| **44 shared workflows** across all clients. Two Details compatibility commands and one setup command bring Claude Code and Codex to **47 commands** each. | Plan, inspect gameplay Blueprints, create or edit Actor Blueprints, review Blueprint Undo and Redo, diagnose missing assets and packaging failures, compare Fab listings, preview content imports for your approval, review Game Features and level switches, diagnose gameplay abilities, trace skeletal animation, gameplay UI, Mass Entity updates, Smart Object claims and PCG graphs, check generated level layouts, review mesh, lighting and foliage settings, inspect materials and shaders, scaffold plugins and modules, add menus, tabs, Details panels, settings pages, asset types, commandlets and MCP toolsets, add multiplayer features, online services and dedicated servers, build, validate content, package games, test, review, fix bugs, refactor, clean up, plan backends, automate editor batches, investigate crashes, profile and assess upgrades |
 | **4 specialist roles** | Planner, test writer, build-error fixer and independent C++ reviewer. The plugins support agents and portable clients receive role guides. |
 | **39 rule files** plus two Fab guides for [comparison](skills/unreal-mcp/references/fab.md) and [installation](skills/unreal-mcp/references/fab-install.md), **41 references** in total | Epic's coding standard, engine practices, Blueprint diagnosis, Actor Blueprint creation and single-scope edits, Enhanced Input, UE 5.9 plugin opt-ins, gameplay abilities, skeletal animation, rigging, Sequencer and Movie Render Graph, materials, rendering and lighting, RDG and compute shaders, Gameplay Tags, gameplay UI, local saves, NPC AI, Niagara, PCG, Landscape, foliage, Grooms, Geometry Scripting, collision and Chaos physics, World Partition, Data Layers and One File Per Actor, Game Features and Modular Gameplay, Mass Entity and Smart Objects, modularity, multiplayer, online services, backend services, editor Python, Windows/macOS/Linux, plugin structure, editor extensions, asset naming, git, build and test, plugin packaging, security, UE6 readiness |
 | **Hooks** | The three managed plugins include session, edit and review checks. Optional portable integrations vary by client. |
@@ -453,6 +453,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:trace-gameplay-ui <question>` | Traces focus, input, repeated callbacks and incorrect values in UMG, Slate and CommonUI without changing the game or editor. |
 | `/ecu:fab <question>` | Searches Fab listings, sellers and your library, compares licenses and compatibility, and explains import status. On explicit request, previews a named content import and asks for approval before downloading |
 | `/ecu:fix-crash <symptom or report>` | Match crash evidence to the build, reproduce the cause and check a focused fix |
+| `/ecu:optimize-level [scope]` | Run 40 read-only checks on the loaded level or selected actors. Review 20 static mesh, 8 lighting and 12 foliage settings. |
 | `/ecu:profile <scenario and metric>` | Compare repeatable measurements and flag inconclusive results |
 | `/ecu:upgrade-engine <current> to <target>` | Assess compatibility, target builds and recovery in a read-only first pass |
 | **Build** | |
@@ -493,6 +494,7 @@ ECU creates a source plugin in `Plugins/OrbitCheck/`. By default, UE 5.9 package
 
 | Question | What to supply and how to read the answer |
 | --- | --- |
+| “Which settings should I review on the selected actors?” | Run `/ecu:optimize-level selected actors`. The report groups repeated assets and lists the actors and components that use them. An empty selection stays empty. A match flags a setting for review without measuring its performance cost or changing the project. |
 | “Why did packaging fail?” | Supply the UAT and cook logs to `/ecu:diagnose-packaging-failure`. Exit 25 and a missing `/Game/Maps/Lobby` at `COOK` establish the failure. They do not explain why the package is missing or whether an archive or launch followed. Leave the cache intact. |
 | “Why is an item missing from an existing build?” | Give `/ecu:diagnose-missing-assets` the row lookup and package inventory for that build. A missing row and a valid row pointing to an excluded package need separate diagnoses. |
 | “Did my inventory survive a restart?” | Ask `/ecu:test` to review the two records only. Match the build, profile and checkpoint, then compare item IDs. If two items became one, inventory restoration failed even if both processes exited cleanly. |
@@ -613,14 +615,14 @@ The hooks watch each tool's file-editing tools, not shell commands.
 | --- | --- | --- | --- |
 | Manual install | Local marketplace or plugin folder | Local marketplace | `install-antigravity.mjs` |
 | Run a command | `/ecu:plan` | `$ecu:plan` | `/ecu-plan` |
-| Commands | 46 including `install-rules` | 46 including `install-agents` | 45 |
+| Commands | 47 including `install-rules` | 47 including `install-agents` | 46 |
 | Agents | Included | `$ecu:install-agents` | Included, as subagents |
 | Always-on standard | Optional, with `/ecu:install-rules` | Loads as a skill when relevant | Includes C++, `Build.cs`, descriptors and scripts under `Content/Python/` |
 | Hooks | Automatic | After you trust them in `/hooks` | Automatic |
 | Unreal MCP from a terminal | `.mcp.json` | `.codex/config.toml` | Antigravity's MCP config |
 | Plans and handoffs | `.claude/plans/` | `.agents/plans/` | `.agents/plans/` |
 
-In each layout, 42 entries are eligible for automatic selection. Actual selection depends on the client and the request. All clients share 43 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 48 skill folders. Antigravity and each portable target have 47. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
+In each layout, 43 entries are eligible for automatic selection. Actual selection depends on the client and the request. All clients share 44 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 49 skill folders. Antigravity and each portable target have 48. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
 
 ## Settings
 

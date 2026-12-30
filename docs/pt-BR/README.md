@@ -158,9 +158,9 @@ Confira a estrutura dos módulos, as dependências e os possíveis conflitos de 
 
 ## Fluxos de trabalho
 
-A tabela mostra 43 fluxos de trabalho e dois nomes anteriores do comando do painel Detalhes na sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
+A tabela mostra 44 fluxos de trabalho e dois nomes anteriores do comando do painel Detalhes na sintaxe do Claude Code. Substitua `/ecu:` por `$ecu:` no Codex, por `/ecu-` no Antigravity e por `ecu-` nas skills portáteis. Solicite explicitamente a compilação, o empacotamento do jogo e a inspeção de materiais.
 
-As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que o cliente escolha automaticamente entre 42 entradas em cada formato. Confira na sessão qual delas o cliente escolheu.
+As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que o cliente escolha automaticamente entre 43 entradas em cada formato. Confira na sessão qual delas o cliente escolheu.
 
 | Comando | Função |
 | --- | --- |
@@ -199,6 +199,7 @@ As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que 
 | `/ecu:trace-gameplay-ui <question>` | Investiga o foco, o encaminhamento de entradas, a execução repetida de callbacks e os valores incorretos exibidos em UMG, Slate e CommonUI sem alterar o jogo nem o editor. |
 | `/ecu:fab <question>` | Busca produtos e vendedores no Fab e consulta sua biblioteca. Compara preços por licença e compatibilidade e explica o estado da importação com base nos registros, sem baixar arquivos. Se você solicitar a importação de um conteúdo específico, o ECU mostrará os detalhes e aguardará sua aprovação antes de baixar os arquivos. |
 | `/ecu:fix-crash <symptom or report>` | Confere se o relatório de falha corresponde à compilação, reproduz o problema e verifica uma correção pontual. |
+| `/ecu:optimize-level [scope]` | Verifica 40 configurações de malhas estáticas, iluminação e vegetação no nível carregado ou nos atores selecionados sem fazer alterações. |
 | `/ecu:profile <scenario and metric>` | Compara medições reproduzíveis e indica quando os resultados são inconclusivos. |
 | `/ecu:upgrade-engine <current> to <target>` | Avalia a compatibilidade, os alvos de compilação e as opções de recuperação. A primeira análise não altera o projeto. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Seleciona o projeto e o alvo, compila ou prepara um script para execução posterior e, se solicitado, empacota o plugin a partir de uma cópia isolada. |

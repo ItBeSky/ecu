@@ -1,0 +1,150 @@
+{
+  "reads": [
+    ["Level.FindActors",{"filter":{"bLoadedOnly":true,"actorType":{"refPath":"/Script/Engine.StaticMeshActor"}}},[{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0","label":"SM_SkySphere","nativeClass":{"refPath":"/Script/Engine.StaticMeshActor"},"bActorIsEditorOnly":false},{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0","label":"Floor","nativeClass":{"refPath":"/Script/Engine.StaticMeshActor"},"bActorIsEditorOnly":false}]],
+    ["Level.FindActors",{"filter":{"bLoadedOnly":true,"actorType":{"refPath":"/Script/Engine.Light"}}},[{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0","label":"DirectionalLight","nativeClass":{"refPath":"/Script/Engine.DirectionalLight"},"bActorIsEditorOnly":false},{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0","label":"PointLight","nativeClass":{"refPath":"/Script/Engine.PointLight"},"bActorIsEditorOnly":false}]],
+    ["Level.FindActors",{"filter":{"bLoadedOnly":true,"actorType":{"refPath":"/Script/Engine.SkyLight"}}},[{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0","label":"SkyLight","nativeClass":{"refPath":"/Script/Engine.SkyLight"},"bActorIsEditorOnly":false}]],
+    ["Level.FindActors",{"filter":{"bLoadedOnly":true,"actorType":{"refPath":"/Script/Foliage.InstancedFoliageActor"}}},[{"actorPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0","label":"InstancedFoliageActor0","nativeClass":{"refPath":"/Script/Foliage.InstancedFoliageActor"},"bActorIsEditorOnly":false}]],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Engine.StaticMeshComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0"}]],
+    ["Actor.GetActorTransform",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0"}},{"translation":{"x":0,"y":0,"z":0},"rotation":{"pitch":0,"yaw":0,"roll":0},"scale3D":{"x":400,"y":400,"z":400}}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0"},"properties":["bHidden"]},{"bHidden":false}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0"},"properties":["staticMesh","bDisallowNanite","bOverrideLightMapRes","overriddenLightMapRes","overrideMaterials","bReceivesDecals","castShadow","bCastShadowAsTwoSided","bRenderCustomDepth","lightingChannels","bodyInstance.bSimulatePhysics","bodyInstance.collisionEnabled","bHiddenInGame","mobility","bCanEverAffectNavigation"]},{"staticMesh":{"refPath":"/Engine/EngineSky/SM_SkySphere.SM_SkySphere"},"bDisallowNanite":false,"bOverrideLightMapRes":false,"overriddenLightMapRes":64,"overrideMaterials":[{"refPath":"/Engine/EngineSky/M_SimpleSkyDome.M_SimpleSkyDome"}],"bReceivesDecals":true,"castShadow":true,"bCastShadowAsTwoSided":false,"bRenderCustomDepth":false,"lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"bodyInstance.bSimulatePhysics":false,"bodyInstance.collisionEnabled":"NoCollision","bHiddenInGame":false,"mobility":"Static","bCanEverAffectNavigation":true}],
+    ["StaticMesh.GetLodCount",{"mesh":{"refPath":"/Engine/EngineSky/SM_SkySphere.SM_SkySphere"}},1],
+    ["StaticMesh.IsNaniteMesh",{"mesh":{"refPath":"/Engine/EngineSky/SM_SkySphere.SM_SkySphere"}},false],
+    ["StaticMesh.GetMaterialSlots",{"mesh":{"refPath":"/Engine/EngineSky/SM_SkySphere.SM_SkySphere"}},["M_Sky_Panning_Clouds2"]],
+    ["Object.GetProperties",{"instance":{"refPath":"/Engine/EngineSky/SM_SkySphere.SM_SkySphere"},"properties":["naniteSettings.bEnabled","staticMaterials[0].materialInterface","staticMaterials[0].materialSlotName"]},{"naniteSettings.bEnabled":false,"staticMaterials[0].materialInterface":{"refPath":"/Engine/EngineSky/M_Sky_Panning_Clouds2.M_Sky_Panning_Clouds2"},"staticMaterials[0].materialSlotName":"M_Sky_Panning_Clouds2"}],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Engine.StaticMeshComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0.StaticMeshComponent0"}]],
+    ["Actor.GetActorTransform",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0"}},{"translation":{"x":0,"y":0,"z":-0.5},"rotation":{"pitch":0,"yaw":0,"roll":0},"scale3D":{"x":8,"y":8,"z":8}}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0"},"properties":["bHidden"]},{"bHidden":false}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0.StaticMeshComponent0"},"properties":["staticMesh","bDisallowNanite","bOverrideLightMapRes","overriddenLightMapRes","overrideMaterials","bReceivesDecals","castShadow","bCastShadowAsTwoSided","bRenderCustomDepth","lightingChannels","bodyInstance.bSimulatePhysics","bodyInstance.collisionEnabled","bHiddenInGame","mobility","bCanEverAffectNavigation"]},{"staticMesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"},"bDisallowNanite":false,"bOverrideLightMapRes":false,"overriddenLightMapRes":64,"overrideMaterials":[{"refPath":"/Engine/OpenWorldTemplate/LandscapeMaterial/MI_ProcGrid.MI_ProcGrid"}],"bReceivesDecals":true,"castShadow":true,"bCastShadowAsTwoSided":false,"bRenderCustomDepth":false,"lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"bodyInstance.bSimulatePhysics":false,"bodyInstance.collisionEnabled":"QueryAndPhysics","bHiddenInGame":false,"mobility":"Movable","bCanEverAffectNavigation":true}],
+    ["StaticMesh.GetLodCount",{"mesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"}},1],
+    ["StaticMesh.IsNaniteMesh",{"mesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"}},false],
+    ["StaticMesh.GetMaterialSlots",{"mesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"}},["DefaultMaterial"]],
+    ["Object.GetProperties",{"instance":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"},"properties":["naniteSettings.bEnabled","staticMaterials[0].materialInterface","staticMaterials[0].materialSlotName"]},{"naniteSettings.bEnabled":false,"staticMaterials[0].materialInterface":{"refPath":"/Engine/EngineMaterials/DefaultMaterial.DefaultMaterial"},"staticMaterials[0].materialSlotName":"DefaultMaterial"}],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Engine.DirectionalLightComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0.LightComponent0"}]],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Engine.LocalLightComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0.LightComponent0"}]],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Engine.SkyLightComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0.SkyLightComponent0"}]],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0.LightComponent0"},"properties":["mobility","castShadows","bAffectsWorld","bVisible","lightingChannels","lightFunctionMaterial"]},{"mobility":"Movable","castShadows":true,"bAffectsWorld":true,"bVisible":true,"lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"lightFunctionMaterial":null}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0.LightComponent0"},"properties":["mobility","castShadows","bAffectsWorld","bVisible","lightingChannels","lightFunctionMaterial","maxDrawDistance","iESTexture"]},{"mobility":"Stationary","castShadows":true,"bAffectsWorld":true,"bVisible":true,"lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"lightFunctionMaterial":null,"maxDrawDistance":0,"iESTexture":null}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0.SkyLightComponent0"},"properties":["mobility","castShadows","bAffectsWorld","bVisible"]},{"mobility":"Movable","castShadows":true,"bAffectsWorld":true,"bVisible":true}],
+    ["Actor.GetComponents",{"actor":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0"},"bIncludeEditorOnly":false,"componentType":{"refPath":"/Script/Foliage.FoliageInstancedStaticMeshComponent"}},[{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageInstancedStaticMeshComponent_0"}]],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageType_InstancedStaticMesh_0"},"properties":["mesh","cullDistance.max","naniteOverrideMaterials","mobility","castShadow","bCastShadowAsTwoSided","bOverrideLightMapRes","overriddenLightMapRes","bodyInstance.collisionEnabled","lightingChannels","overrideMaterials"]},{"mesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"},"cullDistance.max":0,"naniteOverrideMaterials":[],"mobility":"Static","castShadow":true,"bCastShadowAsTwoSided":false,"bOverrideLightMapRes":false,"overriddenLightMapRes":8,"bodyInstance.collisionEnabled":"NoCollision","lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"overrideMaterials":[]}],
+    ["Object.GetProperties",{"instance":{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageInstancedStaticMeshComponent_0"},"properties":["staticMesh","instanceEndCullDistance","bDisallowNanite","mobility","castShadow","bCastShadowAsTwoSided","bOverrideLightMapRes","overriddenLightMapRes","bodyInstance.collisionEnabled","lightingChannels","overrideMaterials"]},{"staticMesh":{"refPath":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"},"instanceEndCullDistance":0,"bDisallowNanite":false,"mobility":"Static","castShadow":true,"bCastShadowAsTwoSided":false,"bOverrideLightMapRes":false,"overriddenLightMapRes":8,"bodyInstance.collisionEnabled":"NoCollision","lightingChannels":{"bChannel0":true,"bChannel1":false,"bChannel2":false},"overrideMaterials":[]}]
+  ],
+  "selection": [{"refPath":"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0"}],
+  "links": [{"owner":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0","type":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageType_InstancedStaticMesh_0","component":"/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageInstancedStaticMeshComponent_0","source":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor","componentMesh":"/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor","instances":1,"position":[123,37,25]}],
+  "paint": {"/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0":false,"/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0.StaticMeshComponent0":false},
+  "expected": [
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+      "checks": [
+        ["SM01","match",1],
+        ["SM02","match",{"lodCount":1,"nanite":false}],
+        ["SM03","clear",[true,false,false]],
+        ["SM04","clear","Static"],
+        ["SM05","clear",{"configured":false,"built":false,"disallowed":false}],
+        ["SM06","clear",false],
+        ["SM07","clear",false],
+        ["SM08","clear",{"enabled":false,"resolution":64}],
+        ["SM09","clear",false],
+        ["SM10","clear",[]],
+        ["SM11","clear",false],
+        ["SM12","clear","/Engine/EngineSky/SM_SkySphere.SM_SkySphere"],
+        ["SM13","clear",[]],
+        ["SM14","match",["/Engine/EngineSky/M_SimpleSkyDome.M_SimpleSkyDome"]],
+        ["SM15","match",[400,400,400]],
+        ["SM16","clear","NoCollision"],
+        ["SM17","match",true],
+        ["SM18","clear",{"actor":false,"component":false}],
+        ["SM19","match",true],
+        ["SM20","match",true]
+      ]
+    },
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_0.StaticMeshComponent0",
+      "checks": [
+        ["SM01","match",1],
+        ["SM02","match",{"lodCount":1,"nanite":false}],
+        ["SM03","clear",[true,false,false]],
+        ["SM04","match","Movable"],
+        ["SM05","clear",{"configured":false,"built":false,"disallowed":false}],
+        ["SM06","clear",false],
+        ["SM07","clear",false],
+        ["SM08","clear",{"enabled":false,"resolution":64}],
+        ["SM09","clear",false],
+        ["SM10","clear",[]],
+        ["SM11","clear",false],
+        ["SM12","clear","/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"],
+        ["SM13","clear",[]],
+        ["SM14","match",["/Engine/OpenWorldTemplate/LandscapeMaterial/MI_ProcGrid.MI_ProcGrid"]],
+        ["SM15","match",[8,8,8]],
+        ["SM16","match","QueryAndPhysics"],
+        ["SM17","match",true],
+        ["SM18","clear",{"actor":false,"component":false}],
+        ["SM19","match",true],
+        ["SM20","match",true]
+      ]
+    },
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "checks": [
+        ["L01","n/a",null],
+        ["L02","clear",{"bChannel0":true,"bChannel1":false,"bChannel2":false}],
+        ["L03","match",true],
+        ["L04","match","Movable"],
+        ["L05","clear",null],
+        ["L06","n/a",null],
+        ["L07","clear",true],
+        ["L08","clear",true]
+      ]
+    },
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.PointLight_0.LightComponent0",
+      "checks": [
+        ["L01","match",0],
+        ["L02","clear",{"bChannel0":true,"bChannel1":false,"bChannel2":false}],
+        ["L03","match",true],
+        ["L04","clear","Stationary"],
+        ["L05","clear",null],
+        ["L06","clear",null],
+        ["L07","clear",true],
+        ["L08","clear",true]
+      ]
+    },
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.SkyLight_0.SkyLightComponent0",
+      "checks": [
+        ["L01","n/a",null],
+        ["L02","n/a",null],
+        ["L03","match",true],
+        ["L04","match","Movable"],
+        ["L05","n/a",null],
+        ["L06","n/a",null],
+        ["L07","clear",true],
+        ["L08","clear",true]
+      ]
+    },
+    {
+      "actor": "/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0",
+      "component": "/Temp/Untitled_1.Untitled_1:PersistentLevel.InstancedFoliageActor_0.FoliageInstancedStaticMeshComponent_0",
+      "checks": [
+        ["F01","match",1],
+        ["F02","match",0],
+        ["F03","clear",[true,false,false]],
+        ["F04","clear","Static"],
+        ["F05","match",true],
+        ["F06","clear",{"configured":false,"built":false,"disallowed":false}],
+        ["F07","clear",false],
+        ["F08","clear",{"standard":[]}],
+        ["F09","clear",{"enabled":false,"resolution":8}],
+        ["F10","clear","/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor"],
+        ["F11","clear",{"standard":[]}],
+        ["F12","clear","NoCollision"]
+      ]
+    }
+  ]
+}

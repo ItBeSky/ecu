@@ -9,6 +9,10 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- Review 40 static mesh, lighting and foliage settings with `/ecu:optimize-level` using read-only level or selected actor evidence.
+
 ## [0.10.1] - 2026-12-29
 
 ### Fixed

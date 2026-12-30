@@ -158,9 +158,9 @@ Prüfe die Modulstruktur, die Abhängigkeiten und mögliche Namenskonflikte. Beg
 
 ## Arbeitsabläufe
 
-Die Tabelle zeigt 43 Arbeitsabläufe und zwei ältere Befehlsnamen für das Details-Panel in der Syntax von Claude Code. Ersetze `/ecu:` in Codex durch `$ecu:`, in Antigravity durch `/ecu-` und bei portablen Skills durch `ecu-`. Fordere den Build, das Erstellen des Spielpakets und die Materialprüfung ausdrücklich an.
+Die Tabelle zeigt 44 Arbeitsabläufe und zwei ältere Befehlsnamen für das Details-Panel in der Syntax von Claude Code. Ersetze `/ecu:` in Codex durch `$ecu:`, in Antigravity durch `/ecu-` und bei portablen Skills durch `ecu-`. Fordere den Build, das Erstellen des Spielpakets und die Materialprüfung ausdrücklich an.
 
-Nach den [Auswahlregeln](../../COMPATIBILITY.md#workflow-coverage) kommen in jeder Variante 42 Einträge für die automatische Auswahl infrage. Prüfe in der Sitzung, welchen der Client tatsächlich gewählt hat.
+Nach den [Auswahlregeln](../../COMPATIBILITY.md#workflow-coverage) kommen in jeder Variante 43 Einträge für die automatische Auswahl infrage. Prüfe in der Sitzung, welchen der Client tatsächlich gewählt hat.
 
 | Befehl | Funktion |
 | --- | --- |
@@ -199,6 +199,7 @@ Nach den [Auswahlregeln](../../COMPATIBILITY.md#workflow-coverage) kommen in jed
 | `/ecu:trace-gameplay-ui <question>` | Untersucht Fokus, Eingabeweiterleitung, mehrfach ausgelöste Callbacks und falsche Anzeigewerte in UMG, Slate und CommonUI, ohne Spiel oder Editor zu verändern. |
 | `/ecu:fab <question>` | Durchsucht Fab und deine Bibliothek, findet Anbieter, vergleicht Lizenzpreise und Kompatibilität und erklärt den protokollierten Importstatus, ohne etwas herunterzuladen. Auf ausdrücklichen Wunsch zeigt ECU die Importoptionen für den ausgewählten Inhalt und wartet vor dem Download auf deine Freigabe. |
 | `/ecu:fix-crash <symptom or report>` | Ordnet den Absturzbericht dem richtigen Build zu, reproduziert den Fehler und testet eine gezielte Korrektur. |
+| `/ecu:optimize-level [scope]` | Prüft 40 Einstellungen für statische Meshes, Beleuchtung und Vegetation im geladenen Level oder an ausgewählten Actors, ohne Änderungen vorzunehmen. |
 | `/ecu:profile <scenario and metric>` | Vergleicht wiederholbare Leistungsmessungen und kennzeichnet nicht eindeutige Ergebnisse. |
 | `/ecu:upgrade-engine <current> to <target>` | Prüft Kompatibilität, Build-Targets und Wiederherstellungsmöglichkeiten. Die erste Analyse lässt das Projekt unverändert. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Wählt Projekt und Build-Target aus, startet den Build oder bereitet ein Startskript vor. Erstellt auf Wunsch ein Plugin-Paket aus einer isolierten Kopie. |

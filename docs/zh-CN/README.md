@@ -158,9 +158,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 ## 工作流
 
-下表按 Claude Code 的命令格式列出 43 个工作流和细节面板命令的两个旧名称。请将 `/ecu:` 替换为所用客户端的前缀。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可移植技能使用 `ecu-`。构建、游戏打包和材质检查命令需要显式调用。
+下表按 Claude Code 的命令格式列出 44 个工作流和细节面板命令的两个旧名称。请将 `/ecu:` 替换为所用客户端的前缀。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可移植技能使用 `ecu-`。构建、游戏打包和材质检查命令需要显式调用。
 
-根据[选择规则](../../COMPATIBILITY.md#workflow-coverage)，每种布局都有 42 个条目可供客户端自动选择。请在会话中核实客户端实际选择了哪一项。
+根据[选择规则](../../COMPATIBILITY.md#workflow-coverage)，每种布局都有 43 个条目可供客户端自动选择。请在会话中核实客户端实际选择了哪一项。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -199,6 +199,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-gameplay-ui <question>` | 排查 UMG、Slate 和 CommonUI 中的焦点、输入路由、回调重复执行和数值显示错误等问题，不更改游戏或编辑器的状态。 |
 | `/ecu:fab <question>` | 搜索 Fab 商品、卖家和个人库中的资源，比较不同许可证的价格和资源兼容性，并根据现有记录说明导入状态，无需下载文件。明确要求导入指定内容时，ECU 会先展示导入选项，经你确认后才开始下载。 |
 | `/ecu:fix-crash <symptom or report>` | 核对崩溃报告与构建版本，复现问题，并验证针对性修复。 |
+| `/ecu:optimize-level [scope]` | 以只读方式检查已加载关卡或所选 Actor 的 40 项静态网格体、光照和植被设置。 |
 | `/ecu:profile <scenario and metric>` | 用相同条件重复测量并比较结果，标出证据不足的结论。 |
 | `/ecu:upgrade-engine <current> to <target>` | 先以只读方式评估兼容性、目标构建和回退方案。 |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 选择项目和目标。直接构建或生成启动脚本，也可从独立副本打包插件。 |

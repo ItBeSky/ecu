@@ -158,9 +158,9 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 
 ## 工作流程
 
-下表以 Claude Code 指令格式列出 43 個工作流程和詳細資料面板指令的兩個舊名稱。請依照使用的用戶端替換 `/ecu:` 前綴。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可攜式技能使用 `ecu-`。建置、遊戲封裝與材質檢查指令都需要明確呼叫。
+下表以 Claude Code 指令格式列出 44 個工作流程和詳細資料面板指令的兩個舊名稱。請依照使用的用戶端替換 `/ecu:` 前綴。Codex 使用 `$ecu:`，Antigravity 使用 `/ecu-`，可攜式技能使用 `ecu-`。建置、遊戲封裝與材質檢查指令都需要明確呼叫。
 
-依照[選取規則](../../COMPATIBILITY.md#workflow-coverage)，每種配置都有 42 個項目可供用戶端自動選取。請在工作階段中確認用戶端實際選了哪一項。
+依照[選取規則](../../COMPATIBILITY.md#workflow-coverage)，每種配置都有 43 個項目可供用戶端自動選取。請在工作階段中確認用戶端實際選了哪一項。
 
 | 指令 | 用途 |
 | --- | --- |
@@ -199,6 +199,7 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 | `/ecu:trace-gameplay-ui <question>` | 追查 UMG、Slate 和 CommonUI 中的焦點、輸入傳遞路徑、回呼重複執行及數值顯示錯誤等問題，不變更遊戲或編輯器的狀態。 |
 | `/ecu:fab <question>` | 搜尋 Fab 商品、賣家與個人資源庫中的資產，比較各授權方案的價格與資產相容性，並根據現有紀錄說明匯入狀態，無須下載檔案。明確要求匯入指定內容時，ECU 會先顯示匯入選項，經你確認後才開始下載。 |
 | `/ecu:fix-crash <symptom or report>` | 核對當機報告與建置版本，重現問題，並驗證修正結果。 |
+| `/ecu:optimize-level [scope]` | 以唯讀方式檢查已載入關卡或所選 Actor 的 40 項靜態網格、光照與植被設定。 |
 | `/ecu:profile <scenario and metric>` | 在相同條件下重複量測並比較結果，標明哪些項目還無法下結論。 |
 | `/ecu:upgrade-engine <current> to <target>` | 先以唯讀方式評估相容性、目標建置與復原方案。 |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | 選擇專案與目標。直接建置或產生啟動指令碼，也可以從獨立副本封裝外掛程式。 |
