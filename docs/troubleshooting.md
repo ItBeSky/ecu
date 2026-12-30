@@ -21,6 +21,14 @@ For npm, run `npx @mrbusysky/ecu@latest doctor --offline --json`. From an ECU ch
 | Operation already running | Let the other process finish. A later run can recover a lock left by an exited process. |
 | Incorrect update | Preview `rollback --dry-run`, then use `rollback` and review any client refresh commands. |
 
+## Unreal MCP addresses differ between clients
+
+Use the [offline comparison](installation.md#compare-unreal-mcp-addresses-offline) for the same project in all three clients. Check the `source` and `warnings` fields before changing any settings.
+
+- **Different displayed addresses.** If two clients agree, `differentClient` identifies the third. Different ports or paths can be intentional. Check the intended editor endpoint before changing a client. Antigravity can use a user setting when its project configuration is invalid.
+- **Incomplete.** If ECU reports `no usable address found`, check the project's `.mcp.json` for Claude Code, `.codex/config.toml` for Codex or `.agents/mcp_config.json` and user settings for Antigravity. A missing Codex entry and an unfinished URL can give the same result.
+- **Same displayed address.** Private parameters can still differ. To check reachability separately, use `doctor --project "<project>" --probe-mcp` only when you want an active HTTP check.
+
 ## The MCP health check times out
 
 A timeout leaves reachability unknown. A refused connection describes that endpoint at the time of the probe. Neither result establishes that the editor closed. Check the endpoint and existing session records before proposing a restart. The Windows tests simulate both outcomes.

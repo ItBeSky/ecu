@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline/promises';
 import { atomic, json, layout, readJson, skillLocation, snapshot, sourceVersion } from './files.mjs';
 import { activate, inspect, load, lock, recover } from './storage.mjs';
 import { download, lookup, notice, settings } from './registry.mjs';
-import { clientSteps, diagnostics, environment, register } from './clients.mjs';
+import { clientSteps, compareMcp, diagnostics, environment, register } from './clients.mjs';
 import { skillRoutes } from './skill-routes.mjs';
 import { compare, version } from './version.mjs';
 import { clientMenu, isPortable, selectTargets, targets } from './targets.mjs';
@@ -25,7 +25,7 @@ const commands = {
   config: 'checks channel skip remind-days',
   versions: 'channel refresh',
   check: 'channel refresh',
-  doctor: 'probe-acp probe-mcp unreal target skill',
+  doctor: 'probe-acp probe-mcp compare-mcp unreal target skill',
   status: 'unreal',
   'list-installed': 'unreal',
   help: '',
@@ -38,6 +38,7 @@ const help = `ECU · Engine Control Unit
   update | rollback | repair [--replace-modified] | uninstall
   status | list-installed | versions | check [--refresh]
   doctor [--probe-acp] [--probe-mcp --project FOLDER]
+  doctor --compare-mcp --project FOLDER                  Compare Unreal MCP addresses offline
   doctor --target ID [--project FOLDER] [--skill NAME]    Compare local skill routes for one client
   doctor --unreal --project FOLDER [--skill NAME]         Compare project skills or one skill route
   config [--checks on|off] [--channel stable|beta] [--skip VERSION|none] [--remind-days N]
@@ -55,7 +56,14 @@ function checkingRoutes(options) {
   return options.command === 'doctor' && (options.target || options.skill);
 }
 
+function validateMcpComparison(options) {
+  if (!options.project?.trim()) throw new Error('Use --compare-mcp with --project FOLDER or a .uproject file');
+  if ([options.probeAcp, options.probeMcp, options.target, options.skill, options.unreal].some(Boolean))
+    throw new Error('Use --compare-mcp separately from active probes and skill route checks');
+}
+
 function validateScope(options) {
+  if (options.compareMcp) return validateMcpComparison(options);
   if (checkingRoutes(options)) {
     if (!options.target && !options.unreal) throw new Error('Use --skill with --target ID or --unreal');
     if (options.target && !targets.includes(options.target)) throw new Error('Choose one client ID from ecu help');
@@ -96,6 +104,7 @@ function parse(argv) {
         'unreal',
         'probeAcp',
         'probeMcp',
+        'compareMcp',
       ].includes(key)
     )
       options[key] = true;
@@ -305,6 +314,8 @@ export async function execute(argv, { home = os.homedir(), source = root } = {})
   const options = parse(argv);
   const cmd = options.command;
   if (cmd === 'help') return { help };
+  // Skip general diagnostics, installation state and update checks even without --offline.
+  if (options.compareMcp) return compareMcp(options.project, home);
   if (cmd === 'doctor' && options.project?.toLowerCase().endsWith('.uproject')) {
     if (!fs.statSync(options.project).isFile()) throw new Error('Expected a .uproject file');
     options.uproject = path.resolve(options.project);

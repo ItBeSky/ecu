@@ -20,5 +20,7 @@ runCli((args) => {
   const host = detectEditorHost();
   const project = describeProject(start, { harness, inEditor: host.inEditor });
   if (!project) throw new Error(`No .uproject found in ${path.resolve(start)} or its parents.`);
-  return { ...project, inEditor: host.inEditor, editorHost: host };
+  // Keep the full endpoint for probes. Query strings and fragments are private.
+  const mcpUrl = project.mcpUrl?.split(/[?#]/, 1)[0] ?? null;
+  return { ...project, mcpUrl, inEditor: host.inEditor, editorHost: host };
 });

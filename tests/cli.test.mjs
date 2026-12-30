@@ -103,6 +103,29 @@ test('ue-env reports the project and engine as JSON', (t) => {
   assert.ok(report.tools.build);
 });
 
+test('ue-env omits MCP queries and fragments from diagnostic output', (t) => {
+  const root = unrealProject(t);
+  const env = { UE_ENGINE_DIR: makeFakeEngine(t), ECU_IN_EDITOR: '0' };
+  const address = 'http://127.0.0.1:8000/' + 'project/'.repeat(9) + 'mcp%3Fv%23';
+  const query = '?custom=QUERY_MARKER';
+  const fragment = '#FRAGMENT_MARKER';
+  fs.mkdirSync(path.join(root, '.codex'));
+  fs.mkdirSync(path.join(root, '.agents'));
+  fs.writeFileSync(path.join(root, '.mcp.json'), JSON.stringify({
+    mcpServers: { 'unreal-mcp': { url: address + query + fragment } },
+  }));
+  fs.writeFileSync(path.join(root, '.codex/config.toml'), '[mcp_servers.unreal-mcp]\nurl = "' + address + query + '"');
+  fs.writeFileSync(path.join(root, '.agents/mcp_config.json'), JSON.stringify({
+    'unreal-mcp': { serverUrl: address + fragment },
+  }));
+  for (const harness of ['claude', 'codex', 'antigravity', 'portable']) {
+    const result = run('scripts/ue-env.mjs', ['--project', root, '--harness', harness], { env });
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stdout + result.stderr, /QUERY_MARKER|FRAGMENT_MARKER/, harness);
+    assert.equal(JSON.parse(result.stdout).mcpUrl, harness === 'portable' ? null : address, harness);
+  }
+});
+
 test('ue-env separates overlapping client configs and skips managed config for portable skills', (t) => {
   const endpoint = (port) => 'http://127.0.0.1:' + port + '/mcp';
   const root = unrealProject(t, { mcp: { 'unreal-mcp': { url: endpoint(8123) } } });
