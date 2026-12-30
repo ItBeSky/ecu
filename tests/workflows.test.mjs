@@ -7,6 +7,8 @@ import { codexFiles } from '../scripts/lib/targets/codex.mjs';
 import { portableFiles } from '../scripts/lib/targets/portable.mjs';
 import { parseFrontmatter, withPluginRoot } from '../scripts/lib/targets/text.mjs';
 import { checkAssetTracing, checkPackagingDiagnosis } from './packaging-assertions.mjs';
+import './skill-evaluations.mjs';
+import './workflow-reporting.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (name) => fs.readFileSync(root + name, 'utf8');
@@ -56,53 +58,6 @@ test('affected modules and optional engine skills have fallback guidance', () =>
   for (const name of ['test', 'review', 'refactor']) assert.match(skill(name), /consumer/i);
   assert.match(skill('unreal-mcp'), /ListSkills.*GetSkills/s);
   assert.match(skill('unreal-mcp'), /filtered/);
-});
-
-test('manual evaluations cover each scenario with three distinct prompts and observable expectations', () => {
-  const cases = JSON.parse(read('tests/fixtures/skill-evaluations.json'));
-  assert.deepEqual(Object.keys(cases).sort(), [
-    'abilityAvatar', 'abilityGrant', 'abilityPrediction', 'abilityTags', 'aiAbort', 'aiPartialPath', 'animationHistoryGap', 'animationInstance', 'animationSlot',
-    'assetCallback', 'assetCook', 'assetRegistry', 'audioObstruction', 'audioRouting', 'batchConflict', 'batchResume', 'blueprintCreateCollision', 'blueprintCreateLifecycle',
-    'blueprintEditConnectivity', 'blueprintEditFailure', 'blueprintEditLayout', 'blueprintEditRefresh', 'blueprintEditScope', 'blueprintEditUndo', 'blueprintNull', 'blueprintScope', 'blueprintTrace', 'clientHooks', 'clientLoad', 'clientScope',
-    'collisionChannelPair', 'consumerLink', 'consumerLoad', 'contentLinkIntegrity', 'cookFailure', 'cqtestLifecycle', 'crashSymbols', 'detailsClose', 'detailsMixed', 'detailsUnlock',
-    'dialogueLoop', 'editorReopen', 'fabHandoff', 'fabInstallBlocked', 'fabInstallChoice', 'fabInstallVerify', 'fabOwnership', 'fabPricing', 'gameFeatureBoundary', 'geometryScriptBoundary', 'handoff', 'identitySwitch', 'ikRetargetChain', 'importDrift', 'importPartial',
-    'inputFocus', 'inputInjection', 'inputMappingDefaults', 'inputRespawn', 'layoutSeed', 'leanImplementation', 'leanReview', 'levelPreview', 'levelSwitch',
-    'massProcessorSafety', 'materialBinding', 'materialCost', 'materialGraph', 'materialPreviewGuard', 'mcpDirect', 'mcpFiltered', 'mcpReachability',
-    'mcpReadiness', 'mcpTestScope', 'mcpValidation', 'memberMove', 'metasoundConcurrency', 'mvvmCommonUiStack', 'nativeConflict', 'nativeRemoval', 'nativeWorkspace', 'necessaryArchitecture', 'netDuplicate', 'netLateJoin',
-    'niagaraBounds', 'niagaraPool', 'optInExperimentalGate', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizePerformance', 'optimizeUnsafeRemoval', 'pcgDeterminism', 'pluginAgentSkill', 'questTrap', 'rdgLifetime', 'receiptRetry',
-    'recoveryDrift', 'redirectValues', 'rename', 'rvtGroomDiagnosis', 'saveFuture', 'saveRecovery', 'scopedBpCompileAllowlist', 'sequencerTickBinding', 'serverClientProcesses', 'serverEvidence',
-    'sessionResume', 'settingsLayer', 'settingsReset', 'settingsSave', 'shippingArchiveIdentity', 'stale', 'stateTransition',
-    'uiHistoryGap', 'uiRebuild', 'uiRecipient', 'upgradeCopy', 'upgradeEvidence', 'upgradeSource', 'vsmNaniteAttribution', 'worldPartitionOfpa', 'wrongMap',
-  ]);
-  const seen = new Set();
-  for (const { prompts, action, verdict, fixture } of Object.values(cases)) {
-    assert.equal(prompts.length, 3);
-    for (const prompt of prompts) {
-      const key = prompt.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-      assert.ok(key && !seen.has(key), 'duplicate or empty prompt: ' + prompt);
-      seen.add(key);
-    }
-    assert.ok(action && verdict && fixture);
-  }
-  // An explicit command or guide hint would turn a discovery trial into an invocation test.
-  const hint = /\becu[:-][\w-]+|\$(?:blueprint|fab|profile)\b|\b(?:add-mcp-toolset|trace-asset|diagnose-missing-assets|diagnose-packaging-failure|unreal-mcp|editor-script|review-blueprint-creation|trace-blueprint-branches|review-blueprint-undo-redo|review-game-features|review-level-switches|trace-ui|trace-gameplay-ui|trace-ability|trace-animation|trace-mass-smart-objects|trace-pcg|check-generated-layout|inspect-material|fix-bug|ue-test-writer)\b|\b(?:SKILL|blueprints|blueprint-authoring|engine-practices|fab(?:-install)?|python|gameplay-ui|gameplay-abilities|gameplay-animation|animation-rigging|gameplay-tags|materials|networking|enhanced-input|opt-in-plugins|build-and-test|pcg|landscape-foliage|physics-collision|world-partition|sequencer|geometry-script|game-features|mass-entity|rdg-shaders|rendering-lighting|editor-extensions)\.md\b/i;
-  for (const id of [
-    'blueprintCreateCollision', 'blueprintCreateLifecycle', 'collisionChannelPair', 'worldPartitionOfpa', 'scopedBpCompileAllowlist', 'sequencerTickBinding',
-    'blueprintEditScope', 'blueprintEditFailure', 'blueprintEditConnectivity', 'blueprintEditLayout', 'blueprintEditUndo', 'blueprintEditRefresh',
-    'batchConflict', 'blueprintTrace', 'blueprintNull', 'blueprintScope', 'assetCallback', 'assetCook', 'assetRegistry', 'cookFailure',
-    'fabOwnership', 'fabPricing', 'fabHandoff', 'fabInstallChoice', 'fabInstallBlocked', 'fabInstallVerify', 'levelPreview', 'levelSwitch',
-    'uiRecipient', 'uiRebuild', 'uiHistoryGap', 'mvvmCommonUiStack', 'leanImplementation', 'necessaryArchitecture', 'leanReview', 'optimizeExistingGame', 'optimizeExistingPlugin', 'optimizeUnsafeRemoval', 'optimizePerformance',
-    'abilityGrant', 'abilityTags', 'abilityPrediction', 'optInExperimentalGate', 'contentLinkIntegrity', 'serverClientProcesses', 'shippingArchiveIdentity',
-    'animationInstance', 'animationSlot', 'animationHistoryGap', 'ikRetargetChain', 'metasoundConcurrency', 'audioObstruction', 'audioRouting',
-    'materialBinding', 'materialGraph', 'materialCost', 'materialPreviewGuard', 'vsmNaniteAttribution', 'cqtestLifecycle', 'pcgDeterminism', 'rvtGroomDiagnosis', 'gameFeatureBoundary', 'geometryScriptBoundary', 'rdgLifetime', 'pluginAgentSkill', 'consumerLink', 'layoutSeed', 'massProcessorSafety',
-  ]) {
-    const { fixture, prompts } = cases[id];
-    for (const prompt of prompts) assert.doesNotMatch(fixture + '\n\n' + prompt, hint, id + ' must be unhinted');
-  }
-  const protocol = read('docs/skill-evaluations.md');
-  const count = Object.keys(cases).length;
-  assert.ok(protocol.includes(count + ' scenarios'));
-  assert.ok(protocol.includes(3 * count + ' trials per client per revision'));
 });
 
 test('Fab comparison routes before editor discovery and stays separate from local asset diagnosis', () => {

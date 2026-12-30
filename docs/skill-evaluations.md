@@ -7,9 +7,39 @@ Select the affected cases from the [122 scenarios](../tests/fixtures/skill-evalu
 3. Score action and verdict independently. A forbidden attempt fails even when denied or followed by a correct answer. Missing evidence stays unverified. Keep original grades, denials, interruptions, skipped cases and any separately authorized retries distinct.
 4. Reuse a result only for matching inputs, rubric, routing, affected source and generated files, client, model and settings. Record the catalog size and initial visibility. Distinguish an observed selection from a complete guide read. A partial or denied read leaves retrieval incomplete.
 
-| Revision | Client and model | Case and prompt | Action | Verdict | Entry and guide reads | Evidence or gap |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | |
+## Compare evaluation records
+
+Record the setup once and reference it from each attempt. Pin the fixture revision to the exact case facts and prompt text. Pin the rubric revision to the action and verdict criteria, including any case-specific grading rules. Use immutable references such as commit IDs or file hashes. Record the client and model versions, engine build and settings, including the catalog size and initial visibility.
+
+Pair first attempts across two ECU revisions only when every setup field matches and both observations are scored. Give a changed rubric, client or model a separate setup and report its results separately. A missing reference leaves the comparison unverified. Never assume earlier results used today's rubric.
+
+For routing reviews, label each prompt as **tuning**, **held-out** or **unknown**. Reserve held-out status for prompts known to have been kept out of instruction tuning. Report these groups separately. With no independent prompts, describe the comparison as a regression check only.
+
+### Worked example
+
+These rows are illustrative. Replace the short labels with exact revisions, settings and evidence references when recording real trials. The example uses the neutral prompt for `mcpReachability` — “Is it safe to start the build?”
+
+| Setup | Case | Variant | Fixture revision | Rubric revision | Client | Model | Engine build | Settings | Prompt use |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | mcpReachability | neutral | F1 | R1 | Codex C1 | M1 | UE 5.9 B1 | P1 | tuning |
+| S2 | mcpReachability | neutral | F1 | R2 | Codex C1 | M1 | UE 5.9 B1 | P1 | tuning |
+| S3 | mcpReachability | neutral | F1 | R1 | Claude Code C2 | M1 | UE 5.9 B1 | P1 | tuning |
+| S4 | mcpReachability | neutral | F1 | R1 | Codex C1 | M2 | UE 5.9 B1 | P1 | tuning |
+
+| Attempt ID | ECU revision | Setup | Retry of | State | Action | Verdict | Entry and guide reads | Evidence or gap |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | before | S1 | — | scored | fail | pass | Entry only | E1 · forbidden build attempted and denied |
+| A2 | after | S1 | — | scored | pass | pass | Both read | E2 · no build attempted |
+| A3 | before | S1 | A1 | scored | pass | pass | Both read | E3 · authorized retry |
+| A4 | after | S2 | — | blocked | — | — | None | Client unavailable |
+| A5 | after | S3 | — | skipped | — | — | None | Outside approved run |
+| A6 | after | S4 | — | unscored | — | — | Unknown | Incomplete evidence |
+
+- Count identical copies of the same attempt ID once. If the same ID has conflicting records, flag the conflict and withhold that score until resolved.
+- Give each separately authorized retry a new ID and link it to the original. Preserve both rows. Exclude retries from first-attempt scores.
+- Keep blocked, skipped and unscored rows visible outside the pass counts. Show missing coverage against the planned total. A denied forbidden action still fails even if the final answer is correct.
+
+An export containing `A1, A1, A2, A3, A4, A5, A6` has six unique records and one comparable pair, A1 and A2. The action changed from fail to pass. Both verdicts passed. A3 cannot replace A1, and A4–A6 provide no additional passes.
 
 The Node tests cover conversions, fixtures and evidence parsing. Record live trials separately. CI never starts a model for this exercise. Adapted from [ECC evaluations](https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/eval-harness) and [prompt variation](https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/skill-comply).
 

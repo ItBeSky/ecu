@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
 import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import path from 'node:path';
 import { makeTempDir, removeDir } from './helpers.mjs';
 import { resolveEngineDir } from '../scripts/lib/engine.mjs';
@@ -104,15 +106,34 @@ test('the same project uses editor MCP or a client-specific terminal config', (t
   }
 });
 
+test('MCP probes receive the original project URL including its query', async (t) => {
+  const { write, engine } = fixture(t);
+  const file = write('Demo.uproject', { EngineAssociation: '5.9' });
+  const env = { UE_ENGINE_DIR: engine('UE', 9) };
+  const address = 'http://127.0.0.1:8000/mcp';
+  const endpoints = [address, address + '?custom=QUERY_MARKER'];
+  const received = [];
+  for (const url of endpoints) {
+    write('.mcp.json', { mcpServers: { 'unreal-mcp': { url } } });
+    const project = describeProject(file, { env, harness: 'claude' });
+    await probeServer(project.mcpUrl, { fetchImpl: async (input) => { received.push(input); } });
+  }
+  assert.deepEqual(received, endpoints);
+});
+
 test('an MCP check never follows a redirect or uses an invalid endpoint', async (t) => {
   const { root, write } = fixture(t);
-  for (const url of ['https://example.com/mcp', 'invalid', 'http://user@127.0.0.1/mcp']) {
+  const calls = [];
+  const fetchImpl = async (url, options) => { calls.push([url, options.redirect]); };
+  for (const url of ['https://example.com/mcp', 'http://example.invalid/mcp', 'invalid', 'http://user@127.0.0.1/mcp']) {
     write('.mcp.json', { mcpServers: { 'unreal-mcp': { url } } });
     assert.equal(readUnrealMcpConfig(root, { harness: 'claude' }).url, null);
+    await probeServer(url, { fetchImpl });
   }
-  let mode;
-  await probeServer('http://localhost:8000/mcp', { fetchImpl: async (_, options) => { mode = options.redirect; } });
-  assert.equal(mode, 'error');
+  assert.equal(calls.length, 0);
+  const local = 'http://localhost:8000/mcp';
+  await probeServer(local, { fetchImpl });
+  assert.deepEqual(calls, [[local, 'error']]);
 });
 
 test('an explicit missing project file does not select a sibling', (t) => {
@@ -266,6 +287,105 @@ test('skill Doctor checks the generated Antigravity layout without reading unrel
 test('Claude manifest excludes the ignored network field', () => {
   const file = new URL('../.claude-plugin/plugin.json', import.meta.url);
   assert.equal('network' in JSON.parse(fs.readFileSync(file)), false);
+});
+
+test('offline MCP comparison matches displayed addresses without exposing private values', async (t) => {
+  const { root: home, write } = fixture(t);
+  const project = write('PrivateProject/Demo.uproject', {});
+  const address = 'http://[::1]/mcp%3Fv';
+  write('PrivateProject/.mcp.json', { mcpServers: { 'unreal-mcp': {
+    url: address + '?key=CLAUDE_SECRET', headers: { Authorization: 'HEADER_SECRET' },
+  } } });
+  write('PrivateProject/.codex/config.toml',
+    '[mcp_servers.unreal-mcp]\nurl = "http://[0:0:0:0:0:0:0:1]:80/mcp%3Fv?token=CODEX_SECRET"');
+  write('PrivateProject/.agents/mcp_config.json', {
+    'unreal-mcp': { serverUrl: address + '?other=AGY_SECRET#FRAGMENT_SECRET' },
+  });
+
+  const report = await execute(['doctor', '--compare-mcp', '--project', project, '--offline'], { home });
+  assert.equal(report.comparison, 'same displayed address');
+  assert.equal(report.connectivity, 'unverified');
+  assert.deepEqual(report.problems, []);
+  for (const client of ['codex', 'claude', 'antigravity']) {
+    assert.deepEqual(report.clients[client], { source: 'project', address, warnings: [] });
+  }
+  assert.doesNotMatch(JSON.stringify(report), /SECRET|Authorization|PrivateProject|\?|#/);
+});
+
+test('offline MCP comparison identifies a different port and keeps the Antigravity fallback warning', async (t) => {
+  const { root: home, write } = fixture(t);
+  const project = path.dirname(write('Game/Demo.uproject', {}));
+  const address = 'http://127.0.0.1:8000/mcp';
+  write('Game/.mcp.json', { 'unreal-mcp': { url: address } });
+  write('Game/.codex/config.toml', '[mcp_servers.unreal-mcp]\nurl = "' + address + '"');
+  const broken = write('Game/.agents/mcp_config.json', 'BROKEN_PRIVATE');
+  const fallback = write('.gemini/config/mcp_config.json', {
+    mcpServers: { 'unreal-mcp': { serverUrl: 'http://127.0.0.1:8010/mcp?key=PRIVATE' } },
+  });
+  const before = fs.readFileSync(fallback);
+
+  const report = await execute(['doctor', '--compare-mcp', '--project', project], { home });
+  assert.equal(report.comparison, 'different displayed addresses');
+  assert.equal(report.differentClient, 'antigravity');
+  assert.deepEqual(report.problems, []);
+  assert.deepEqual(report.clients.antigravity, {
+    source: 'user', address: 'http://127.0.0.1:8010/mcp', warnings: ['invalid project configuration'],
+  });
+  assert.doesNotMatch(JSON.stringify(report), /PRIVATE|\.gemini|\.agents/);
+  assert.equal(fs.readFileSync(broken, 'utf8'), 'BROKEN_PRIVATE');
+  assert.deepEqual(fs.readFileSync(fallback), before);
+});
+
+test('offline MCP comparison stays local and reports missing or incomplete entries conservatively', async (t) => {
+  const { root: home, write } = fixture(t);
+  const projects = ['Missing', 'Unfinished'].map((folder) => {
+    const entry = { 'unreal-mcp': { url: 'http://localhost:8000/mcp' } };
+    write(folder + '/.mcp.json', entry);
+    write(folder + '/.agents/mcp_config.json', entry);
+    return path.dirname(write(folder + '/Demo.uproject', {}));
+  });
+  write('Unfinished/.codex/config.toml', '[mcp_servers.unreal-mcp]\nurl = ');
+  const blocked = [];
+  function forbid(api, method) {
+    t.mock.method(api, method, () => {
+      blocked.push(method);
+      throw new Error('Unexpected ' + method);
+    });
+  }
+  const reads = t.mock.method(fs, 'readFileSync');
+  forbid(globalThis, 'fetch');
+  for (const method of ['spawn', 'spawnSync', 'execFile', 'execFileSync']) forbid(childProcess, method);
+  for (const method of ['writeFileSync', 'mkdirSync', 'renameSync', 'rmSync', 'unlinkSync']) forbid(fs, method);
+  // Cover named imports used for adapter launches and registration, then restore them.
+  syncBuiltinESMExports();
+  try {
+    const compare = (...args) => execute(['doctor', '--compare-mcp', ...args], { home });
+    await assert.rejects(compare(), /--project/);
+    for (const args of [['--probe-acp'], ['--probe-mcp'], ['--target', 'codex'], ['--skill', 'doctor'], ['--unreal']]) {
+      await assert.rejects(compare('--project', projects[0], ...args), /--compare-mcp/);
+    }
+    assert.equal(reads.mock.callCount(), 0);
+    for (const project of projects) {
+      for (const flags of [[], ['--offline']]) {
+        const report = await compare('--project', project, ...flags);
+        assert.equal(report.comparison, 'incomplete');
+        assert.equal(report.connectivity, 'unverified');
+        assert.equal(report.clients.claude.address, 'http://localhost:8000/mcp');
+        assert.equal(report.clients.antigravity.address, report.clients.claude.address);
+        assert.equal(report.clients.codex.status, 'no usable address found');
+        assert.equal(report.clients.codex.address, null);
+        assert.equal(report.environment, undefined);
+        assert.equal(report.update, undefined);
+      }
+    }
+    assert.deepEqual(blocked, []);
+    const configs = ['.mcp.json', '.codex/config.toml', '.agents/mcp_config.json'];
+    const allowed = projects.flatMap(project => configs.map(file => path.join(project, file)));
+    assert.deepEqual(new Set(reads.mock.calls.map(call => call.arguments[0])), new Set(allowed));
+  } finally {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+  }
 });
 
 test('doctor separates launcher discovery and active probes', async (t) => {
