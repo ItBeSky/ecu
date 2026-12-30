@@ -200,7 +200,7 @@ Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym
 | `/ecu:diagnose-packaging-failure <question>` | Czyta tylko dostarczone logi UAT i `COOK`. Podaje kod wyjścia i pierwszy brakujący pakiet bez ponownego pakowania. Przyczyna, utworzenie archiwum i uruchomienie gry wymagają osobnych dowodów. |
 | `/ecu:review-game-features <question>` | Wyłącznie na podstawie dostarczonych danych sprawdza zależności opcjonalnych wtyczek Game Feature oraz dodawanie i usuwanie komponentów aktorów, nie zmieniając projektu. |
 | `/ecu:review-level-switches <question>` | Porównuje bieżące wartości z zapisanymi i wskazuje, które niezapisane zmiany mogą zniknąć przy zmianie poziomu, jego ponownym wczytaniu lub utworzeniu nowego poziomu. Nie zmienia stanu edytora. |
-| `/ecu:trace-ability <question>` | Na podstawie istniejących logów sprawdza przyznawanie i aktywację umiejętności w GAS, ich koszty i czasy odnowienia oraz predykcję po stronie klienta. Nie aktywuje umiejętności ani nie zmienia stanu gry. |
+| `/ecu:trace-ability <question>` | Na podstawie istniejących logów sprawdza przyznawanie i aktywację umiejętności w GAS, ich koszty i czasy odnowienia oraz predykcję po stronie klienta. Nie aktywuje umiejętności ani nie zmienia stanu gry. Śledzi też zależności między wyposażeniem a efektami w GAS i we własnych systemach umiejętności. |
 | `/ecu:trace-mass-smart-objects <question>` | Wyłącznie na podstawie dostarczonych danych sprawdza aktualizacje wykonywane przez procesory Mass Entity, synchronizację danych z Mass do aktorów oraz rezerwacje miejsc w obiektach Smart Object. Nie zmienia projektu. |
 | `/ecu:trace-pcg <question>` | Wyłącznie na podstawie dostarczonych danych sprawdza, dlaczego graf PCG w Unreal Engine w poszczególnych komórkach nie zwraca wyników, zwraca niespójne wyniki lub działa zbyt wolno. Nie generuje zawartości ponownie. |
 | `/ecu:check-generated-layout <question>` | Wyłącznie na podstawie dostarczonych danych osobno ocenia powtarzalność generowania poziomu i możliwość dotarcia do wszystkich wymaganych wyjść. Nie uruchamia generatora ponownie. |
@@ -220,6 +220,15 @@ Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym
 | `/ecu:fix-bug <what goes wrong>` | Odtwarza błąd w teście i potwierdza skuteczność poprawki |
 | `/ecu:refactor <what>` | Zmienia strukturę kodu bez zmiany jego zachowania |
 | `/ecu:refactor-clean [scope]` | Po potwierdzeniu, że kod jest zbędny, usuwa go wyłącznie za Twoją zgodą |
+
+### Sprawdzanie mechanik rozgrywki
+
+Aby przeprowadzić analizę tylko do odczytu, przekaż `/ecu:review` oczekiwaną regułę i zapisy z jednej próby tego samego gracza. Poproś o korzystanie wyłącznie z tych zapisów. Jeśli brakuje danych, ECU wskazuje, czego brakuje, i kończy analizę bez uruchamiania silnika Unreal ani testów i bez zmiany zapisów gry.
+
+- [Współdziałanie reguł](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). Użyj `/ecu:plan`, aby ustalić, który system zarządza każdą wartością, kiedy zmiana zaczyna obowiązywać i co powinno się stać, jeśli gracz zwolni przycisk i anuluje akcję w tym samym takcie gry.
+- [Sterowanie, ruch i walka](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). Poproś `/ecu:test` wyłącznie o zaprojektowanie testu. Czy po odłączeniu kontrolera w sklepie zaznaczenie pozostaje na miejscu, podpowiedzi pokazują klawisze klawiatury, a jedno potwierdzenie skutkuje zakupem dokładnie jednej sztuki? Inne przypadki obejmują wysokość skoku przy różnej liczbie klatek na sekundę, moment ataku i kolizji, przerwane przeładowanie, ładowane strzały oraz rozpoznawanie przedmiotów do zebrania bez polegania na kolorze.
+- [Umiejętności i wyposażenie](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Za pomocą `/ecu:trace-ability` sprawdź, czy po odłożeniu broni gracz zachowuje umiejętność przyznaną także przez inne źródło. Porównaj kumulowanie się efektów, premie za zestawy, wykluczające się stany, reakcje łańcuchowe oraz koszt i czas odnowienia anulowanej umiejętności.
+- [Postępy, ekwipunek i zapisy gry](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). Gracz ma 10 monet i płaci 3 za przeprawę. Po dotarciu na miejsce powinien mieć 7 monet, a po wznowieniu gry nadal 7. Sprawdź miejsce docelowe i saldo. Porównaj też stan przed zmianą i po niej w przypadku nagród za zadania po migracji, wcześniejszego zebrania przedmiotów, wytwarzania, przenoszenia przedmiotów, awansu o kilka poziomów i limitów poziomu.
 
 ### Jak korzystać z danych zapisanych w Unreal Engine
 

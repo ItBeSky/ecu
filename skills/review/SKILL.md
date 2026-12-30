@@ -26,6 +26,14 @@ For Game Features or Modular Gameplay, read `${ECU_ROOT}/skills/unreal-standards
 
 For Mass Entity (MassEntity) processors, Actor synchronization with Mass or Smart Object slots, read `${ECU_ROOT}/skills/unreal-standards/references/mass-entity.md`. For diagnosis or a supplied-record review, use supplied evidence only and stop before scans, editor discovery or changes. If the guide is missing, flag the gap and stop. Continue below only for an explicitly requested source review.
 
+For interacting gameplay rules, use **Gameplay interactions (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Trace competing events through the state owner to the observed effects. Report undefined outcomes as unresolved design decisions. For a design or evidence review alone, use only supplied records and stop before scans, editor discovery, diffs or changes.
+
+For device handoff, movement across frame rates, attack timing, reloads, charged fire or pickup readability, use **Player controls, movement and combat (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. For design or evidence review alone, use supplied records only and stop before scans, editor discovery, diffs or changes.
+
+For equipment grants, stacking, set bonuses, statuses, effect chains or cancellation costs, use **Abilities, equipment and synergies (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md`. For design or evidence review alone, use supplied records only and stop before scans, editor discovery, diffs or changes.
+
+For save migration, interrupted transactions, quest order, crafting, item transfers or level rewards and caps, use **Progression, inventory and persistence (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. For design or evidence review alone, use supplied records only and stop before scans, editor discovery, diffs or changes.
+
 For C++ review with an empty scope, review uncommitted changes plus commits not on the main branch.
 
 1. Collect the change: `git diff` (and `git diff <base>...HEAD` if a base was given). Include staged changes and relevant untracked paths. Supply the changed paths and scope so the reviewer can read current files directly. Share missing content only when inaccessible.

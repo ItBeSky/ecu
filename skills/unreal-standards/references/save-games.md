@@ -27,3 +27,29 @@ Use for C++ checkpoints, local preferences and offline progress. Start read-only
 ## Evidence
 
 Test a current round trip, an old fixture, a future version, truncation, failed writes, overlapping requests and a user switch with a late callback. Verify original bytes and unaffected slots. Compare checkpoint, inventory IDs and settings after a fresh process loads the save. Report memory serialization, local disk, packaged startup and cloud sync separately. Use `/ecu:test` for automation and `/ecu:package-game` only for an explicit game packaging request.
+
+## Progression, inventory and persistence (ECU)
+
+Select only the requested case. For design or evidence review use supplied records only. Mark missing outcomes unverified and stop at the first missing record. These examples do not authorize a run, recovery or write. Preserve original saves. For authorized tests use disposable profiles isolated from real accounts and cloud sync.
+
+Record the source and target builds, player, slot, schema and revision. Compare expected and observed state before any further input or autosave. For shared progress use the authoritative service record. A local save cannot prove entitlement.
+
+- **Save migration.** Start with a supported old save that has a quest in progress. Check the quest ID and objective count after migration. Finish the quest, save and reload in a fresh process. Check the completion flag and the reward independently. A one-time payout must occur once across all loads.
+- **Interrupted trip.** Compare uninterrupted travel with a suspension just before payment and another after the debit while the destination loads. Record the last completed step. On resume, reconcile location and balance against the same trip. If payment is unknown, resolve it from a receipt or authoritative readback before considering a safe retry. Check for a second charge or a fare retained without travel or refund.
+- **Early pickup.** Compare obtaining the item before accepting the quest with obtaining it afterward. Check the objective counter on acceptance, immediate turn-in, item consumption and reward count. If existing items qualify, no second pickup should be needed. If the project requires a new pickup, check that a valid route remains. Leave an unspecified credit rule unresolved.
+- **Multiple levels.** Compare a single grant with incremental grants of the same total experience from the same start. List eligible thresholds in order and compare reward IDs, quantities and unlocks for missing or duplicate awards. Matching final levels alone can hide a skipped reward.
+- **Crafting.** Record ingredients, output quantities and free capacity. Compare success with missing inputs, a full destination and cancellation. For an atomic recipe, rejection before commit leaves both sides unchanged. After commit reconcile the existing craft before any retry or rollback. Check that a refund cannot leave both the ingredients and the crafted item.
+- **Transfer.** Reconcile source and destination quantities across a split or merge. Track each unique instance ID in exactly one location. Across retries with the same operation ID and payload, a successful transfer must take effect once in total. Reject a changed payload under that ID and evaluate a distinct transfer independently.
+- **Level cap.** Check values just below, at and above each boundary. Distinguish a soft change in growth rate from a hard limit. Use the project's curve, rounding and excess experience policy. Compare the scaled value and eligible rewards after reload. Check that overflow cannot wrap the level or repeat a capped reward.
+
+Each row is an independent example. The last column repeats the load or resumes the same operation without a new grant or purchase. Flags use 0 for false and 1 for true.
+
+| Case | Values in order and example rule | Start | After success | After reload or retry |
+| --- | --- | --- | --- | --- |
+| Save migration | Completed flag, coins (+5) | 0, 10 | 1, 15 | 1, 15 |
+| Interrupted trip | Arrival flag, coins (fare 3) | 0, 10 | 1, 7 | 1, 7 |
+| Early pickup | Relics, completions, rewards (consume one existing relic) | 1, 0, 0 | 0, 1, 1 | 0, 1, 1 |
+| Multiple levels | Level, rewards (one per level gained through level 4) | 1, 0 | 4, 3 | 4, 3 |
+| Crafting | Ore, bars (two ore per bar) | 4, 0 | 2, 1 | 2, 1 |
+| Transfer | Bag, chest (move two from bag to chest) | 5, 1 | 3, 3 | 3, 3 |
+| Level cap | Level, rewards (+2 levels capped at 10, one reward per level gained) | 9, 0 | 10, 1 | 10, 1 |

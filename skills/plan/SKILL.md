@@ -32,7 +32,13 @@ For existing data checks use `/ecu:validate-content`. For a packaged game use `/
 
 For Enhanced Input setup or lost controls after possession or menu changes, use `${ECU_ROOT}/skills/unreal-standards/references/enhanced-input.md`. Identify who owns each binding and context and which checks need a device.
 
-For local checkpoints, save migration or recovery, use `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. Identify the slot owner and rollback path before changing formats.
+For local checkpoints, save migration or recovery, use `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. Identify the slot owner and rollback path before changing formats. For quest progress, interrupted transactions, crafting, transfers or level scaling, use **Progression, inventory and persistence (ECU)** there to specify the expected state before and after recovery.
+
+When planning interacting gameplay rules, use **Gameplay interactions (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Include each state owner, commit point, competing events and expected outcomes in the plan. Pass these requirements and any open decisions to the planner when delegating.
+
+For device handoff, jump height across frame rates, attack timing, interrupted reloads, charged fire or pickup readability, use **Player controls, movement and combat (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Plan only the affected case and identify the evidence it needs.
+
+For equipment grants, stacking, set bonuses, statuses, effect chains or cancellation costs, use **Abilities, equipment and synergies (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/gameplay-abilities.md`. Plan the affected case using the project's ability system and rules.
 
 For a playable loop, use **Playable session** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Name one player goal, the state that must survive restart and a failure that would block completion.
 

@@ -9,6 +9,12 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Changed
+
+- Gameplay plans and reviews identify which system owns each value, when it changes and which rules resolve simultaneous events. Test guidance covers switching input devices, movement at different frame rates, hit timing, reloading, charged shots and recognizing pickups without color.
+- `trace-ability` now covers equipment grants, stacking, set bonuses, status interactions, effect chains and cancellation costs in GAS and custom ability systems using existing records.
+- Save and inventory reviews compare quest progress, rewards and balances across migrations, interruptions and retries. Worked examples also cover early pickups, crafting, item transfers, multiple level gains and level caps.
+
 ## [0.13.0] - 2026-12-30
 
 ### Changed

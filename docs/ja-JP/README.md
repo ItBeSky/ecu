@@ -200,7 +200,7 @@ ECU は Claude Code、Codex、Antigravity に設定されたホスト、ポー�
 | `/ecu:diagnose-packaging-failure <question>` | 提供された UAT と `COOK` のログだけを読み、終了コードと最初に見つからなかったパッケージ名を示します。原因、アーカイブの作成、ゲームの起動は個別に根拠を確認します。パッケージ化は再実行しません。 |
 | `/ecu:review-game-features <question>` | プロジェクトを変更せず、提供された記録だけを使って、オプションの Game Feature プラグインの依存関係とコンポーネントの追加・削除を確認します。 |
 | `/ecu:review-level-switches <question>` | エディタ上の現在値と保存済みの値を比較し、レベルの切り替え、再読み込み、新規作成で失われるおそれのある未保存の変更を示します。エディタの状態は変更しません。 |
-| `/ecu:trace-ability <question>` | 既存の記録をもとに、GAS のアビリティの付与、発動、コスト、クールダウン、クライアント側の予測に関する問題を調べます。アビリティの発動やゲーム状態の変更は行いません。 |
+| `/ecu:trace-ability <question>` | 既存の記録をもとに、GAS のアビリティの付与、発動、コスト、クールダウン、クライアント側の予測に関する問題を調べます。アビリティの発動やゲーム状態の変更は行いません。GAS と独自のアビリティシステムで、装備と効果がどう影響し合うかも追跡します。 |
 | `/ecu:trace-mass-smart-objects <question>` | 提供された記録だけを使い、Mass Entity のプロセッサによる更新、Mass からアクターへのデータ同期、Smart Object のスロット予約を調べます。プロジェクトは変更しません。 |
 | `/ecu:trace-pcg <question>` | 提供された記録だけを使い、Unreal の PCG グラフでセルごとに出力が欠ける、結果が安定しない、生成に時間がかかるといった問題を調べます。再生成は行いません。 |
 | `/ecu:check-generated-layout <question>` | 提供された記録だけを使い、生成されたレベルのレイアウトに再現性があるか、必須の出口に到達できるかを個別に調べます。生成処理は再実行しません。 |
@@ -220,6 +220,15 @@ ECU は Claude Code、Codex、Antigravity に設定されたホスト、ポー�
 | `/ecu:fix-bug <what goes wrong>` | まず失敗するテストでバグを再現し、最小限の修正を加えて効果を確認します。 |
 | `/ecu:refactor <what>` | 動作を保ちながら小さな単位でリファクタリングし、都度テストします。名前の変更には CoreRedirects を使います。 |
 | `/ecu:refactor-clean [scope]` | 使われていないコードや不要になったファイルを根拠とともに示し、承認された項目だけを削除します。 |
+
+### ゲームプレイの確認
+
+読み取り専用で確認するには、`/ecu:review` に想定するルールと、同じプレイヤーの 1 回の試行に関する記録を渡し、その記録だけを使うように依頼します。根拠が足りない場合、ECU は不足している情報を示して処理を止めます。Unreal の起動、テストの実行、セーブデータの変更は行いません。
+
+- [ルールの相互作用](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu)。`/ecu:plan` で、各値を管理するシステム、変更が反映されるタイミング、ボタンを離す操作とキャンセルが同じティックで発生した場合の処理を明確にします。
+- [操作、移動、戦闘](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu)。`/ecu:test` にはテストの設計だけを依頼します。ショップでコントローラーの接続が切れたとき、商品の選択は維持され、操作ガイドはキーボード表示に切り替わり、1 回の決定で商品を 1 個だけ購入できるでしょうか。ほかにも、フレームレートによるジャンプの高さの違い、攻撃と衝突のタイミング、リロードの中断、チャージショット、色に頼らずに拾えるアイテムを見分ける方法を扱います。
+- [アビリティと装備](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu)。`/ecu:trace-ability` で、武器を外しても別の付与元から同じアビリティを得ていれば、そのアビリティが残るかを確認します。効果のスタック、セットボーナス、状態の競合、連鎖的な発動、キャンセルしたアビリティのコストとクールダウンを比較します。
+- [進行状況、インベントリ、セーブデータ](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu)。プレイヤーがコイン 10 枚のうち 3 枚を渡し船の料金として支払います。到着時の残高は 7 枚で、ゲーム再開後も 7 枚のままです。到着地点と残高の両方を確認します。データ移行後のクエスト報酬、想定より早いアイテムの入手、クラフト、アイテムの移動、一度に複数レベル上がる場合やレベル上限に達した場合も、同様に前後の状態を比較します。
 
 ### Unreal の記録を使った調査
 

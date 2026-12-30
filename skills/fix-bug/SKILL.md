@@ -36,7 +36,7 @@ For missing or incorrectly loaded assets, follow **Trace a missing asset** in `$
 
 For Enhanced Input errors at startup or after respawn, remapping or menu changes, trace the failing layer with `${ECU_ROOT}/skills/unreal-standards/references/enhanced-input.md`.
 
-For a lost checkpoint or failed save, preserve the original and reproduce on a copy using `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`.
+For a lost checkpoint or failed save, follow `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. Preserve the original and use a disposable copy for authorized reproduction. For migration, interrupted transactions, quest order, crafting, transfers or level rewards and caps, use **Progression, inventory and persistence (ECU)** there. For evidence review alone, use supplied records only and stop before discovery, tests or changes.
 
 For stalled NPCs, trace the active decision and path with `${ECU_ROOT}/skills/unreal-standards/references/npc-ai.md`. For missing or lingering Niagara effects, use `${ECU_ROOT}/skills/unreal-standards/references/niagara.md`.
 

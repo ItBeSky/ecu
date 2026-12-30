@@ -200,7 +200,7 @@ Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi k
 | `/ecu:diagnose-packaging-failure <question>` | Chỉ đọc nhật ký UAT và `COOK` được cung cấp, nêu mã thoát và gói đầu tiên bị thiếu mà không đóng gói lại. Cần bằng chứng riêng cho nguyên nhân, việc tạo tệp lưu trữ và việc khởi chạy trò chơi. |
 | `/ecu:review-game-features <question>` | Chỉ dựa trên dữ liệu được cung cấp để kiểm tra các quan hệ phụ thuộc của plugin Game Feature tùy chọn và quá trình thêm, gỡ thành phần mà không thay đổi dự án. |
 | `/ecu:review-level-switches <question>` | So sánh giá trị hiện tại với giá trị đã lưu và chỉ ra những thay đổi chưa lưu có thể bị mất khi chuyển màn, tải lại màn hoặc tạo màn mới. Giữ nguyên trạng thái trình biên tập. |
-| `/ecu:trace-ability <question>` | Dựa vào nhật ký có sẵn để chẩn đoán các vấn đề về cấp và kích hoạt kỹ năng, chi phí sử dụng, thời gian hồi chiêu và dự đoán phía máy khách trong GAS. Không kích hoạt kỹ năng hay thay đổi trạng thái trò chơi. |
+| `/ecu:trace-ability <question>` | Dựa vào nhật ký có sẵn để chẩn đoán các vấn đề về cấp và kích hoạt kỹ năng, chi phí sử dụng, thời gian hồi chiêu và dự đoán phía máy khách trong GAS. Không kích hoạt kỹ năng hay thay đổi trạng thái trò chơi. Cũng theo dõi tương tác giữa trang bị và hiệu ứng trong GAS và các hệ thống kỹ năng tùy chỉnh. |
 | `/ecu:trace-mass-smart-objects <question>` | Chỉ dùng bản ghi bạn cung cấp để kiểm tra các thay đổi do bộ xử lý Mass Entity thực hiện, quá trình đồng bộ dữ liệu từ Mass sang Actor và việc đặt chỗ trong Smart Object. Không thay đổi dự án. |
 | `/ecu:trace-pcg <question>` | Chỉ dùng bản ghi bạn cung cấp để chẩn đoán tình trạng đồ thị PCG trong Unreal cho kết quả thiếu, không nhất quán hoặc chậm ở từng ô. Không tạo lại nội dung. |
 | `/ecu:check-generated-layout <question>` | Chỉ dùng bản ghi bạn cung cấp để kiểm tra riêng khả năng tái tạo cùng bố cục màn chơi và khả năng đi đến các lối ra bắt buộc. Không chạy lại trình tạo màn chơi. |
@@ -220,6 +220,15 @@ Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi k
 | `/ecu:fix-bug <what goes wrong>` | Tái hiện lỗi bằng kiểm thử rồi xác minh cách sửa |
 | `/ecu:refactor <what>` | Tổ chức lại mã mà vẫn giữ nguyên hành vi |
 | `/ecu:refactor-clean [scope]` | Chỉ xóa mã đã xác nhận là không dùng sau khi được phê duyệt |
+
+### Rà soát cơ chế chơi
+
+Để rà soát ở chế độ chỉ đọc, hãy cung cấp cho `/ecu:review` quy tắc mong đợi và các bản ghi từ cùng một lần thử của một người chơi. Yêu cầu chỉ dùng những bản ghi đó. Nếu thiếu bằng chứng, ECU cho biết còn thiếu gì rồi dừng lại mà không mở Unreal, chạy kiểm thử hay thay đổi bản lưu trò chơi.
+
+- [Tương tác giữa các quy tắc](../../skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). Dùng `/ecu:plan` để xác định hệ thống nào quản lý từng giá trị, khi nào thay đổi có hiệu lực và điều gì sẽ xảy ra nếu người chơi nhả nút và hủy hành động trong cùng một nhịp cập nhật.
+- [Điều khiển, di chuyển và chiến đấu](../../skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). Chỉ yêu cầu `/ecu:test` thiết kế ca kiểm thử. Nếu tay cầm mất kết nối khi người chơi đang ở cửa hàng, mặt hàng đã chọn có được giữ nguyên, gợi ý có chuyển sang các phím trên bàn phím và một lần xác nhận có mua đúng một món không? Các ví dụ khác bao gồm độ cao khi nhảy ở các tốc độ khung hình khác nhau, thời điểm tấn công và va chạm, nạp đạn bị gián đoạn, bắn tích lực và nhận biết vật phẩm có thể nhặt mà không dựa vào màu sắc.
+- [Kỹ năng và trang bị](../../skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Dùng `/ecu:trace-ability` để kiểm tra xem khi tháo vũ khí, người chơi có giữ được kỹ năng mà một nguồn khác cũng cấp hay không. So sánh cách cộng dồn hiệu ứng, phần thưởng khi mặc đủ bộ, các trạng thái xung đột, chuỗi kích hoạt, chi phí và thời gian hồi của kỹ năng bị hủy.
+- [Tiến trình, túi đồ và bản lưu](../../skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). Người chơi có 10 đồng và trả 3 đồng để qua sông. Khi đến nơi phải còn 7 đồng và khi chơi tiếp vẫn phải còn 7 đồng. Kiểm tra cả điểm đến lẫn số dư. Cũng so sánh trạng thái trước và sau khi kiểm tra phần thưởng nhiệm vụ sau khi chuyển đổi dữ liệu, việc nhặt vật phẩm sớm, chế tạo, chuyển vật phẩm, tăng nhiều cấp cùng lúc và giới hạn cấp độ.
 
 ### Dùng bản ghi từ Unreal để chẩn đoán sự cố
 

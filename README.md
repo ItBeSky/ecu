@@ -453,7 +453,7 @@ The table uses Claude Code syntax. Invoke `build`, `package-game`, `inspect-mate
 | `/ecu:diagnose-packaging-failure <question>` | Read supplied UAT and cook logs only. If `COOK` fails, report the exit code and first missing package, if any. Verify the cause, archive and launch separately. |
 | `/ecu:review-game-features <question>` | Reviews optional Game Feature dependencies, component delivery and cleanup from supplied records. Leaves the project unchanged. |
 | `/ecu:review-level-switches <question>` | Compares live and saved values and flags risks to unsaved work before a level switch, reload or creation. Leaves the editor unchanged. |
-| `/ecu:trace-ability <question>` | Checks Gameplay Ability System grants, activation, tags, costs, cooldowns and prediction from existing records without activating an ability. |
+| `/ecu:trace-ability <question>` | Checks Gameplay Ability System (GAS) grants, activation, tags, costs, cooldowns and prediction. Traces equipment and effect interactions in GAS and custom ability systems using existing records, without activating abilities. |
 | `/ecu:trace-mass-smart-objects <question>` | Traces Mass Entity processor updates, Mass-to-Actor synchronization and Smart Object slot claims using supplied records only. |
 | `/ecu:trace-pcg <question>` | Diagnoses missing, inconsistent or slow Unreal PCG graph output across cells using supplied records only. Leaves the graph and cache untouched. |
 | `/ecu:check-generated-layout <question>` | Checks whether a generated level is reproducible and whether required exits are reachable using supplied records only. Does not rerun the generator. |
@@ -515,6 +515,15 @@ The offline asset rename check validates a report. It cannot rename or restore a
 - For asset work, try `/ecu:editor-script preview Static Mesh names under /Game/Props`. Check the preview before approving any writes. Editor Python requires the Python Editor Script Plugin. See [Epic’s guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python).
 - For a crash, start with a local report and a reproduction. For a slowdown, supply a comparable baseline. For an upgrade, specify both engine versions and target platforms. Assessments leave the original project unchanged.
 
+### Reviewing gameplay
+
+For a read-only review, give `/ecu:review` the expected rule and records from one attempt by a single player. Ask it to use only those records. ECU flags missing evidence and stops without launching Unreal, running tests or changing saves.
+
+- [Interacting rules](skills/unreal-standards/references/build-and-test.md#gameplay-interactions-ecu). Use `/ecu:plan` to identify which system owns each value, when a change takes effect and what should happen if a player releases a button and cancels the action on the same tick.
+- [Controls, movement and combat](skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). Ask `/ecu:test` for a test design only. If the controller disconnects in a shop, does the same item stay selected? Do the prompts switch to keyboard controls? Does one confirmation buy exactly one item? Other cases cover jump height at different frame rates, the timing of attacks and collisions, interrupted reloads, charged shots and identifying pickups without color.
+- [Abilities and equipment](skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Use `/ecu:trace-ability` to check whether unequipping a weapon preserves an ability also granted by another source. Compare effect stacks, set bonuses, conflicting statuses, trigger chains and the cost and cooldown of a canceled ability.
+- [Progression, inventory and saves](skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). A player has 10 coins and pays 3 for a ferry ride. The balance should be 7 on arrival and still 7 after resuming. Check both the destination and the balance. Apply the same before-and-after comparison to quest rewards after migration, early pickups, crafting, transfers, multiple level gains and level caps.
+
 ## Agents
 
 Portable clients receive these four roles as Markdown guides under `ecu-unreal-standards/agents/`. Use them in separate passes.
@@ -538,15 +547,15 @@ General C++ advice (`std::` containers, RAII everywhere, GoogleTest, CMake) is o
 | `engine-practices.md` | Threads and safe shutdown, performance, asset loading, missing asset diagnosis, profiling, console variables, deprecation, save-data versions |
 | `blueprints.md` | Read-only inspection of existing gameplay Blueprints, execution and data paths, instance overrides, runtime errors and C++ calls |
 | `blueprint-authoring.md` | Approved Actor Blueprint creation and single-scope edits, collision checks, pin connectivity, compilation, Undo and single-asset persistence |
-| `enhanced-input.md` | Local player controls, context ownership, respawn, menu focus and device checks |
+| `enhanced-input.md` | Local player controls, context ownership, respawn, menu focus and switching input devices |
 | `opt-in-plugins.md` | Use `/ecu:review` with supplied UE 5.9 opt-ins for Mutable (Production) and Mover, GameplayCameras, UnrealCanvas and InputToolset (Experimental). Check loading and runtime evidence separately. |
 | `gameplay-ui.md` | UMG and Slate widget lifetime, per-player focus, CommonUI stacks and input routing, duplicate callbacks, MVVM ViewModels across respawn and static binding reports |
-| `gameplay-abilities.md` | Read-only Gameplay Ability System diagnosis across grants, respawn, activation, cost, cooldown and prediction |
+| `gameplay-abilities.md` | Read-only GAS diagnosis across grants, respawn, activation, costs, cooldowns and prediction. Equipment, stacking and synergies in GAS and custom systems |
 | `gameplay-animation.md` | Diagnose skeletal animation from supplied graphs, screenshots, logs and pose records only. Live UE 5.9 graph reads can create temporary nodes and change package state. |
 | `animation-rigging.md` | Use `/ecu:trace-animation` or `/ecu:fix-bug` to check IK Retargeter chains, root motion, Control Rig output and Experimental UAF from supplied records only. |
 | `materials.md` | Trace mesh slots, material overrides and connected pins from supplied evidence only. Keep unsaved previews separate from saved graphs and shader statistics separate from measured GPU time. |
 | `gameplay-tags.md` | Owner, source and target tags, exact and hierarchical matches, and evidence that a check ran |
-| `save-games.md` | Local checkpoints, slot ownership, version migration, failed writes and recovery |
+| `save-games.md` | Local checkpoints, slot ownership, migration and recovery, with worked examples for quests, crafting, transfers and level rewards |
 | `npc-ai.md` | Possession, Blackboard and Behavior Tree tasks, StateTree transitions, EQS and navigation |
 | `niagara.md` | Effect ownership, rendered bounds checks, pooling, cleanup and matched performance measurements |
 | `mass-entity.md` | Plan or review Mass Entity queries and deferred changes. Use `/ecu:trace-mass-smart-objects` to check Actor synchronization and slot ownership from existing records. |
@@ -568,7 +577,7 @@ General C++ advice (`std::` containers, RAII everywhere, GoogleTest, CMake) is o
 | `editor-extensions.md` | Code for menus, tabs, Details panels, settings, subsystems, asset types, commandlets, MCP toolsets and [plugin agent skills](skills/unreal-standards/references/editor-extensions.md#plugin-agent-skills) |
 | `asset-naming.md` | Epic's asset prefixes, and rules for tools that create assets |
 | `git-workflow.md` | When to commit, commit messages, what never goes in git |
-| `build-and-test.md` | Live Coding or a full build, packaging checks, automation tests |
+| `build-and-test.md` | Live Coding or a full build, packaging checks, automation tests, gameplay interactions, controls, movement and combat |
 | `plugin-packaging.md` | Staged BuildPlugin verification, dependency handling and fresh consumer checks |
 | `security.md` | The MCP server, files, processes and secrets in editor tools |
 | `sequencer.md` | Use `/ecu:fix-bug` or `/ecu:editor-script` to check Camera Cut timing, PIE bindings, warm-up samples and Movie Render Graph teardown from supplied records. |
