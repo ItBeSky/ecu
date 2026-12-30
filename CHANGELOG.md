@@ -9,6 +9,8 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-30
+
 ### Changed
 
 - Gameplay plans and reviews identify which system owns each value, when it changes and which rules resolve simultaneous events. Test guidance covers switching input devices, movement at different frame rates, hit timing, reloading, charged shots and recognizing pickups without color.
@@ -515,7 +517,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.14.0
 [0.13.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.13.0
 [0.12.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.12.0
 [0.11.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.11.0
