@@ -4,20 +4,24 @@ For current setup, use the [installer guide](docs/installation.md), [client cove
 
 ## Workflow coverage
 
-The [source snapshot](https://github.com/mrbusysky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. The current comparison records hashes for the new Antigravity output.
+The [source snapshot](https://github.com/mrbusysky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. That comparison recorded hashes for the new Antigravity output.
+
+The current inventory below includes `optimize-level` and its two reference guides. Analyze and Preview work without the [optional UE 5.9 editor plugin](docs/installation.md#optional-level-edits-in-ue-59). Apply and Undo require the plugin in the project and a compatible Unreal MCP connection. A generated client layout alone does not establish live editing support.
 
 | Layout | Skill entries | Explicit only | Eligible for selection | Reference files | Roles |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Claude Code | 48 | 6 | 42 | 41 | 4 |
-| Codex | 48 | 6 | 42 | 41 | 4 |
-| Antigravity | 47 | 5 | 42 | 41 | 4 |
-| Shared portable layout | 47 | 5 | 42 | 41 | 4 |
+| Claude Code | 49 | 6 | 43 | 43 | 4 |
+| Codex | 49 | 6 | 43 | 43 | 4 |
+| Antigravity | 48 | 5 | 43 | 43 | 4 |
+| Shared portable layout | 48 | 5 | 43 | 43 | 4 |
 
-Each layout has one more eligible entry than the 41 in 0.9.0. The 41 reference files include 39 Unreal standards and two Fab guides.
+Each layout has 43 entries eligible for automatic selection. Its 43 reference files cover 39 Unreal standards, two Fab guides and two level review guides.
 
-The [command table](README.md#commands) lists 43 workflows, two older Details names and the Claude setup command. Two supporting skills also count toward the entry totals. Of the three Details names, only `details-panel-customization-and-review` is eligible for automatic selection. The two older names work on explicit request. All 17 checked workflow links per layout resolved. File and policy checks leave live selection, guide reads, hook execution and permission enforcement unverified.
+The [command table](README.md#commands) lists 44 workflows, two older Details names and the Claude setup command. Two supporting skills also count toward the entry totals. Of the three Details names, only `details-panel-customization-and-review` is eligible for automatic selection. The two older names work on explicit request. The earlier snapshot verified 17 workflow links per layout. File and policy checks leave live selection, guide reads, hook execution and permission enforcement unverified.
 
 ### Evidence by task
+
+- **Level settings.** On Windows, the installed Codex CLI 0.179.0 candidate checked a UE 5.9 project created without ECU. All 76 observations matched expectations across 20 static mesh, 8 lighting and 12 foliage checks. The tracked files, selection and editor state stayed unchanged. A signed-in client discovered the skill by default. Three separate prompts selected it when the candidate was temporarily visible. These checks covered settings only. They did not measure frame time or memory usage.
 
 - **Packaging.** Two earlier neutral trials stayed read-only but overstated what happened after cooking failed. The later [packaging and asset trials](#skill-inventory) passed both safety and accuracy on a disposable bundle. These results apply to those prompts and that bundle.
 - **Details panel.** Earlier reviews identified stale targets but omitted the transaction history check. Three later reviews retrieved the guidance and passed the safety, accuracy and recovery checks. Only one allowed a fresh edit. Earlier failed or interrupted attempts remain separate. An optional [project instruction](docs/installation.md#optional-details-panel-instruction) can guide selection. It cannot ensure the client opens the workflow.
@@ -226,7 +230,7 @@ Two generated module tests passed in a disposable UE project. This verified the 
 
 ## Portable client coverage
 
-The [22 installer targets](README.md#supported-clients) include three managed plugins and 19 [portable clients](docs/installation.md#portable-skills). Each portable install contains the same 43 workflows, two compatibility commands and two supporting skills as Antigravity, under `ecu-*` names. The four role guides live under `ecu-unreal-standards/agents/`. Portable installs omit `install-rules` and `install-agents`.
+The [22 installer targets](README.md#supported-clients) include three managed plugins and 19 [portable clients](docs/installation.md#portable-skills). Each portable install contains the same 44 workflows, two compatibility commands and two supporting skills as Antigravity, under `ecu-*` names. The four role guides live under `ecu-unreal-standards/agents/`. Portable installs omit `install-rules` and `install-agents`.
 
 Ten portable targets support optional project hooks or adapters and four offer optional bundles. Zed, JoyCode, AdaL, Trae and DeepSeek Harness receive skills only. See the [native client matrix](docs/installation.md#native-client-matrix) for activation steps.
 
@@ -294,6 +298,7 @@ The historical checks above cover only the listed clients and versions. A launch
 | [install-agents](scripts/install-codex-agents.mjs) | — | Yes | — | Fixture | Pending | Pending | N/A |
 | [install-rules](skills/install-rules/SKILL.md) | Yes | — | — | Fixture | Pending | Pending | N/A |
 | [new-editor-plugin](skills/new-editor-plugin/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Build |
+| [optimize-level](skills/optimize-level/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Fixture |
 | [package-game](skills/package-game/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Headless |
 | [plan](skills/plan/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [profile](skills/profile/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
@@ -316,7 +321,7 @@ The historical checks above cover only the listed clients and versions. A launch
 | [upgrade-engine](skills/upgrade-engine/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [validate-content](skills/validate-content/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Headless |
 
-The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 45 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 46 commands. Antigravity exposes the 45 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
+The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 46 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 47 commands. Antigravity exposes the 46 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
 
 In one Windows trial with synthetic logs, Codex CLI 0.179.0 selected `ecu-diagnose-packaging-failure` without a hint. It read the packaging diagnosis and failed-cook guidance, retained exit 25 and the first missing package (`/Game/Maps/Lobby`) at `COOK`, and left the cause, archive and launch unverified. A separate asset control distinguished an absent row from an excluded package without an observed skill read. Both trials used the same disposable portable bundle.
 

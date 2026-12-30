@@ -158,9 +158,9 @@ Revisa la estructura de los módulos, las dependencias y los posibles conflictos
 
 ## Flujos de trabajo
 
-La tabla muestra 43 flujos de trabajo y dos nombres anteriores del comando del panel Detalles en la sintaxis de Claude Code. Sustituye `/ecu:` por `$ecu:` en Codex, por `/ecu-` en Antigravity y por `ecu-` para las skills portátiles. Solicita explícitamente la compilación, el empaquetado del juego y la inspección de materiales.
+La tabla muestra 44 flujos de trabajo y dos nombres anteriores del comando del panel Detalles en la sintaxis de Claude Code. Sustituye `/ecu:` por `$ecu:` en Codex, por `/ecu-` en Antigravity y por `ecu-` para las skills portátiles. Solicita explícitamente la compilación, el empaquetado del juego y la inspección de materiales.
 
-Las [reglas de selección](../../COMPATIBILITY.md#workflow-coverage) permiten elegir automáticamente 42 entradas en cada formato. Comprueba en la sesión cuál eligió el cliente.
+Las [reglas de selección](../../COMPATIBILITY.md#workflow-coverage) permiten elegir automáticamente 43 entradas en cada formato. Comprueba en la sesión cuál eligió el cliente.
 
 | Comando | Función |
 | --- | --- |
@@ -199,6 +199,7 @@ Las [reglas de selección](../../COMPATIBILITY.md#workflow-coverage) permiten el
 | `/ecu:trace-gameplay-ui <question>` | Rastrea el foco, el enrutamiento de las entradas, las llamadas repetidas a una misma función de respuesta y los valores incorrectos en pantalla en UMG, Slate y CommonUI sin modificar el juego ni el editor. |
 | `/ecu:fab <question>` | Busca productos y vendedores en Fab y consulta tu biblioteca. Compara precios por licencia y compatibilidad, y explica el estado de importación registrado sin descargar nada. Si solicitas importar un contenido concreto, muestra los detalles y pide tu aprobación antes de descargarlo. |
 | `/ecu:fix-crash <symptom or report>` | Coteja el informe del fallo con la compilación, reproduce el problema y comprueba una corrección puntual. |
+| `/ecu:optimize-level [scope]` | Revisa 40 ajustes de mallas estáticas, iluminación y vegetación en el nivel cargado o en los actores seleccionados sin hacer cambios. El análisis predeterminado y la vista previa (`preview`) son de solo lectura. Con el [plugin opcional para UE 5.9](../installation.md#optional-level-edits-in-ue-59), cinco comprobaciones permiten aplicar (`apply`) y deshacer (`undo`) cambios. Cada acción requiere una confirmación independiente. |
 | `/ecu:profile <scenario and metric>` | Compara mediciones reproducibles y señala cuándo no permiten sacar conclusiones. |
 | `/ecu:upgrade-engine <current> to <target>` | Evalúa la compatibilidad, los destinos de compilación y las opciones de recuperación sin modificar el proyecto en la primera revisión. |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Selecciona el proyecto y el destino, compila o prepara un lanzador y, si lo pides, empaqueta el plugin desde una copia aislada. |

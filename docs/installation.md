@@ -126,7 +126,7 @@ From the ECU root, point the CLI at a trusted folder containing one `.uproject`.
 node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-run
 ```
 
-Review the preview, then repeat without `--dry-run` to install. This puts 43 workflows, two compatibility commands, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
+Review the preview, then repeat without `--dry-run` to install. This puts 44 workflows, two compatibility commands, two supporting skills and their scripts, templates and role guides under `Skills/ECU/`. It leaves your project descriptor, assets, client installations, hooks and agent settings alone. Use `--unreal` separately from `--target`, `--native` and `--register`.
 
 In a connected editor, use the available `ListSkills` and `GetSkills` operations to verify `/Skills/Project/ECU/ecu-doctor`. Check that the returned source points to `Skills/ECU/ecu-doctor/SKILL.md`, especially when your client has another copy. Registration alone cannot establish which instructions an agent used.
 
@@ -231,7 +231,7 @@ Use the root your client scans. Kimi uses the Git repository root and OpenClaw u
 - `install` adds clients. `setup` replaces your selection. Use the same `--project` path for maintenance. Uninstall before moving a project because `~/.ecu/projects/` stores recovery records by path.
 - Adding a user-wide skill client can update existing plugins to the same ECU version. Review the preview and run any printed refresh commands. A skills-only request always leaves registration to you, even with `--register`.
 - `all` selects the three plugins. `portable` selects every row above. Zed’s shared `.agents/skills/` folder can cause duplicate entries in other clients.
-- Each portable target receives 47 skill folders, including two explicit-only compatibility entries for Details panels, `ecu-details-panel-customization` and `ecu-add-details-customization`. The 43 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-diagnose-packaging-failure`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
+- Each portable target receives 48 skill folders, including two explicit-only compatibility entries for Details panels, `ecu-details-panel-customization` and `ecu-add-details-customization`. The 44 shared workflows include `ecu-blueprint`, `ecu-diagnose-missing-assets`, `ecu-diagnose-packaging-failure`, `ecu-inspect-material-shaders`, `ecu-review-blueprint-creation`, `ecu-review-blueprint-undo-redo`, `ecu-trace-blueprint-branches`, `ecu-review-game-features`, `ecu-review-level-switches`, `ecu-trace-ability`, `ecu-trace-animation`, `ecu-trace-gameplay-ui`, `ecu-trace-mass-smart-objects`, `ecu-trace-pcg`, `ecu-check-generated-layout`, `ecu-optimize-level`, `ecu-fab`, `ecu-validate-content` and `ecu-package-game`. The supporting skills are `ecu-unreal-mcp` and `ecu-unreal-standards`. Keep the latter for helpers, templates and four role guides. The default install adds no hooks or native subagents.
 - Five entries require explicit requests. They cover the two older Details names, builds, game packaging and material inspection. In Codex with a shared portable folder, use `$ecu-build`, `$ecu-package-game` or `$ecu-inspect-material-shaders`. Each of the five entries includes an [invocation policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata) in `agents/openai.yaml` that excludes it from automatic selection in Codex. Other clients may rely on the instructions in `SKILL.md`.
 - Restart the client and run `ecu-doctor`. Installer checks cover files only. For Unreal MCP, inspect direct tools first. In search mode use `list_toolsets` if needed.
 
@@ -308,6 +308,34 @@ npx @mrbusysky/ecu@latest doctor --project "/path/to/Game.uproject" --probe-mcp
 ```
 
 The first command inspects files and launcher paths. `--probe-acp` starts the available adapters on PATH and requests ACP initialization only. On Windows, ECU uses the npm package entry point for supported adapter shims. Run it only with trusted local tools. `--probe-mcp` checks HTTP reachability once per distinct loopback endpoint, without following redirects. A response alone does not verify a tool call. Both probes require an explicit request and reject offline or dry runs.
+
+## Optional level edits in UE 5.9
+
+`/ecu:optimize-level` defaults to read-only Analyze. Use `/ecu:optimize-level preview selected actors` to review settings and possible changes per component. Both modes cover all 40 checks without the optional editor plugin, including in existing projects created outside ECU. A report never authorizes an edit.
+
+### Enable Apply and Undo for one project
+
+The ECU client installer leaves Unreal projects untouched. The optional plugin source is available in the ECU repository. Use the checkout matching your client or download the **Source code** archive for the matching version from [ECU releases](https://github.com/mrbusysky/ecu/releases). The client installation archive omits the plugin.
+
+1. With the project closed, copy the `ECUOptimizeLevel.uplugin` descriptor and `Source` folder from `Plugins/ECUOptimizeLevel` into `<Project>/Plugins/ECUOptimizeLevel/`. Keep generated binaries and build folders out of the copy.
+2. Build the project's Editor target with UE 5.9 and open the project. Confirm that **ECU Optimize Level** and its Toolset Registry dependency are enabled.
+3. Connect the client to the intended editor through Unreal MCP. Verify that `ECUOptimizeToolsets.ECUOptimizeLevelToolset` exposes the read tools `InspectChange`, `PreviewSelected` and `PreviewLightDistance` and the write tools `ApplyChange` and `UndoChange`. If the tools are missing or incompatible, stay in Analyze or Preview.
+
+### Review one change at a time
+
+Stop play and select one native movable actor in a clean, saved, editable local level. The other 35 checks remain read-only. Foliage and batch edits are outside this workflow.
+
+| Check | Target | Proposed change |
+| --- | --- | --- |
+| SM19 | Static mesh | Turn off Receives Decals after checking which projected markings would disappear. |
+| SM09 | Closed static mesh casting dynamic shadows | Turn off Shadow Two Sided. Keep Cast Shadow enabled and check both sides for light leaks. |
+| SM17 | Decorative static mesh | Turn off Cast Shadow only after confirming that lighting and gameplay do not depend on the shadow. |
+| L01 | Visible point light | Replace unlimited Max Draw Distance with the exact positive distance you specify in UE units. There is no default. Preserve the fade range and check near and far views. |
+| L03 | Visible point light | Turn off Cast Shadows and check that nearby surfaces remain lit. |
+
+For example, ask for a fresh live SM19 preview on the selected mesh. Review the target, map and proposed value. Then request `/ecu:optimize-level apply SM19` for that preview and confirm in Unreal. Verify the visual result. ECU leaves the change unsaved.
+
+To reverse it, request `/ecu:optimize-level undo SM19` in the same session and confirm separately in Unreal. Only the matching most recent transaction can be undone. A newer edit prevents Undo. If the session changes or a confirmation result is uncertain, stop without retrying or using global Undo.
 
 ## Manage the installation
 

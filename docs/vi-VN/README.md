@@ -158,9 +158,9 @@ Kiểm tra cấu trúc mô-đun, các phụ thuộc và xung đột tên. Sau kh
 
 ## Quy trình làm việc
 
-Bảng trình bày 43 quy trình và hai tên cũ của lệnh dành cho bảng Details theo cú pháp Claude Code. Thay `/ecu:` bằng `$ecu:` cho Codex, `/ecu-` cho Antigravity hoặc `ecu-` cho kỹ năng độc lập. Khi cần biên dịch, đóng gói trò chơi hoặc kiểm tra vật liệu, bạn phải gọi trực tiếp lệnh tương ứng.
+Bảng trình bày 44 quy trình và hai tên cũ của lệnh dành cho bảng Details theo cú pháp Claude Code. Thay `/ecu:` bằng `$ecu:` cho Codex, `/ecu-` cho Antigravity hoặc `ecu-` cho kỹ năng độc lập. Khi cần biên dịch, đóng gói trò chơi hoặc kiểm tra vật liệu, bạn phải gọi trực tiếp lệnh tương ứng.
 
-Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi kiểu bố trí có 42 mục mà ứng dụng khách có thể tự động chọn. Hãy kiểm tra trong phiên xem ứng dụng thực sự chọn mục nào.
+Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi kiểu bố trí có 43 mục mà ứng dụng khách có thể tự động chọn. Hãy kiểm tra trong phiên xem ứng dụng thực sự chọn mục nào.
 
 | Lệnh | Mục đích |
 | --- | --- |
@@ -199,6 +199,7 @@ Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi k
 | `/ecu:trace-gameplay-ui <question>` | Theo dõi tiêu điểm, đường đi của dữ liệu đầu vào, các lần gọi hàm callback lặp lại và giá trị hiển thị sai trong UMG, Slate và CommonUI mà không thay đổi trò chơi hay trình chỉnh sửa. |
 | `/ecu:fab <question>` | Tìm sản phẩm và người bán trên Fab cùng các tài nguyên trong thư viện của bạn. So sánh giá theo giấy phép và khả năng tương thích, giải thích trạng thái nhập dựa trên nhật ký mà không tải tệp xuống. Khi bạn yêu cầu nhập một nội dung cụ thể, ECU hiển thị thông tin chi tiết và chờ bạn phê duyệt trước khi tải xuống. |
 | `/ecu:fix-crash <symptom or report>` | Đối chiếu dữ liệu sự cố với bản biên dịch và tái hiện lỗi |
+| `/ecu:optimize-level [scope]` | Kiểm tra 40 thiết lập về lưới tĩnh, ánh sáng và thảm thực vật trong màn chơi đã tải hoặc trên các Actor đã chọn mà không thay đổi dữ liệu. Chế độ phân tích mặc định và xem trước (`preview`) chỉ đọc dữ liệu. Với [plugin tùy chọn cho UE 5.9](../installation.md#optional-level-edits-in-ue-59), bạn có thể áp dụng (`apply`) và hoàn tác (`undo`) thay đổi cho năm mục kiểm tra. Mỗi thao tác cần được xác nhận riêng. |
 | `/ecu:profile <scenario and metric>` | So sánh các phép đo hiệu năng có thể lặp lại |
 | `/ecu:upgrade-engine <current> to <target>` | Kiểm tra khả năng tương thích và lập kế hoạch nâng cấp Unreal an toàn |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Chọn đích rồi biên dịch hoặc chuẩn bị tệp khởi chạy |

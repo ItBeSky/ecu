@@ -158,9 +158,9 @@ Sprawdź układ modułów, zależności i możliwe konflikty nazw. Po zatwierdze
 
 ## Dostępne zadania
 
-Tabela przedstawia 43 procedury i dwie starsze nazwy polecenia panelu Details w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
+Tabela przedstawia 44 procedury i dwie starsze nazwy polecenia panelu Details w składni Claude Code. Zastąp prefiks `/ecu:` odpowiednio przez `$ecu:` w Codex, `/ecu-` w Antigravity lub `ecu-` w przypadku przenośnych umiejętności. O kompilację, pakowanie gry i sprawdzenie materiałów poproś wprost.
 
-Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym układzie klient może automatycznie wybrać jedną z 42 pozycji. Sprawdź w sesji, którą wybrał.
+Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym układzie klient może automatycznie wybrać jedną z 43 pozycji. Sprawdź w sesji, którą wybrał.
 
 | Polecenie | Działanie |
 | --- | --- |
@@ -199,6 +199,7 @@ Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym
 | `/ecu:trace-gameplay-ui <question>` | Śledzi fokus, przekazywanie danych wejściowych, wielokrotne wywołania tej samej funkcji zwrotnej i błędne wartości na ekranie w UMG, Slate i CommonUI bez wprowadzania zmian w grze ani edytorze. |
 | `/ecu:fab <question>` | Wyszukuje produkty i sprzedawców w Fab oraz zasoby w Twojej bibliotece. Porównuje ceny poszczególnych licencji i zgodność z projektem oraz wyjaśnia stan importu na podstawie zapisanych informacji, bez pobierania plików. Gdy poprosisz o import konkretnej zawartości, ECU pokaże szczegóły i zaczeka na Twoją zgodę przed pobraniem. |
 | `/ecu:fix-crash <symptom or report>` | Dopasowuje raport awarii do kompilacji i odtwarza problem |
+| `/ecu:optimize-level [scope]` | Sprawdza 40 ustawień siatek statycznych, oświetlenia i roślinności na wczytanym poziomie lub dla wybranych aktorów bez wprowadzania zmian. Domyślna analiza i podgląd (`preview`) działają w trybie tylko do odczytu. [Opcjonalna wtyczka do UE 5.9](../installation.md#optional-level-edits-in-ue-59) pozwala zastosować (`apply`) i cofnąć (`undo`) zmianę w przypadku pięciu kontroli. Każda operacja wymaga osobnego potwierdzenia. |
 | `/ecu:profile <scenario and metric>` | Porównuje wyniki powtarzalnych pomiarów wydajności |
 | `/ecu:upgrade-engine <current> to <target>` | Sprawdza zgodność i planuje bezpieczną aktualizację silnika |
 | `/ecu:build [--project <path>] [--target <name>] [--plugin <name>] [--mode <operation>] [--package] [--no-reopen]` | Wybiera cel i uruchamia kompilację lub przygotowuje skrypt do jej uruchomienia |
