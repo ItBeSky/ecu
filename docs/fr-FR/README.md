@@ -133,6 +133,16 @@ Codex ne crée `.codex/config.toml` que si le fichier n’existe pas. Conservez 
 "unreal-mcp": { "serverUrl": "http://127.0.0.1:8000/mcp" }
 ```
 
+### Comparer les adresses Unreal MCP hors ligne
+
+Exécutez cette commande à la racine du dépôt ECU. Remplacez le chemin de l’exemple par celui du dossier de votre projet ou de son fichier `.uproject`.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+ECU compare l’hôte, le port et le chemin de l’URL dans les paramètres de Claude Code, de Codex et d’Antigravity. Aucun fichier n’est modifié et la connexion n’est pas testée. [Interpréter les résultats](../troubleshooting.md#unreal-mcp-addresses-differ-between-clients)
+
 ### Vérifier la configuration
 
 | Client | Diagnostic | Planification |

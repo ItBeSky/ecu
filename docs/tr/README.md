@@ -133,6 +133,16 @@ Codex yalnızca dosya yoksa `.codex/config.toml` oluşturur. Mevcut ayarlarını
 "unreal-mcp": { "serverUrl": "http://127.0.0.1:8000/mcp" }
 ```
 
+### Unreal MCP adreslerini çevrimdışı karşılaştırma
+
+Bu komutu ECU deposunun kök dizininde çalıştırın. Örnekteki yolu proje klasörünüzün veya `.uproject` dosyanızın yoluyla değiştirin.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+ECU, Claude Code, Codex ve Antigravity ayarlarındaki ana makineyi, bağlantı noktasını ve URL yolunu karşılaştırır. Dosyaları değiştirmez ve bağlantıyı sınamaz. [Sonuçları yorumlama](../troubleshooting.md#unreal-mcp-addresses-differ-between-clients)
+
 ### Kurulumu doğrulama
 
 | İstemci | Tanılama | Planlama |

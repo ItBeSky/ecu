@@ -133,6 +133,16 @@ node cli/ecu.mjs install --unreal --project "path/to/project" --offline --dry-ru
 "unreal-mcp": { "serverUrl": "http://127.0.0.1:8000/mcp" }
 ```
 
+### مقارنة عناوين Unreal MCP دون اتصال
+
+شغّل الأمر التالي من المجلد الجذر لمستودع ECU. استبدل المسار في المثال بمسار مجلد مشروعك أو ملف `.uproject`.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+يقارن ECU اسم المضيف والمنفذ ومسار عنوان URL في إعدادات Claude Code وCodex وAntigravity، دون تعديل الملفات أو اختبار الاتصال. [كيفية قراءة النتائج](../troubleshooting.md#unreal-mcp-addresses-differ-between-clients)
+
 ### التحقق من الإعداد
 
 | العميل | التشخيص | التخطيط |

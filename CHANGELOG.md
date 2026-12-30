@@ -9,10 +9,22 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-30
+
+### Added
+
+- Compare Unreal MCP addresses for Claude Code, Codex and Antigravity with `doctor --compare-mcp --project <folder>`. The comparison runs offline and leaves client settings unchanged.
+
 ### Changed
 
 - **Prepare ECU release** now shows both PRs, which checks ran or reused verified results, and how to resume after an interruption.
 - Signed release metadata PRs can reuse six platform test suites when all eight generated files and the original full CI results match. Quality, archive and installation checks still run. Missing evidence triggers full CI.
+- Test and review reports distinguish fresh results from reused evidence. Reviews keep the strongest supported finding with its evidence and flag conflicting claims.
+- Skill evaluation records now identify the fixture, scoring rules, prompt history and individual attempts so maintainers can compare results without counting retries twice.
+
+### Fixed
+
+- `ue-env` now hides query strings and fragments in the displayed Unreal MCP address. Connection checks still use the full configured address.
 
 ## [0.11.0] - 2026-12-30
 
@@ -483,7 +495,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.12.0
 [0.11.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.11.0
 [0.10.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.1
 [0.10.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.0

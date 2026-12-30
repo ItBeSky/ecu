@@ -9,7 +9,7 @@ For CQTest design or review alone, read **CQTest fixtures** in `${ECU_ROOT}/skil
 
 Filter: `$ARGUMENTS`. If it's empty, use the plugin's name, from the plugin you're working on or the only plugin under `Plugins/`.
 
-Map affected consumers to known checks. Preserve the requested suite. Report gaps without guessing filters. Reuse matching evidence for unchanged inputs.
+Map affected consumers to known checks. Preserve the requested suite. Report gaps without guessing filters. Reuse only complete, successful evidence from this task when inputs, scope and editor state match. Never reuse a pass with changed binaries, a partial suite or an explicit request for a fresh run.
 
 For multiplayer runs, use **Multiplayer evidence** in `${ECU_ROOT}/skills/unreal-standards/references/networking.md`. Check each requested role and distinguish editor runs from packaged builds.
 
@@ -20,9 +20,12 @@ For a requested playthrough, follow **Playable session** in `${ECU_ROOT}/skills/
    - Reuse completed discovery. UE 5.9 marks `DiscoverTests` as a write. A read-only request stops if the required discovery is missing. For an authorized run initialize once if needed. Avoid forced rediscovery without evidence of changed registrations.
    - `ListTests` uses a substring for `nameFilter`. Compare `returned` with `total`, resolve truncation and match exact paths or the requested suite boundary. Never run every substring match. Keep expected registrations separate from the requested run.
    - Before starting, check `GetTestStatus` when available. If `Running`, preserve the active run. UE 5.9 `RunTests` can stop it. Start only on an idle, ready controller with the authorized full paths in `testNames`. A listing request ends before execution.
-   - Reuse the completed response. Use `GetTestResults` only for missing details and match it to this run. A previous result or an empty list before discovery proves no pass.
+   - Reuse the completed response. Use `GetTestResults` only for missing details and match it to this run. A previous result or an empty list before discovery cannot prove that a new run passed.
 3. **Editor closed:** run `node "${ECU_ROOT}/scripts/run-tests.mjs" --filter <filter>` in the background. Add `--expected <file.json>` with an independently reviewed JSON array of full paths for the requested run, e.g. `["MyTool.Editor.Naming"]`. Keep MCP regex anchors out of CLI filters. Wait for its JSON. If missing, check this run in `Saved/Logs/<Project>.log`.
-4. **Report** a table of test name, result and the first error line. Give counts for passed, failed and not run. Use a fresh folder for each `--report`. Check the process exit code and the requested tests. Empty, partial, stale or unreadable results and abnormal editor exits cannot establish a pass.
+4. **Report** each full test path, result, evidence source and first error line in a table. Keep the Unreal result names. Use a fresh folder for each `--report`. Check the process exit code and the requested tests. Empty, partial, stale or unreadable results and abnormal editor exits cannot establish a pass.
+   - Use **Fresh** only for tests executed in this run. Count new executions separately from passed, failed and not run.
+   - For **Reused** successes, cite the original run or report and its exact scope. Reused results count as zero new executions.
+   - Keep confirmed failures visible and name any missing checks. Mark gaps unverified.
 5. **For failures:** fix the code, not the test, unless the test is wrong, and say which. If a test passes but has never failed (it was written after the code), say so.
 
 Verify each expected full path appears once. Report missing, duplicate or unexpected results as incomplete. Without an expected list, label coverage unknown. A focused run establishes only those cases. Verify interactive behavior separately.

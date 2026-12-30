@@ -39,8 +39,18 @@ For C++ review with an empty scope, review uncommitted changes plus commits not 
 
    Don't pass your own opinion of the code, because the review must be independent.
 3. If the change touches files, processes, network, the MCP server, Python execution, secrets or settings, ask the same agent for a separate security pass against `${ECU_ROOT}/skills/unreal-standards/references/security.md`.
-4. Fix every CRITICAL and HIGH finding, and the cheap MEDIUM ones. List LOW (style) findings for the user, but don't churn the code for them unless asked. If you disagree with a finding, say why, rather than ignoring it.
+4. Reconcile findings from all reviewers and passes on the same revision before choosing fixes.
+   - Merge findings only when the location, root cause and affected behavior all match. Keep independent defects on the same line separate.
+   - Report each duplicate once at the highest supported severity regardless of review order. Keep that finding's evidence, impact and proposed fix together.
+   - If reports conflict, record both claims, explain what the evidence establishes and mark unsupported claims unverified. Base fixes and the verdict only on supported findings.
+
+   For example, two reviewers rate the same actor edit at `Tool.cpp:42` MEDIUM and HIGH. If the call path shows the edit bypasses undo, report one HIGH and recommend an `FScopedTransaction` with `Modify()` before the edit. Report off-thread actor access on that line separately. If one reviewer claims an unauthorized save but the code only shows an in-memory edit, mark the CRITICAL claim unverified. With HIGH findings still open and no supported CRITICAL, return **WARN**.
+
+   Within the approved scope, fix every CRITICAL and HIGH finding and the cheap MEDIUM ones. List LOW (style) findings for the user, but don't churn the code for them unless asked. If you disagree with a finding, explain why.
 5. **Verify once.** For unchanged inputs, reuse successful evidence from this task. Run missing or stale checks with the `build` and `test` skills. Match all inputs including uncommitted edits, target, platform, configuration, loaded binaries, test scope and relevant editor state. A commit ID alone is insufficient. Honor explicit fresh runs and keep packaging and post-restart checks. During pre-build review inside Unreal Assistant, return pending checks after reviewing fixes. The caller owns the handoff. For standalone review use the build skill for any required handoff.
    - On handoff, match the operation ID, input digest and products using the build skill's `--status`. Require a fresh process and loaded path evidence after restart. Compare expected test names against the new report. Keep partial runs pending.
    - After fixes, independently review changes again. Unless awaiting handoff, rebuild and retest affected behavior and repeat affected editor checks. Stop after a clean round without further edits or after three rounds. Report unresolved findings and unverified checks.
-6. Report the findings table (severity · file:line · issue · fix · status) and the verdict: **APPROVE** (no CRITICAL or HIGH), **WARN** (HIGH remain) or **BLOCK** (CRITICAL remain).
+6. Report the findings table (severity · file:line · issue · fix · status). Include the evidence and impact in the issue column. Give the verdict **APPROVE** (no CRITICAL or HIGH), **WARN** (HIGH remain) or **BLOCK** (CRITICAL remain).
+   - Report verification separately from the verdict. Give each full test path, result and evidence source. Use **Fresh** only for checks executed in this run. Count new executions separately.
+   - For **Reused** successes, cite the original run or report and its exact scope. Reused checks count as zero new executions.
+   - Never reuse a pass with changed binaries, a partial suite or a requested fresh run. Keep confirmed failures visible and name any missing checks as unverified.

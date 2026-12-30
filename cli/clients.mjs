@@ -130,6 +130,48 @@ function pluginInfo(paths, name, version) {
   }
 }
 
+function comparisonFolder(project) {
+  const target = path.resolve(project);
+  try {
+    const stat = fs.lstatSync(target);
+    if (stat.isDirectory()) return target;
+    if (stat.isFile() && target.toLowerCase().endsWith('.uproject')) return path.dirname(target);
+  } catch {
+    // Avoid including a private path in a filesystem error.
+  }
+  throw new Error('Use --compare-mcp with an existing project folder or .uproject file');
+}
+
+function displayedMcpConfig(dir, homeDir, harness) {
+  const config = readUnrealMcpConfig(dir, { homeDir, harness });
+  const scope = (file) =>
+    harness === 'antigravity' && path.dirname(file) !== path.join(dir, '.agents') ? 'user' : 'project';
+  const warnings = (config.warnings ?? []).map(({ file }) => 'invalid ' + scope(file) + ' configuration');
+  if (!config.url) return { source: null, address: null, status: 'no usable address found', warnings };
+
+  // Normalize the host and default port, retaining the full path but no query or fragment.
+  const { origin, pathname } = new URL(config.url);
+  return { source: scope(config.source), address: origin + pathname, warnings };
+}
+
+export function compareMcp(project, home) {
+  const dir = comparisonFolder(project);
+  const clients = Object.fromEntries(harnesses.map((name) => [name, displayedMcpConfig(dir, home, name)]));
+  const report = { comparison: 'incomplete', connectivity: 'unverified', clients, problems: [] };
+  const addresses = harnesses.map((name) => clients[name].address);
+  if (addresses.includes(null)) return report;
+
+  const distinct = new Set(addresses).size;
+  report.comparison = distinct === 1 ? 'same displayed address' : 'different displayed addresses';
+  if (addresses.length === 3 && distinct === 2) {
+    report.differentClient = harnesses.find((name) => {
+      const address = clients[name].address;
+      return addresses.indexOf(address) === addresses.lastIndexOf(address);
+    });
+  }
+  return report;
+}
+
 export async function diagnostics(paths, options, version) {
   const uproject = options.uproject ?? (paths.project && findUProject(paths.project));
   const report = environment(paths, uproject);

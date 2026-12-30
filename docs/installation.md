@@ -68,7 +68,7 @@ On Windows, `~` denotes the user profile. The three plugins use user-wide instal
 
 Check the active plugin path before troubleshooting a shared project. A direct Claude Code load can succeed even when marketplace registration failed. A listed hook can still require trust review. Confirm actual dispatch separately from a manual script test.
 
-Generated workflows pass `--harness claude`, `--harness codex` or `--harness antigravity` to `ue-env.mjs`. Check `mcpSource` before relying on a reported URL. Portable workflows pass `--harness portable` to skip managed MCP files. For manual calls, omitting the selector preserves the standalone search across clients. A URL in a file cannot confirm a working connection.
+Generated workflows pass `--harness claude`, `--harness codex` or `--harness antigravity` to `ue-env.mjs`. Check `mcpSource` before relying on a reported URL. The displayed `mcpUrl` omits the query string and fragment. Connection checks still use the full configured URL. Portable workflows pass `--harness portable` to skip managed MCP files. For manual calls, omitting the selector preserves the standalone search across clients. A URL in a file cannot confirm a working connection.
 
 ## Optional material safety instruction
 
@@ -308,6 +308,18 @@ npx @mrbusysky/ecu@latest doctor --project "/path/to/Game.uproject" --probe-mcp
 ```
 
 The first command inspects files and launcher paths. `--probe-acp` starts the available adapters on PATH and requests ACP initialization only. On Windows, ECU uses the npm package entry point for supported adapter shims. Run it only with trusted local tools. `--probe-mcp` checks HTTP reachability once per distinct loopback endpoint, without following redirects. A response alone does not verify a tool call. Both probes require an explicit request and reject offline or dry runs.
+
+### Compare Unreal MCP addresses offline
+
+From an ECU checkout, run the local CLI with the project folder or an exact `.uproject` path.
+
+```sh
+node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offline
+```
+
+This comparison stays offline even if you omit `--offline`. It reads the supported `unreal-mcp` settings for Claude Code, Codex and Antigravity without starting clients, checking for updates or changing files. Use it separately from active probes and skill route checks.
+
+The report compares the host, effective port and full URL path. It omits queries, fragments, headers and configuration file paths. A matching address leaves connectivity, registration and editor identity unverified. A [different or incomplete result](troubleshooting.md#unreal-mcp-addresses-differ-between-clients) is informational.
 
 ## Optional level edits in UE 5.9
 
