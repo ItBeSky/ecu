@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { snapshot } from '../cli/files.mjs';
+import { newer } from '../cli/version.mjs';
 import { makeTempDir, makeUnrealProject, removeDir } from './helpers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -139,7 +140,7 @@ test('2. A newer edit or another owner holds recovery and leaves existing work u
 });
 
 test('3. Codex, Claude and Antigravity deliver the same recovery guidance and read-only examples', (t) => {
-  const { files } = snapshot(root, ['codex', 'claude', 'antigravity']);
+  const { files, version } = snapshot(root, ['codex', 'claude', 'antigravity']);
   const read = fixture(t);
   const layouts = [
     ['codex', 'current/', '.codex-build/skills/unreal-standards/', '<ecu>'],
@@ -204,10 +205,13 @@ test('3. Codex, Claude and Antigravity deliver the same recovery guidance and re
       assert.equal(contents.split('](' + link + '#' + section + ')').length, 2, page + ': ' + section);
     }
   }
-  const unreleased = fs
-    .readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
-    .split('## [Unreleased]')[1]
-    .split('\n## [')[0];
-  assert.match(unreleased, /SVN.*Lore/);
-  assert.match(unreleased, /reusable plugin/i);
+  // Release preparation moves these notes out of Unreleased. Later releases must still check their original entry.
+  const introduced = '0.15.0';
+  const heading = newer(introduced, version) ? '[Unreleased]' : `[${introduced}] - `;
+  const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+  assert.match(changelog, /^## \[Unreleased\]$/m);
+  const notes = changelog.split(/^## /m).find((block) => block.startsWith(heading));
+  assert.ok(notes, `Missing changelog section ${heading}`);
+  assert.match(notes, /SVN.*Lore/);
+  assert.match(notes, /reusable plugin/i);
 });
