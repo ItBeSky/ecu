@@ -91,7 +91,9 @@ test('version consistency and preparation preserve the private working package',
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, '.antigravity-plugin/plugin.json'))).version, v);
   assert.equal(fs.readFileSync(hooks, 'utf8'), original);
   assert.ok(JSON.parse(fs.readFileSync(path.join(dir, 'package.json'))).private);
-  assert.equal(releaseManifest(dir).name, '@mrbusysky/ecu');
+  const published = releaseManifest(dir);
+  assert.equal(published.name, '@mrbusysky/ecu');
+  assert.equal(published.repository.url, 'git+https://github.com/ItBeSky/ecu.git');
   assert.ok(fs.existsSync(path.join(dir, 'docs/releases', v + '.md')));
   assert.equal(fs.readFileSync(lockPath, 'utf8'), lock);
   const competing = path.join(dir, 'package-lock.json');

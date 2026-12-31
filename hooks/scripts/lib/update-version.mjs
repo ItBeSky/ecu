@@ -1,5 +1,6 @@
 export const PACKAGE = '@mrbusysky/ecu';
-export const REPO = 'mrbusysky/ecu';
+export const REPO_OWNER = 'ItBeSky';
+export const REPO = REPO_OWNER + '/ecu';
 
 // ECU releases use a numeric core with optional prerelease identifiers. Build metadata is excluded.
 /**

@@ -109,7 +109,7 @@ function fixture(t, previous = '0.2.0-beta.3') {
         commit: { verification: { verified: true }, message: pr.title, tree: { sha: base } },
         files: paths.map((filename) => ({ filename, status: 'modified' })),
       };
-    if (route === 'pulls?state=closed&base=dev&head=mrbusysky:automation/ecu-release&per_page=100')
+    if (route === 'pulls?state=closed&base=dev&head=ItBeSky:automation/ecu-release&per_page=100')
       return [preparation];
     if (route === 'git/commits/' + promotion)
       return {

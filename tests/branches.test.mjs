@@ -38,7 +38,7 @@ function client(overrides = {}) {
     'branches/dev': { commit: { sha: dev } },
     'branches/main': { commit: { sha: main } },
     ['compare/' + dev + '...' + main]: { status: 'ahead' },
-    'pulls?state=open&base=dev&head=mrbusysky:main': [],
+    'pulls?state=open&base=dev&head=ItBeSky:main': [],
     ...overrides,
   };
   return async (route) => {
@@ -121,8 +121,8 @@ test('only the exact signed merge into dev opens or reuses a dev to main release
   const merged = 'e'.repeat(40);
   const merge = { sha: merged, parents: [{ sha: dev }, { sha: head }], tree: commit.commit.tree };
   const prepared = { ...pr, merged_at: '2026-12-14', merge_commit_sha: merged };
-  const history = 'pulls?state=closed&base=dev&head=mrbusysky:automation/ecu-release&per_page=100';
-  const route = 'pulls?state=open&base=main&head=mrbusysky:dev';
+  const history = 'pulls?state=closed&base=dev&head=ItBeSky:automation/ecu-release&per_page=100';
+  const route = 'pulls?state=open&base=main&head=ItBeSky:dev';
   const api = (extra = {}) =>
     client({
       [history]: [{ ...prepared, merge_commit_sha: main }, prepared],
@@ -189,7 +189,7 @@ test('sync requests a review even when dev has advanced, and never writes a ref'
 });
 
 test('sync retries reuse the PR and stop on stale or unexpected data', async () => {
-  const key = 'pulls?state=open&base=dev&head=mrbusysky:main';
+  const key = 'pulls?state=open&base=dev&head=ItBeSky:main';
   const existing = { number: 37, head: { repo, sha: main } };
   const write = () => assert.fail('unexpected write');
   assert.match(await syncDev(main, client({ [key]: [existing] }), write), /#37/);
@@ -330,7 +330,7 @@ test('only a new, identical sync gets an independent review and a revision-bound
     ['app', 'pulls/42/merge', 'merge', main, 'PUT'],
   ]);
   const existing = { number: 42, head: { repo, sha: main } };
-  const api = client({ 'pulls?state=open&base=dev&head=mrbusysky:main': [existing] });
+  const api = client({ 'pulls?state=open&base=dev&head=ItBeSky:main': [existing] });
   const fail = () => assert.fail('existing PR must remain manual');
   assert.match(await syncDev(main, api, fail, fail), /existing/);
 });

@@ -1,12 +1,12 @@
 # Release assets and changes to how ECU installs or updates.
-/.github/ @mrbusysky
-/cli/ @mrbusysky
-/release/ @mrbusysky
-/hooks/scripts/lib/update-* @mrbusysky
-/package.json @mrbusysky
-/pnpm-lock.yaml @mrbusysky
-/pnpm-workspace.yaml @mrbusysky
-/tsconfig.json @mrbusysky
-/quality/ @mrbusysky
-/install.sh @mrbusysky
-/install.ps1 @mrbusysky
+/.github/ @ItBeSky
+/cli/ @ItBeSky
+/release/ @ItBeSky
+/hooks/scripts/lib/update-* @ItBeSky
+/package.json @ItBeSky
+/pnpm-lock.yaml @ItBeSky
+/pnpm-workspace.yaml @ItBeSky
+/tsconfig.json @ItBeSky
+/quality/ @ItBeSky
+/install.sh @ItBeSky
+/install.ps1 @ItBeSky

@@ -318,7 +318,7 @@ test('a reviewed changelog wins and CI stays read-only even with both switches e
     ECU_RELEASE_PR_ENABLED: 'true',
     GITHUB_REF: 'refs/heads/dev',
     GITHUB_EVENT_NAME: 'push',
-    GITHUB_REPOSITORY: 'mrbusysky/ecu',
+    GITHUB_REPOSITORY: 'ItBeSky/ecu',
   };
   const draft = (...args) =>
     ({
@@ -372,7 +372,7 @@ test('dirty, stale, unapproved and manually edited draft branches fail before wr
     ECU_RELEASE_PR_ENABLED: 'true',
     GITHUB_REF: 'refs/heads/dev',
     GITHUB_EVENT_NAME: 'push',
-    GITHUB_REPOSITORY: 'mrbusysky/ecu',
+    GITHUB_REPOSITORY: 'ItBeSky/ecu',
   };
   for (const override of [
     { GITHUB_SHA: base },
