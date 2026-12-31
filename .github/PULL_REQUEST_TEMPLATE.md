@@ -1,7 +1,7 @@
 <!-- Target dev. Use a title like "fix: preserve existing settings".
 Replace any auto-filled branch name such as "fix/preserve-settings".
 Push follow-up commits to the same branch to update this PR.
-Guide https://github.com/mrbusysky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request -->
+Guide https://github.com/ItBeSky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request -->
 
 ## What this changes
 

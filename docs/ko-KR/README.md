@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 후원금은 실제 Unreal 프로젝트에서 호환성을 테스트하는 데 쓰입니다. 샘플 프로젝트를 공유하거나 테스트에 참여하려면 사용 중인 플랫폼, 엔진 버전, 클라이언트를 Discord에서 알려 주세요.
 
-[ECU 후원하기](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU 후원하기](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [지원하는 클라이언트](#clients) · [설치 및 업데이트](#installation) · [에디터와 Unreal MCP](#mcp) · [첫 번째 플러그인 만들기](#first-plugin) · [워크플로](#workflows) · [프로젝트 또는 플러그인 빌드](#build) · [에이전트와 Unreal 개발 규칙](#agents) · [훅과 안전 수칙](#hooks) · [설정 및 도구](#settings) · [문제 해결](#troubleshooting) · [자주 묻는 질문](#faq) · [기여 및 지원](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 체크아웃한 저장소에서 ECU 관리형 설치를 진행할 때는 저장소를 계속 유지할 위치에 두세요. 마지막 명령을 실행하기 전에 미리 보기 결과를 확인하세요.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Grok Build 에디터 또는 Cursor에는 `cursor`를, Grok Build 터미널에는
 
 번역 수정은 `dev` 브랜치로 제출하세요. 명령과 식별자는 변경하지 말고 테스트에 사용한 클라이언트와 진행한 절차를 알려 주세요. 보고서를 공유하기 전에 개인 경로와 프로젝트 데이터를 가리세요. 보안 문제는 비공개로 신고하세요.
 
-[기여하기](../../CONTRIBUTING.md#your-first-pull-request) · [취약점 신고](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[기여하기](../../CONTRIBUTING.md#your-first-pull-request) · [취약점 신고](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 MIT 라이선스로 배포하는 독립 프로젝트이며 Epic Games 또는 Anthropic과 제휴 관계가 없습니다. [MIT](../../LICENSE)

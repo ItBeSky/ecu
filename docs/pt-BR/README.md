@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 O patrocínio financia testes de compatibilidade em projetos reais da Unreal Engine. Para compartilhar um projeto de exemplo ou ajudar nos testes, diga no Discord qual plataforma, versão da engine e cliente você usa.
 
-[Apoie o ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Apoie o ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Clientes compatíveis](#clients) · [Instalação e atualizações](#installation) · [Editor e Unreal MCP](#mcp) · [Seu primeiro plugin](#first-plugin) · [Fluxos de trabalho](#workflows) · [Compilar um projeto ou plugin](#build) · [Agentes e convenções da Unreal Engine](#agents) · [Hooks e segurança](#hooks) · [Configurações e ferramentas](#settings) · [Solução de problemas](#troubleshooting) · [Perguntas frequentes](#faq) · [Contribuições e suporte](#contribute)
 
@@ -86,7 +86,7 @@ Remova `--dry-run` apenas depois de conferir a prévia. Omita `--project .` para
 Para uma instalação gerenciada a partir do código-fonte, mantenha a cópia local do repositório em uma pasta permanente. Confira a prévia antes de executar o último comando.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Mantenha `Saved/ECU/BuildResult.json` até que a próxima sessão verifique os a
 
 Envie correções de tradução para a branch `dev`. Mantenha os comandos e identificadores intactos. Informe o cliente usado e as etapas testadas. Remova caminhos privados e dados do projeto antes de compartilhar relatórios. Comunique problemas de segurança em particular.
 
-[Como contribuir](../../CONTRIBUTING.md#your-first-pull-request) · [Relatar uma vulnerabilidade](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[Como contribuir](../../CONTRIBUTING.md#your-first-pull-request) · [Relatar uma vulnerabilidade](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 Projeto independente sob a licença MIT, sem vínculo com a Epic Games ou a Anthropic. [MIT](../../LICENSE)

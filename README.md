@@ -36,10 +36,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.14.0-informational" alt="Version 0.14.0" />
+  <img src="https://img.shields.io/badge/version-0.14.1-informational" alt="Version 0.14.1" />
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-313131" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus&logoColor=white" alt="C++ gameplay" />
-  <a href="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml"><img src="https://github.com/mrbusysky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml"><img src="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
 </p>
 
@@ -53,16 +53,16 @@ With Node.js 22 or later and npm, run the installer and choose your clients.
 npx @mrbusysky/ecu@latest setup
 ```
 
-[Installation options](#install) · [npm package](https://www.npmjs.com/package/@mrbusysky/ecu) · [GitHub releases](https://github.com/mrbusysky/ecu/releases/latest) · [Try a command](#start-here) · [See what changed](https://github.com/mrbusysky/ecu/blob/main/CHANGELOG.md)
+[Installation options](#install) · [npm package](https://www.npmjs.com/package/@mrbusysky/ecu) · [GitHub releases](https://github.com/ItBeSky/ecu/releases/latest) · [Try a command](#start-here) · [See what changed](https://github.com/ItBeSky/ecu/blob/main/CHANGELOG.md)
 
 **Adding another client?** [Find your target ID](#supported-clients) and use `install --target` to keep your current selection.
 
 ## Partners and sponsors
 
-Sponsorship helps us test ECU on real Unreal projects and keep it compatible with new engine versions. [See what your support funds](https://github.com/mrbusysky/ecu/blob/main/SPONSORING.md).
+Sponsorship helps us test ECU on real Unreal projects and keep it compatible with new engine versions. [See what your support funds](https://github.com/ItBeSky/ecu/blob/main/SPONSORING.md).
 
 <p align="center">
-  <a href="https://buymeacoffee.com/mrsky"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee" /></a>
+  <a href="https://buymeacoffee.com/itbesky"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
 
 Want to partner on compatibility testing or contribute a sample project? [Join the ECU Discord](https://discord.gg/p5sjzMGJkx) and tell us which Unreal version, platform and coding client you use.
@@ -88,7 +88,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 
 - **Choose the scope.** Omit `--project .` for a user-wide install. Use `install` to add clients and `setup` to replace a selection.
 - **Choose the clients.** `--target all` selects the three managed plugins. `--target portable` selects all 19 portable targets, including Zed's shared skills folder. Use individual IDs to avoid duplicate discovery.
-- **Enable integrations separately.** In a trusted project, preview `--native` with explicit supported IDs and `--project .`. The [native client matrix](https://github.com/mrbusysky/ecu/blob/main/docs/installation.md#native-client-matrix) lists each adapter and any extra activation steps. Connect Unreal MCP separately where supported.
+- **Enable integrations separately.** In a trusted project, preview `--native` with explicit supported IDs and `--project .`. The [native client matrix](https://github.com/ItBeSky/ecu/blob/main/docs/installation.md#native-client-matrix) lists each adapter and any extra activation steps. Connect Unreal MCP separately where supported.
 
 ### DeepSeek Harness
 
@@ -178,7 +178,7 @@ Use one method per client. The managed installer and manual checkout use differe
 | Verify a release and install from a local file | [Download and verify the GitHub archive](docs/installation.md#install-from-a-github-release), then use `npx` or `pnpm dlx` with the local file. |
 | Keep an ECU checkout and let the installer manage copies | [Managed installation](#managed-installation) |
 | Register a checkout directly or convert it for Antigravity | [Manual checkout](#manual-checkout) |
-| Change ECU itself | [Contributor setup](https://github.com/mrbusysky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request) |
+| Change ECU itself | [Contributor setup](https://github.com/ItBeSky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request) |
 
 ### Requirements
 
@@ -196,7 +196,7 @@ Use one method per client. The managed installer and manual checkout use differe
 From a folder where you want to keep the checkout, run the following once. If you already have ECU, start at the repository root and skip the first two lines.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -212,29 +212,29 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.14.0.tgz` and `SHA256SUMS` from [v0.14.0](https://github.com/ItBeSky/ecu/releases/tag/v0.14.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.14.1.tgz` and `SHA256SUMS` from [v0.14.1](https://github.com/ItBeSky/ecu/releases/tag/v0.14.1). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
 ```powershell
-Get-FileHash .\ecu-0.14.0.tgz -Algorithm SHA256
+Get-FileHash .\ecu-0.14.1.tgz -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 Choose one preview. Replace `all` with your client IDs. **Setup replaces your current selection.** To add clients, use `install` instead.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.14.0.tgz -- ecu setup --target all --offline --dry-run
+npx --yes --offline --ignore-scripts --package=./ecu-0.14.1.tgz -- ecu setup --target all --offline --dry-run
 ```
 
 ```sh
-pnpm dlx ./ecu-0.14.0.tgz setup --target all --offline --dry-run
+pnpm dlx ./ecu-0.14.1.tgz setup --target all --offline --dry-run
 ```
 
 Review the changes, repeat without `--dry-run`, then follow the printed client registration steps. Check that `problems` is empty.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.14.0.tgz -- ecu status --offline
+npx --yes --offline --ignore-scripts --package=./ecu-0.14.1.tgz -- ecu status --offline
 ```
 
 </details>
@@ -244,7 +244,7 @@ npx --yes --offline --ignore-scripts --package=./ecu-0.14.0.tgz -- ecu status --
 Use a permanent checkout. The following examples assume Windows and `C:\ecu`. On macOS and Linux, substitute the absolute path to your checkout. The manual marketplace is `ecu-local`.
 
 ```powershell
-git clone https://github.com/mrbusysky/ecu.git C:\ecu
+git clone https://github.com/ItBeSky/ecu.git C:\ecu
 ```
 
 ### Claude Code
@@ -287,7 +287,7 @@ Back up local edits because the installer replaces an existing ECU plugin folder
 
 ### Portable skills
 
-Find your [client folder](https://github.com/mrbusysky/ecu/blob/main/docs/client-folders.md) and [target ID](docs/installation.md#portable-skills). Each checkout skill helps you preview setup. The installer builds the full library.
+Find your [client folder](https://github.com/ItBeSky/ecu/blob/main/docs/client-folders.md) and [target ID](docs/installation.md#portable-skills). Each checkout skill helps you preview setup. The installer builds the full library.
 
 ```sh
 node cli/ecu.mjs install --target kimi,cursor,grok,opencode --offline --dry-run
@@ -795,10 +795,10 @@ ECU compares exact listing IDs, prices by license, advertised platform support a
 ## Contributing and support
 
 - [Join the ECU Discord](https://discord.gg/p5sjzMGJkx) for setup help, project showcases and release alerts. Read `#rules`, then click ✅ in `#claim-roles` to unlock the member channels.
-- **Bugs and ideas:** [open an issue](https://github.com/mrbusysky/ecu/issues/new/choose). For bugs, redact private paths and project details from the `doctor` output before sharing it.
-- **Security problems:** report them privately; see [SECURITY.md](https://github.com/mrbusysky/ecu/blob/main/SECURITY.md).
-- **Contributing:** [Open your first pull request](https://github.com/mrbusysky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request) against `dev`. The guide covers forks, branch names, checks for each type of change and PR titles.
-- **What changed:** see [CHANGELOG.md](https://github.com/mrbusysky/ecu/blob/main/CHANGELOG.md).
+- **Bugs and ideas:** [open an issue](https://github.com/ItBeSky/ecu/issues/new/choose). For bugs, redact private paths and project details from the `doctor` output before sharing it.
+- **Security problems:** report them privately; see [SECURITY.md](https://github.com/ItBeSky/ecu/blob/main/SECURITY.md).
+- **Contributing:** [Open your first pull request](https://github.com/ItBeSky/ecu/blob/dev/CONTRIBUTING.md#your-first-pull-request) against `dev`. The guide covers forks, branch names, checks for each type of change and PR titles.
+- **What changed:** see [CHANGELOG.md](https://github.com/ItBeSky/ecu/blob/main/CHANGELOG.md).
 - **Translations** — [Review a localized README](CONTRIBUTING.md#readme-translations) or add a language. The English README is the reference. Mention the language, client and steps you tested in your PR against `dev`.
 
 MIT © 2026 mrbusysky. See [LICENSE](LICENSE). Not affiliated with Epic Games or Anthropic.

@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 تموّل الرعاية اختبارات التوافق على مشاريع Unreal فعلية. إذا أردت مشاركة مشروع نموذجي أو المساعدة في الاختبار، فأخبرنا عبر Discord بالمنصة وإصدار المحرك والعميل الذي تستخدمه.
 
-[دعم ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[دعم ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [العملاء المدعومون](#clients) · [التثبيت والتحديث](#installation) · [المحرر وUnreal MCP](#mcp) · [إضافتك الأولى](#first-plugin) · [مسارات العمل](#workflows) · [بناء مشروع أو إضافة](#build) · [الوكلاء وقواعد Unreal](#agents) · [الخطافات وإجراءات الأمان](#hooks) · [الإعدادات والأدوات](#settings) · [استكشاف الأخطاء وإصلاحها](#troubleshooting) · [الأسئلة الشائعة](#faq) · [المساهمة والدعم](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 إذا اخترت إدارة التثبيت من نسخة محلية للمستودع، فاحتفظ بها في مسار ثابت. راجع المعاينة قبل تنفيذ الأمر الأخير.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot"
 
 أرسل تصحيحات الترجمة إلى فرع `dev`. أبقِ الأوامر والمعرّفات كما هي واذكر العميل والخطوات التي اختبرتها. احذف المسارات الخاصة وبيانات المشروع من التقارير وأبلغ عن المشكلات الأمنية بشكل خاص.
 
-[المساهمة](../../CONTRIBUTING.md#your-first-pull-request) · [الإبلاغ عن ثغرة](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[المساهمة](../../CONTRIBUTING.md#your-first-pull-request) · [الإبلاغ عن ثغرة](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 مشروع مستقل بترخيص MIT لا يتبع Epic Games أو Anthropic. [MIT](../../LICENSE)

@@ -9,6 +9,12 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-31
+
+### Fixed
+
+- Updated release checks, plugin metadata and GitHub links for the move to [ItBeSky/ecu](https://github.com/ItBeSky/ecu). The npm package remains `@mrbusysky/ecu`.
+
 ## [0.14.0] - 2026-12-30
 
 ### Changed
@@ -72,7 +78,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ### Changed
 
-- Documented the [live UE 5.9 asset rename and recovery check](https://github.com/mrbusysky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/COMPATIBILITY.md#disposable-asset-rename-and-recovery), including conflict refusal, saved references and a repeat preview with no pending work.
+- Documented the [live UE 5.9 asset rename and recovery check](https://github.com/ItBeSky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/COMPATIBILITY.md#disposable-asset-rename-and-recovery), including conflict refusal, saved references and a repeat preview with no pending work.
 - Use `details-panel-customization-and-review` to customize or review the Details panel. The previous names `details-panel-customization` and `add-details-customization` still forward the same arguments on explicit request. The optional project instruction requires manual opt-in.
 - The `test` description now covers inventory restoration across a restart using supplied playthrough records alone. Successful startup and a restored checkpoint can still leave missing items.
 
@@ -85,7 +91,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 Existing Details panel commands still work. You can switch to the new name when you next edit your project instructions. The live rename check covered disposable projects on Windows x64 with UE 5.9.0. Keep preview and apply approvals separate.
 
-For a managed installation with a previous snapshot, preview [rollback](https://github.com/mrbusysky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/docs/installation.md#roll-back-or-uninstall) with `rollback --offline --dry-run`. Review the proposed changes before running `rollback --offline`. Run the printed client commands separately to refresh registrations.
+For a managed installation with a previous snapshot, preview [rollback](https://github.com/ItBeSky/ecu/blob/e75599feac6efba0f11327357e4d3ebc449bf84a/docs/installation.md#roll-back-or-uninstall) with `rollback --offline --dry-run`. Review the proposed changes before running `rollback --offline`. Run the printed client commands separately to refresh registrations.
 
 ## [0.9.0] - 2026-12-26
 
@@ -517,31 +523,32 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/mrbusysky/ecu/compare/v0.14.0...HEAD
-[0.14.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.14.0
-[0.13.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.13.0
-[0.12.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.12.0
-[0.11.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.11.0
-[0.10.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.1
-[0.10.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.10.0
-[0.9.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.9.0
-[0.8.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.1
-[0.8.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.8.0
-[0.7.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.7.0
-[0.6.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.6.0
-[0.5.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.5.0
-[0.4.4]: https://github.com/mrbusysky/ecu/releases/tag/v0.4.4
-[0.4.3]: https://github.com/mrbusysky/ecu/releases/tag/v0.4.3
-[0.4.2]: https://github.com/mrbusysky/ecu/releases/tag/v0.4.2
-[0.4.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.4.1
-[0.4.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.4.0
-[0.3.3]: https://github.com/mrbusysky/ecu/releases/tag/v0.3.3
-[0.3.2]: https://github.com/mrbusysky/ecu/releases/tag/v0.3.2
-[0.3.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.3.1
-[0.3.0]: https://github.com/mrbusysky/ecu/releases/tag/v0.3.0
-[0.2.2]: https://github.com/mrbusysky/ecu/releases/tag/v0.2.2
-[0.2.1]: https://github.com/mrbusysky/ecu/releases/tag/v0.2.1
+[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.1
+[0.14.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.0
+[0.13.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.13.0
+[0.12.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.12.0
+[0.11.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.11.0
+[0.10.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.10.1
+[0.10.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.10.0
+[0.9.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.9.0
+[0.8.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.8.1
+[0.8.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.8.0
+[0.7.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.7.0
+[0.6.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.6.0
+[0.5.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.5.0
+[0.4.4]: https://github.com/ItBeSky/ecu/releases/tag/v0.4.4
+[0.4.3]: https://github.com/ItBeSky/ecu/releases/tag/v0.4.3
+[0.4.2]: https://github.com/ItBeSky/ecu/releases/tag/v0.4.2
+[0.4.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.4.1
+[0.4.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.4.0
+[0.3.3]: https://github.com/ItBeSky/ecu/releases/tag/v0.3.3
+[0.3.2]: https://github.com/ItBeSky/ecu/releases/tag/v0.3.2
+[0.3.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.3.1
+[0.3.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.3.0
+[0.2.2]: https://github.com/ItBeSky/ecu/releases/tag/v0.2.2
+[0.2.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.2.1
 [0.2.0-beta.3]: docs/releases/0.2.0-beta.3.md
 [0.2.0-beta.2]: docs/releases/0.2.0-beta.2.md
 [0.2.0-beta.1]: docs/releases/0.2.0-beta.1.md
-[0.1.3]: https://github.com/mrbusysky/ecu/tree/81d2cb3
+[0.1.3]: https://github.com/ItBeSky/ecu/tree/81d2cb3
