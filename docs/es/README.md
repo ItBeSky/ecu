@@ -299,9 +299,13 @@ El juego se empaqueta por separado. Sustituye el mapa del ejemplo por el mapa de
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### Control de versiones en modo de solo lectura
+### Control de versiones
 
-Confirma qué sistema gestiona cada ruta. El [informe de estado](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) muestra los cambios sin guardar, los bloqueos y los conflictos según los datos proporcionados. Si el proveedor está sin conexión, se desconoce el estado de los bloqueos. ECU no modifica los archivos.
+ECU funciona en modo de solo lectura de forma predeterminada. Confirma qué sistema gestiona cada ruta. El [informe de estado](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) muestra los cambios sin guardar, los bloqueos y los conflictos según los datos proporcionados. Si el proveedor está sin conexión, se desconoce el estado de los bloqueos.
+
+El juego puede usar Lore y un plugin reutilizable puede mantener su propio repositorio Git. ECU puede identificar a qué repositorio pertenece cada recurso, advertir si se van a enviar archivos juntos por error y [planificar la restauración de un commit concreto de Git](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) sin sobrescribir el trabajo local.
+
+En UE 5.9 para Win64, [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) permite hacer checkout, bloquear o añadir un solo archivo en un espacio de trabajo local de SVN o Lore. Debes aprobar la vista previa y ECU vuelve a comprobar el archivo antes de actuar. SVN verifica el bloqueo de la copia de trabajo. El nombre mostrado es un alias proporcionado por el usuario. Con Lore, ECU se detiene si la ruta está dentro de un Link o Layer o si no está claro a qué repositorio pertenece.
 
 <a name="agents"></a>
 

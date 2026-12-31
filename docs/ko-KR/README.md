@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### 읽기 전용 버전 관리 상태 확인
+### 버전 관리
 
-각 경로를 관리하는 시스템을 확인하세요. [상태 보고서](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)는 제공된 정보를 바탕으로 저장하지 않은 변경 사항, 잠금 및 충돌을 보여 줍니다. 공급자가 오프라인이면 잠금 상태는 알 수 없음으로 표시됩니다. ECU는 파일을 변경하지 않습니다.
+ECU는 기본적으로 읽기 전용으로 작동합니다. 각 경로를 관리하는 시스템을 확인하세요. [상태 보고서](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)는 제공된 정보를 바탕으로 저장하지 않은 변경 사항, 잠금 및 충돌을 보여 줍니다. 공급자가 오프라인이면 잠금 상태는 알 수 없음으로 표시됩니다.
+
+게임은 Lore로 관리하고 재사용할 플러그인은 별도의 Git 저장소에 둘 수 있습니다. ECU는 각 애셋을 관리하는 저장소를 확인하고 실수로 함께 제출할 수 있는 파일을 알려 줍니다. 로컬 작업을 덮어쓰지 않고 [특정 Git 커밋으로 복원할 계획을 세울 수도 있습니다](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration).
+
+UE 5.9 Win64에서 [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation)를 사용하면 로컬 SVN 또는 Lore 작업 공간에서 파일을 하나씩 체크아웃하거나 잠그거나 추가할 수 있습니다. 미리 보기를 승인하면 ECU가 실행 전에 파일을 다시 확인합니다. SVN은 작업 사본의 잠금을 검증합니다. 표시된 이름은 입력된 별칭입니다. Lore에서는 경로가 Link 또는 Layer에 속하거나 담당 저장소가 불분명하면 작업을 중단합니다.
 
 <a name="agents"></a>
 

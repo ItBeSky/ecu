@@ -299,9 +299,13 @@ Trò chơi được đóng gói riêng. Thay bản đồ mẫu bằng bản đ�
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### Kiểm tra trạng thái quản lý phiên bản ở chế độ chỉ đọc
+### Quản lý phiên bản
 
-Xác nhận hệ thống quản lý từng đường dẫn. [Báo cáo trạng thái](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) cho biết các thay đổi chưa lưu, tình trạng khóa và xung đột dựa trên dữ liệu được cung cấp. Khi nhà cung cấp ngoại tuyến, trạng thái khóa chưa xác định. ECU không thay đổi tệp.
+Theo mặc định, ECU hoạt động ở chế độ chỉ đọc. Xác nhận hệ thống quản lý từng đường dẫn. [Báo cáo trạng thái](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) cho biết các thay đổi chưa lưu, tình trạng khóa và xung đột dựa trên dữ liệu được cung cấp. Khi nhà cung cấp ngoại tuyến, trạng thái khóa chưa xác định.
+
+Trò chơi có thể dùng Lore trong khi plugin dùng chung cho nhiều dự án vẫn nằm trong kho Git riêng. ECU có thể kiểm tra từng tài nguyên thuộc kho nào, cảnh báo khi các tệp có nguy cơ bị gửi chung do nhầm lẫn và [lập kế hoạch khôi phục từ một commit Git cụ thể](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) mà không ghi đè lên thay đổi cục bộ.
+
+Trên UE 5.9 Win64, [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) cho phép bạn lấy tệp để chỉnh sửa, khóa hoặc thêm từng tệp trong không gian làm việc SVN hoặc Lore cục bộ. Sau khi bạn duyệt bản xem trước, ECU kiểm tra lại tệp trước khi thực hiện. SVN xác minh khóa của bản sao làm việc. Tên hiển thị là bí danh được cung cấp cho ECU. Với Lore, ECU sẽ dừng nếu đường dẫn nằm trong Link hoặc Layer hay chưa rõ kho nào quản lý đường dẫn đó.
 
 <a name="agents"></a>
 

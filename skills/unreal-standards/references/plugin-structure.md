@@ -18,6 +18,16 @@ Plugins/MyTool/
 
 `scripts/scaffold-plugin.mjs` creates this with one module, and `scripts/add-module.mjs` adds more. Never create `Binaries/` or `Intermediate/` by hand, because the build makes them.
 
+## Reusable plugin ownership
+
+First establish the plugin's role in this project. A development host can also contain project-specific work. A game or demonstration that only consumes the plugin should use its public interfaces. If a reusable change is needed there, identify the development checkout before proposing edits to the plugin.
+
+- Keep reusable code, shaders, defaults and shared assets under the plugin's own `Source/`, `Shaders/`, `Config/` and `Content/`. Confirm `CanContainContent` before proposing a plugin package. Derive the standard mount from the descriptor filename.
+- Keep game rules, host module integrations, overrides and project-only assets in the host. A game material can use a plugin master material and still belong to `/Game/`.
+- Inspect the affected dependencies for host module imports, `/Script/<HostModule>`, `/Game/` and paths tied to one project. Flag these before moving anything into a reusable plugin. Prefer an interface or data supplied by the host. Leave unverified references explicit.
+
+For a Lore host, follow **Choose a plugin dependency for a Lore host** in `git-workflow.md` to distinguish independent Git checkouts, versioned Links and local Layers. For new packages, follow **Plan one asset destination** in the same guide. Never infer repository ownership from an asset reference or the editor's active provider.
+
 ## The .uplugin descriptor
 
 ```json

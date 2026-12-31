@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### ตรวจสอบสถานะการควบคุมเวอร์ชันแบบอ่านอย่างเดียว
+### การควบคุมเวอร์ชัน
 
-ยืนยันว่าแต่ละพาธอยู่ภายใต้ระบบใด [รายงานสถานะ](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) จะแสดงการแก้ไขที่ยังไม่ได้บันทึก การล็อก และข้อขัดแย้งตามข้อมูลที่ให้มา หากผู้ให้บริการออฟไลน์ ระบบจะแสดงว่าไม่ทราบสถานะการล็อก ECU จะไม่เปลี่ยนแปลงไฟล์
+โดยค่าเริ่มต้น ECU จะอ่านข้อมูลอย่างเดียว ยืนยันว่าแต่ละพาธอยู่ภายใต้ระบบใด [รายงานสถานะ](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) จะแสดงการแก้ไขที่ยังไม่ได้บันทึก การล็อก และข้อขัดแย้งตามข้อมูลที่ให้มา หากผู้ให้บริการออฟไลน์ ระบบจะแสดงว่าไม่ทราบสถานะการล็อก
+
+เกมสามารถใช้ Lore ส่วนปลั๊กอินที่ใช้ซ้ำได้สามารถเก็บไว้ในที่เก็บ Git แยกต่างหาก ECU ช่วยตรวจสอบว่าแอสเซ็ตแต่ละรายการอยู่ในที่เก็บใด เตือนเมื่อมีไฟล์ที่อาจถูกส่งไปด้วยกันโดยไม่ได้ตั้งใจ และ[วางแผนกู้คืนจากคอมมิต Git ที่ระบุ](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) โดยไม่เขียนทับงานในเครื่อง
+
+ใน UE 5.9 บน Win64 คุณสามารถใช้ [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) เพื่อเช็กเอาต์ ล็อก หรือเพิ่มไฟล์ทีละไฟล์ในพื้นที่ทำงาน SVN หรือ Lore ในเครื่อง เมื่อคุณอนุมัติตัวอย่างแล้ว ECU จะตรวจสอบไฟล์อีกครั้งก่อนดำเนินการ SVN จะตรวจสอบการล็อกของสำเนาที่ใช้งานอยู่ ชื่อที่แสดงเป็นชื่อเรียกแทนที่ระบุไว้ สำหรับ Lore นั้น ECU จะหยุดหากพาธอยู่ภายใต้ Link หรือ Layer หรือไม่ชัดเจนว่าที่เก็บใดดูแลพาธนั้น
 
 <a name="agents"></a>
 

@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### ফাইল না বদলে ভার্সন কন্ট্রোলের অবস্থা দেখা
+### ভার্সন কন্ট্রোল
 
-কোন পাথ কোন সিস্টেমের অধীনে আছে তা নিশ্চিত করুন। আপনার দেওয়া তথ্য থেকে [স্ট্যাটাস রিপোর্টে](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) অসংরক্ষিত পরিবর্তন, লক ও সংঘাত দেখানো হয়। সিস্টেম অফলাইনে থাকলে লকের অবস্থা অজানা থাকে। ECU কোনো ফাইল পরিবর্তন করে না।
+ডিফল্টভাবে ECU শুধু তথ্য পড়ে। কোন পাথ কোন সিস্টেমের অধীনে আছে তা নিশ্চিত করুন। আপনার দেওয়া তথ্য থেকে [স্ট্যাটাস রিপোর্টে](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) অসংরক্ষিত পরিবর্তন, লক ও সংঘাত দেখানো হয়। সিস্টেম অফলাইনে থাকলে লকের অবস্থা অজানা থাকে।
+
+গেমটি Lore ব্যবহার করতে পারে আর পুনর্ব্যবহারযোগ্য প্লাগইনটি নিজের Git রিপোজিটরিতে থাকতে পারে। ECU প্রতিটি অ্যাসেট কোন রিপোজিটরির অধীনে আছে তা যাচাই করতে পারে, ভুল করে একসঙ্গে জমা পড়তে পারে এমন ফাইলের বিষয়ে সতর্ক করতে পারে এবং স্থানীয় কাজ অক্ষুণ্ণ রেখে [নির্দিষ্ট Git কমিট থেকে পুনরুদ্ধারের পরিকল্পনা করতে পারে](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration)।
+
+UE 5.9 Win64-এ [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) দিয়ে স্থানীয় SVN বা Lore ওয়ার্কস্পেসে একবারে একটি ফাইল চেক আউট, লক বা যোগ করা যায়। আপনি প্রিভিউ অনুমোদন করলে ECU কাজ শুরুর আগে ফাইলটি আবার যাচাই করে। SVN ওয়ার্কিং কপির লক যাচাই করে। প্রদর্শিত নামটি একটি সরবরাহ করা ছদ্মনাম। Lore-এ পাথটি কোনো Link বা Layer-এর অধীনে থাকলে বা সংশ্লিষ্ট রিপোজিটরি নির্ধারণ করা না গেলে ECU থেমে যায়।
 
 <a name="agents"></a>
 

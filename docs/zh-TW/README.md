@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### 以唯讀方式查看版本控制狀態
+### 版本控制
 
-請確認每個路徑由哪個系統管理。[狀態報告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)會根據提供的資訊顯示未儲存的變更、檔案鎖定狀態和衝突。提供者離線時，鎖定狀態會顯示為未知。ECU 不會修改檔案。
+ECU 預設以唯讀模式執行。請確認每個路徑由哪個系統管理。[狀態報告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)會根據提供的資訊顯示未儲存的變更、檔案鎖定狀態和衝突。提供者離線時，鎖定狀態會顯示為未知。
+
+遊戲可以使用 Lore，而可重複使用的外掛程式可以保留獨立的 Git 存放庫。ECU 可以確認各項資產由哪個存放庫管理，提醒你哪些檔案可能會被誤放在同一次提交中，並在不覆寫本機工作的情況下[規劃如何還原至指定的 Git 提交](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration)。
+
+在 UE 5.9 Win64 環境中，你可以使用 [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) 在本機 SVN 或 Lore 工作區中簽出、鎖定或新增單一檔案。你核准預覽後，ECU 會在執行前再次檢查檔案。SVN 會驗證工作複本的鎖定，顯示的名稱是傳入的別名。使用 Lore 時，若路徑位於 Link 或 Layer 下，或無法確定所屬的存放庫，ECU 就會停止操作。
 
 <a name="agents"></a>
 
