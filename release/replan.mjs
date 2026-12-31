@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PACKAGE, REPO } from '../cli/version.mjs';
+import { PACKAGE, REPO, REPO_OWNER } from '../cli/version.mjs';
 import { github, mergedPull, requireCI, requireDevCI } from './gates.mjs';
 import { testedMerge } from '../quality/evidence.mjs';
 import { reader } from './history.mjs';
@@ -50,7 +50,7 @@ export async function verifyRequest({ main, env, git, api }) {
   const versionAt = (ref) => JSON.parse(git('show', ref + ':package.json')).version;
   if (versionAt(dev) !== versionAt(main))
     throw new Error('Resolve the pending version difference before preparing');
-  if ((await api('pulls?state=open&base=main&head=mrbusysky:dev')).length)
+  if ((await api(`pulls?state=open&base=main&head=${REPO_OWNER}:dev`)).length)
     throw new Error('Resolve the open dev to main promotion first');
   if (!sync) await requireCI(main, api);
   await requireDevCI(dev, api);

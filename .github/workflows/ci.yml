@@ -19,7 +19,7 @@ concurrency:
 jobs:
   sync:
     if: >-
-      github.repository == 'mrbusysky/ecu' &&
+      github.repository == 'ItBeSky/ecu' &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
         ((github.head_ref == 'main' && github.base_ref == 'dev') ||
@@ -169,11 +169,11 @@ jobs:
           package-manager-cache: false
       - name: Identify the merged dev PR
         id: source
-        if: github.repository == 'mrbusysky/ecu'
+        if: github.repository == 'ItBeSky/ecu'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node release/branches.mjs source
       - name: Recommend the next version from complete dev history
-        if: github.repository != 'mrbusysky/ecu' || steps.source.outputs.plan == 'true'
+        if: github.repository != 'ItBeSky/ecu' || steps.source.outputs.plan == 'true'
         id: plan
         run: node release/plan.mjs --ci

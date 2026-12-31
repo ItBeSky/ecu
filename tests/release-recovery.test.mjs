@@ -54,8 +54,8 @@ function fixture() {
     ['compare/' + main + '...' + dev]: { status: 'ahead' },
     ['commits/' + signed]: commit,
     ['git/commits/' + dev]: { sha: dev, tree, parents: [{ sha: source }, { sha: signed }] },
-    'pulls?state=closed&base=dev&head=mrbusysky:automation/ecu-release&per_page=100': [prepared],
-    'pulls?state=open&base=main&head=mrbusysky:dev': [promotion],
+    'pulls?state=closed&base=dev&head=ItBeSky:automation/ecu-release&per_page=100': [prepared],
+    'pulls?state=open&base=main&head=ItBeSky:dev': [promotion],
     'pulls/229': metadata,
     'pulls/230': promotion,
   };
@@ -313,6 +313,9 @@ test('Actions summary leaves required checks, protected branches and release app
   const prepare = workflow('replan');
   const ci = workflow('ci');
   const release = workflow('release');
+  for (const source of [ci, prepare, release]) assert.ok(source.includes(`github.repository == '${REPO}'`));
+  assert.ok(ci.includes(`github.repository != '${REPO}'`));
+  assert.ok(prepare.includes(`github.workflow_ref == '${REPO}/.github/workflows/replan.yml@refs/heads/main'`));
   assert.match(prepare, /^name: Prepare ECU release\s+run-name: Prepare ECU release/);
   assert.match(prepare, /github.ref_protected/);
   assert.match(prepare, /github.actor_id == github.repository_owner_id/);

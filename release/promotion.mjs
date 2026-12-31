@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { REPO, version } from '../cli/version.mjs';
+import { REPO, REPO_OWNER, version } from '../cli/version.mjs';
 import { safe } from '../cli/files.mjs';
 import { findOnPath } from '../scripts/lib/which.mjs';
 import { github } from './gates.mjs';
@@ -123,7 +123,7 @@ export async function ensureCurrent(api, dev, main) {
 }
 
 async function openPromotion(api, old) {
-  const pulls = await api('pulls?state=open&head=mrbusysky:' + branch);
+  const pulls = await api(`pulls?state=open&head=${REPO_OWNER}:${branch}`);
   const [pr] = pulls;
   if (
     pulls.length > 1 ||

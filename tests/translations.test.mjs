@@ -63,11 +63,11 @@ test('English overview and FAQ distinguish read-only inspection from approved Ac
 test('archive documentation resolves local links and the README pins repository links to the release tag', () => {
   const version = '1.2.3-rc.4';
   const text = releaseReadme(english, version);
-  const base = 'https://github.com/mrbusysky/ecu/blob/v' + version + '/';
+  const base = 'https://github.com/ItBeSky/ecu/blob/v' + version + '/';
   for (const file of [...pages.slice(1), 'CONTRIBUTING.md#readme-translations']) {
     assert.ok(text.includes(base + file), file);
   }
-  assert.ok(text.includes('https://raw.githubusercontent.com/mrbusysky/ecu/v' + version + '/docs/ecu-overview.svg'));
+  assert.ok(text.includes('https://raw.githubusercontent.com/ItBeSky/ecu/v' + version + '/docs/ecu-overview.svg'));
   assert.ok(text.includes('(docs/installation.md#unreal-project-skills)'));
   const files = payload(root, true);
   for (const page of ['README.md', 'COMPATIBILITY.md', 'docs/installation.md', 'docs/troubleshooting.md']) {

@@ -212,7 +212,7 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.14.0.tgz` and `SHA256SUMS` from [v0.14.0](https://github.com/mrbusysky/ecu/releases/tag/v0.14.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.14.0.tgz` and `SHA256SUMS` from [v0.14.0](https://github.com/ItBeSky/ecu/releases/tag/v0.14.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
