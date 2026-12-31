@@ -150,8 +150,9 @@ export function packageScope(input) {
   return links;
 }
 
-function projectRecords(project, evidence) {
+export function projectRecords(project, evidence, workspace) {
   const records = new Map();
+  if (workspace && !samePath(evidence?.workspace, workspace)) return records;
   if (samePath(evidence?.project, project) && Array.isArray(evidence.files)) {
     for (const row of evidence.files) {
       if (typeof row?.path !== 'string') continue;
@@ -162,14 +163,19 @@ function projectRecords(project, evidence) {
   return records;
 }
 
+export function matchesFile(file, row) {
+  return (
+    file.status === 'confirmed' && file.root && row?.provider === file.provider && samePath(row.root, file.root)
+  );
+}
+
 export function statusReport(selection, evidence, links) {
   const dir = path.dirname(selection.project);
   const records = projectRecords(selection.project, evidence);
   const reports = new Map();
   for (const file of selection.files) {
     const row = records.get(file.path);
-    const bound =
-      file.status === 'confirmed' && file.root && row?.provider === file.provider && samePath(row.root, file.root);
+    const bound = matchesFile(file, row);
     const report = providerState(file, bound ? row.state : null, dir);
     report.lock = lockState(file, bound ? row.lock : null, report.freshness);
     report.editor = editorState(file, file.status === 'unresolved' ? null : row?.editor);

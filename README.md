@@ -524,9 +524,13 @@ For a read-only review, give `/ecu:review` the expected rule and records from on
 - [Abilities and equipment](skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Use `/ecu:trace-ability` to check whether unequipping a weapon preserves an ability also granted by another source. Compare effect stacks, set bonuses, conflicting statuses, trigger chains and the cost and cooldown of a canceled ability.
 - [Progression, inventory and saves](skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). A player has 10 coins and pays 3 for a ferry ride. The balance should be 7 on arrival and still 7 after resuming. Check both the destination and the balance. Apply the same before-and-after comparison to quest rewards after migration, early pickups, crafting, transfers, multiple level gains and level caps.
 
-### Read-only version control
+### Version control
 
-Confirm which system manages each path. The [status report](skills/unreal-standards/references/git-workflow.md#read-only-file-status) uses supplied evidence to show unsaved edits, locks and conflicts. When the provider is offline, its lock status is unknown. ECU leaves files untouched.
+ECU starts in read-only mode. Confirm which system manages each path. The [status report](skills/unreal-standards/references/git-workflow.md#read-only-file-status) shows unsaved edits, locks and conflicts based on supplied evidence. When the provider is offline, lock status is unknown.
+
+A game can use Lore while a reusable plugin stays in its own Git repository. ECU can review which assets belong to each repository, flag files that could be submitted together by mistake and [plan restoration at an exact Git commit](skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) without replacing local work.
+
+On UE 5.9 Win64, [Apply](skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) can check out, lock or add one file in a local SVN or Lore workspace after you approve the preview. ECU rechecks the file before acting. SVN verifies the working copy’s lock. The displayed name is a supplied alias. Lore stops for paths under a Link or Layer and when ownership is unclear.
 
 ## Agents
 

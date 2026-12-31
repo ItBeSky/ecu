@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### مراجعة حالة الإصدارات للقراءة فقط
+### إدارة الإصدارات
 
-حدّد نظام إدارة الإصدارات المسؤول عن كل مسار. يعرض [تقرير الحالة](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) التعديلات غير المحفوظة والأقفال والتعارضات استنادًا إلى البيانات المقدّمة. عند انقطاع الاتصال بالنظام، تظل حالة الأقفال غير معروفة. لا يغيّر ECU أي ملفات.
+يعمل ECU في وضع القراءة فقط افتراضيًا. حدّد نظام إدارة الإصدارات المسؤول عن كل مسار. يعرض [تقرير الحالة](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) التعديلات غير المحفوظة والأقفال والتعارضات استنادًا إلى البيانات المقدّمة. عند انقطاع الاتصال بالنظام، تظل حالة الأقفال غير معروفة.
+
+يمكن إدارة اللعبة عبر Lore والاحتفاظ بإضافة قابلة لإعادة الاستخدام في مستودع Git مستقل. يستطيع ECU تحديد المستودع المسؤول عن كل أصل، والتنبيه إلى الملفات التي قد تُرسل معًا عن طريق الخطأ، و[التخطيط للاستعادة من إيداع محدد في Git](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) دون الكتابة فوق التعديلات المحلية.
+
+في UE 5.9 على Win64، يتيح لك [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) سحب ملف واحد للتحرير أو قفله أو إضافته في مساحة عمل محلية في SVN أو Lore. بعد موافقتك على المعاينة، يعيد ECU فحص الملف قبل التنفيذ. يتحقق SVN من قفل نسخة العمل، والاسم المعروض هو اسم مستعار مُقدَّم إلى ECU. عند استخدام Lore، يتوقف ECU إذا كان المسار ضمن Link أو Layer أو تعذّر تحديد المستودع المسؤول عنه.
 
 <a name="agents"></a>
 

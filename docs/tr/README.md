@@ -299,9 +299,13 @@ Oyun paketleme ayrı bir işlemdir. Örnekteki haritayı kendi başlangıç hari
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### Salt okunur sürüm kontrolü
+### Sürüm kontrolü
 
-Her yolu hangi sistemin yönettiğini doğrulayın. [Durum raporu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status), sağlanan bilgilere göre kaydedilmemiş değişiklikleri, kilitleri ve çakışmaları gösterir. Sağlayıcı çevrimdışıysa kilit durumu bilinmiyor olarak gösterilir. ECU dosyaları değiştirmez.
+ECU varsayılan olarak salt okunur modda çalışır. Her yolu hangi sistemin yönettiğini doğrulayın. [Durum raporu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status), sağlanan bilgilere göre kaydedilmemiş değişiklikleri, kilitleri ve çakışmaları gösterir. Sağlayıcı çevrimdışıysa kilit durumu bilinmiyor olarak gösterilir.
+
+Oyun Lore kullanırken yeniden kullanılabilir bir eklenti kendi Git deposunda kalabilir. ECU her varlığın hangi depoya ait olduğunu denetleyebilir, yanlışlıkla birlikte gönderilebilecek dosyaları işaretleyebilir ve yerel çalışmaların üzerine yazmadan [belirli bir Git commit’inden geri yükleme planı hazırlayabilir](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration).
+
+UE 5.9 Win64’te [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) ile yerel SVN veya Lore çalışma alanında tek bir dosyayı düzenlemeye alabilir, kilitleyebilir veya ekleyebilirsiniz. Önizlemeyi onayladığınızda ECU işlemden önce dosyayı yeniden denetler. SVN çalışma kopyasının kilidini doğrular. Görüntülenen ad, ECU’ya verilen bir takma addır. Lore kullanırken yol bir Link veya Layer altındaysa ya da hangi depoya ait olduğu belirsizse ECU durur.
 
 <a name="agents"></a>
 

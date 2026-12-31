@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### 以只读方式查看版本控制状态
+### 版本控制
 
-请确认每个路径由哪个系统管理。[状态报告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)根据提供的信息显示未保存的更改、文件锁和冲突。提供程序离线时，锁定状态为未知。ECU 不会修改文件。
+ECU 默认以只读模式运行。请确认每个路径由哪个系统管理。[状态报告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)根据提供的信息显示未保存的更改、文件锁和冲突。提供程序离线时，锁定状态为未知。
+
+游戏可以使用 Lore，而可复用插件可以保留独立的 Git 仓库。ECU 可以检查各项资产归哪个仓库管理，提醒你哪些文件可能会被误提交到一起，并在不覆盖本地工作的情况下[规划如何恢复到指定的 Git 提交](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration)。
+
+在 UE 5.9 Win64 环境中，你可以使用 [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) 在本地 SVN 或 Lore 工作区中签出、锁定或添加单个文件。你批准预览后，ECU 会在执行前再次检查文件。SVN 验证工作副本的锁，显示的名称是传入的别名。对于 Lore，如果路径位于 Link 或 Layer 下，或无法确定所属仓库，ECU 就会停止操作。
 
 <a name="agents"></a>
 

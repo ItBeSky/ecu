@@ -299,9 +299,13 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### バージョン管理の状態を読み取り専用で確認する
+### バージョン管理
 
-各パスを管理するシステムを確認してください。[ステータスレポート](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)には、提供された情報に基づいて未保存の変更、ロック、競合が表示されます。プロバイダーがオフラインの場合、ロック状態は不明です。ECU はファイルを変更しません。
+ECU は既定で読み取り専用です。各パスを管理するシステムを確認してください。[ステータスレポート](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)には、提供された情報に基づいて未保存の変更、ロック、競合が表示されます。プロバイダーがオフラインの場合、ロック状態は不明です。
+
+ゲームでは Lore を使い、複数のプロジェクトで再利用するプラグインは独立した Git リポジトリで管理できます。ECU は各アセットの管理先を確認し、誤って一緒に送信される可能性のあるファイルを示します。ローカルの作業を上書きせずに、[特定の Git コミットからの復元を計画](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration)することもできます。
+
+UE 5.9 の Win64 環境では、[Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) を使って SVN または Lore のローカルワークスペースでファイルを 1 件ずつチェックアウト、ロック、追加できます。プレビューを承認すると、ECU は実行前にファイルを再確認します。SVN では作業コピーのロックを検証します。表示名は入力された別名です。Lore では対象が Link または Layer の配下にある場合や、管理元が不明な場合に処理を中止します。
 
 <a name="agents"></a>
 

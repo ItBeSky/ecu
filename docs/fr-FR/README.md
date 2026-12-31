@@ -299,9 +299,13 @@ Le paquet du jeu se crée séparément. Remplacez la carte de l’exemple par vo
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### Gestion de versions en lecture seule
+### Gestion de versions
 
-Confirmez quel système gère chaque chemin. Le [rapport d’état](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) indique les modifications non enregistrées, les verrous et les conflits à partir des données fournies. Si le fournisseur est hors ligne, l’état des verrous reste inconnu. ECU ne modifie aucun fichier.
+Par défaut, ECU fonctionne en lecture seule. Confirmez quel système gère chaque chemin. Le [rapport d’état](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) indique les modifications non enregistrées, les verrous et les conflits à partir des données fournies. Si le fournisseur est hors ligne, l’état des verrous reste inconnu.
+
+Le jeu peut utiliser Lore et un plugin réutilisable garder son propre dépôt Git. ECU peut déterminer à quel dépôt appartient chaque ressource, signaler les fichiers qui risquent d’être envoyés ensemble par erreur et [préparer une restauration à partir d’un commit Git précis](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) sans écraser le travail local.
+
+Avec UE 5.9 sous Win64, [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) permet d’extraire, de verrouiller ou d’ajouter un seul fichier dans un espace de travail local SVN ou Lore. Une fois l’aperçu approuvé, ECU vérifie à nouveau le fichier avant d’agir. SVN vérifie le verrou de la copie de travail. Le nom affiché est un alias fourni à ECU. Avec Lore, ECU s’arrête si le chemin relève d’un Link ou d’un Layer ou si le dépôt responsable reste incertain.
 
 <a name="agents"></a>
 

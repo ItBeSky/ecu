@@ -6,7 +6,7 @@ description: Use Unreal MCP safely for any task inside the open Unreal Editor (U
 
 Skip MCP for source work and explanations.
 
-For UE 5.9 version control status, locks or conflicts, use `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before discovery. Prefer supplied evidence. Keep missing provider and package state unknown without automatic connections or retries.
+For UE 5.9 version control capabilities, status, locks or conflicts, use `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before discovery. Prefer supplied evidence. Keep missing provider and package state unknown without automatic connections or retries. Never switch to a native client to bypass a restricted or missing MCP tool.
 
 For a missing plugin skill or the wrong copy, follow **Plugin agent skills** in `${ECU_ROOT}/skills/unreal-standards/references/editor-extensions.md`. For offline review, use supplied evidence only and stop before discovery or changes. If the guide is unavailable, stop and explain the gap.
 

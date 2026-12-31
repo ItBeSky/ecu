@@ -299,9 +299,13 @@ Pakowanie gry to osobny krok. Zastąp przykładową mapę swoją mapą startową
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
-### Kontrola wersji w trybie tylko do odczytu
+### Kontrola wersji
 
-Potwierdź, który system zarządza każdą ścieżką. [Raport stanu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) pokazuje niezapisane zmiany, blokady i konflikty na podstawie dostarczonych danych. Gdy dostawca jest offline, stan blokad pozostaje nieznany. ECU nie zmienia plików.
+Domyślnie ECU działa w trybie tylko do odczytu. Potwierdź, który system zarządza każdą ścieżką. [Raport stanu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) pokazuje niezapisane zmiany, blokady i konflikty na podstawie dostarczonych danych. Gdy dostawca jest offline, stan blokad pozostaje nieznany.
+
+Gra może korzystać z Lore, a wtyczka używana w wielu projektach może mieć własne repozytorium Git. ECU może ustalić, do którego repozytorium należą zasoby, ostrzec przed omyłkowym wysłaniem plików razem i [zaplanować przywrócenie konkretnego commitu Git](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) bez nadpisywania lokalnych zmian.
+
+W UE 5.9 na Win64 [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) umożliwia pobranie do edycji, zablokowanie lub dodanie jednego pliku w lokalnym obszarze roboczym SVN lub Lore. Po zatwierdzeniu podglądu ECU ponownie sprawdza plik. SVN potwierdza blokadę kopii roboczej. Wyświetlana nazwa to podany alias. W Lore ECU zatrzymuje się, gdy ścieżka należy do Link lub Layer albo gdy nie można ustalić właściwego repozytorium.
 
 <a name="agents"></a>
 

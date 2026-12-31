@@ -164,7 +164,16 @@ test('3. Codex, Claude and Antigravity deliver the same recovery guidance and re
     t.after(() => removeDir(runtime));
     for (const name of [
       entry,
+      'scripts/lib/version-control-apply.mjs',
+      'scripts/lib/version-control-asset.mjs',
+      'scripts/lib/version-control-capabilities.mjs',
+      'scripts/lib/version-control-dependency.mjs',
+      'scripts/lib/version-control-lore.mjs',
+      'scripts/lib/version-control-pilot.mjs',
+      'scripts/lib/version-control-preview.mjs',
       'scripts/lib/version-control-status.mjs',
+      'scripts/lib/version-control-submission.mjs',
+      'scripts/lib/version-control-svn.mjs',
       'scripts/lib/uproject.mjs',
       'scripts/lib/mcp-config.mjs',
     ]) {
@@ -180,10 +189,25 @@ test('3. Codex, Claude and Antigravity deliver the same recovery guidance and re
     .readdirSync(path.join(root, 'docs'))
     .filter((name) => fs.existsSync(path.join(root, 'docs', name, 'README.md')));
   const guidePath = 'skills/unreal-standards/references/git-workflow.md';
-  assert.match(fs.readFileSync(path.join(root, guidePath), 'utf8'), /^## Read-only file status$/m);
+  const guide = fs.readFileSync(path.join(root, guidePath), 'utf8');
+  assert.match(guide, /^## Read-only file status$/m);
+  const sections = [...guide.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].toLowerCase().replaceAll(' ', '-'));
   for (const page of ['README.md', ...locales.map((name) => 'docs/' + name + '/README.md')]) {
-    const link = path.posix.relative(path.posix.dirname(page), guidePath) + '#read-only-file-status';
+    const link = path.posix.relative(path.posix.dirname(page), guidePath);
     const contents = fs.readFileSync(path.join(root, page), 'utf8');
-    assert.equal(contents.split('](' + link + ')').length, 2, page);
+    for (const section of [
+      'read-only-file-status',
+      'apply-one-local-svn-or-lore-operation',
+      'plan-plugin-dependency-restoration',
+    ]) {
+      assert.ok(sections.includes(section), section);
+      assert.equal(contents.split('](' + link + '#' + section + ')').length, 2, page + ': ' + section);
+    }
   }
+  const unreleased = fs
+    .readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
+    .split('## [Unreleased]')[1]
+    .split('\n## [')[0];
+  assert.match(unreleased, /SVN.*Lore/);
+  assert.match(unreleased, /reusable plugin/i);
 });
