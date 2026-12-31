@@ -1,5 +1,5 @@
 ---
-description: UE 5.9 rules for writing or reviewing Unreal C++, Slate, Build.cs and plugin descriptors. Covers module boundaries, lifecycle, testing and task-specific references.
+description: UE 5.9 rules for Unreal C++, Slate, Build.cs and plugin descriptors. Covers module boundaries, lifecycle, testing, provider selection and read-only version control status, ownership, locks and conflicts.
 ---
 
 # Unreal standards
@@ -47,7 +47,8 @@ Apply Epic’s C++20 conventions and the ECU rules below. For an explanation, an
     - match letter case exactly in includes and file names (Linux is case-sensitive);
     - Linux has no Live Coding, and macOS may not have it, so use full builds there;
     - keep platform code in platform folders. See `platforms.md`.
-19. **Assets and git**:
+19. **Assets and version control**:
+    - For provider selection or a read-only report on files, locks, conflicts and dirty packages, follow `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Keep detection local and opt-in.
     - tools that create assets follow Epic's naming pattern and prefixes (`asset-naming.md`);
     - commit only when the user asks, with conventional messages, and never commit generated folders or secrets (`git-workflow.md`).
 20. **Multiplayer and online services**:
@@ -88,7 +89,7 @@ Read relevant sections together. Reuse loaded rules. Use this index outside stan
 - `${ECU_ROOT}/skills/unreal-standards/references/python.md` — editor-only batches and recovery.
 - `${ECU_ROOT}/skills/unreal-standards/references/platforms.md` — toolchains and shell commands.
 - `${ECU_ROOT}/skills/unreal-standards/references/asset-naming.md` — asset prefixes and renames.
-- `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` — commits and exclusions.
+- `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` — version control selection, workspace markers, mixed providers, Git commits and exclusions.
 - `${ECU_ROOT}/skills/unreal-standards/references/editor-extensions.md` — entry points, UI, undo, commandlets and toolsets.
 - `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md` — compilation, packaging, automation and CQTest fixtures.
 - `${ECU_ROOT}/skills/unreal-standards/references/plugin-packaging.md` — isolated BuildPlugin checks and consumer verification.

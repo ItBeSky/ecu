@@ -14,7 +14,7 @@ Request: `$ARGUMENTS`
    - Types or logic the packaged game needs: `Runtime`.
 
    If the user's choice would put editor code in a `Runtime` module, or make a Runtime module depend on an Editor one, say so and propose a split.
-3. Resolve one authorized plugin descriptor, check source control and confirm no concurrent editor edits. For native starters verify successful creation and permission to modify the plugin. Stop on template errors, denied changes or `NoCode`. Preserve existing modules and metadata.
+3. Resolve one authorized plugin descriptor. Confirm its provider using `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before checking source control. Confirm no concurrent editor edits. For native starters verify successful creation and permission to modify the plugin. Stop on template errors, denied changes or `NoCode`. Preserve existing modules and metadata.
    - Preview `node "${ECU_ROOT}/scripts/add-module.mjs" --plugin "<file.uplugin>" --name "<ModuleName>" --type "<Type>" --phase "<Phase>" --author "<Author>" --dry-run`. Inspect the full descriptor, source paths, build rules and test. Check engine and project module names for collisions.
    - Replace `--dry-run` with `--if-hash "<originalHash>"` from that preview. Check the resulting diff. On a changed descriptor or interrupted write inspect retained paths and re-plan. Never replace the starter or clear the folder. Preview each additional module against the updated descriptor.
 4. Wire it up:

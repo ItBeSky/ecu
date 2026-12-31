@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### 以唯讀方式查看版本控制狀態
+
+請確認每個路徑由哪個系統管理。[狀態報告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)會根據提供的資訊顯示未儲存的變更、檔案鎖定狀態和衝突。提供者離線時，鎖定狀態會顯示為未知。ECU 不會修改檔案。
+
 <a name="agents"></a>
 
 ## 代理程式與 Unreal 開發規範

@@ -9,6 +9,10 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- Read-only UE 5.9 version control reports for user-confirmed paths, including mixed providers. ECU summarizes supplied file status, unsaved work, lock ownership and conflicts. Offline provider locks remain unknown after a failed read. The report never reconnects or changes files.
+
 ## [0.14.1] - 2026-12-31
 
 ### Fixed

@@ -299,6 +299,10 @@ Oyun paketleme ayrı bir işlemdir. Örnekteki haritayı kendi başlangıç hari
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Salt okunur sürüm kontrolü
+
+Her yolu hangi sistemin yönettiğini doğrulayın. [Durum raporu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status), sağlanan bilgilere göre kaydedilmemiş değişiklikleri, kilitleri ve çakışmaları gösterir. Sağlayıcı çevrimdışıysa kilit durumu bilinmiyor olarak gösterilir. ECU dosyaları değiştirmez.
+
 <a name="agents"></a>
 
 ## Ajanlar ve Unreal Engine kuralları

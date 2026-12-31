@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Контроль версій у режимі читання
+
+Підтвердьте, яка система керує кожним шляхом. У [звіті про стан](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) на основі наданих даних показано незбережені зміни, блокування та конфлікти. Якщо зв’язку із системою немає, стан блокувань залишається невідомим. ECU не змінює файли.
+
 <a name="agents"></a>
 
 ## Агенти й правила Unreal Engine

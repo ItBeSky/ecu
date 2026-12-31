@@ -13,7 +13,7 @@ When delegating a fix, name the files the resolver owns, excluded paths and the 
 1. **Paths and mode.** Reuse complete `ue-env` results for the same project, engine, configuration and host. When missing, changed or uncertain, run `node "${ECU_ROOT}/scripts/ue-env.mjs"`. If `engineDir` is null, stop and show `problem`. Note `inEditor`:
    - `true` means this session runs inside the Unreal Editor (the Unreal Assistant panel). **Never close, restart or exit the editor:** that ends this session.
    - Use the relevant build or packaging section of `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md` if needed.
-2. **Live Coding or full build?** Use `git diff --name-only` and what you changed this session.
+2. **Live Coding or full build?** Use what changed this session. If a diff is needed, follow `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` first. Use `git diff --name-only` only for confirmed Git paths.
    - **Live Coding** is enough when only the bodies of existing functions in `.cpp` files changed.
    - **A full build** is needed for anything else: headers, `UCLASS`/`UFUNCTION`/`UPROPERTY`/`USTRUCT` changes, new or deleted files, `Build.cs`, `.uplugin`, a new module or a new plugin.
 3. **Live Coding, through the MCP** (the editor must be open):

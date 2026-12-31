@@ -299,6 +299,10 @@ O empacotamento do jogo é uma etapa separada. Substitua o mapa do exemplo pelo 
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Controle de versão em modo somente leitura
+
+Confirme qual sistema gerencia cada caminho. O [relatório de status](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) mostra alterações não salvas, bloqueios e conflitos com base nos dados fornecidos. Quando o provedor está offline, o estado dos bloqueios fica desconhecido. O ECU não altera os arquivos.
+
 <a name="agents"></a>
 
 ## Agentes e convenções da Unreal Engine

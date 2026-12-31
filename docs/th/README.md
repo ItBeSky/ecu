@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### ตรวจสอบสถานะการควบคุมเวอร์ชันแบบอ่านอย่างเดียว
+
+ยืนยันว่าแต่ละพาธอยู่ภายใต้ระบบใด [รายงานสถานะ](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) จะแสดงการแก้ไขที่ยังไม่ได้บันทึก การล็อก และข้อขัดแย้งตามข้อมูลที่ให้มา หากผู้ให้บริการออฟไลน์ ระบบจะแสดงว่าไม่ทราบสถานะการล็อก ECU จะไม่เปลี่ยนแปลงไฟล์
+
 <a name="agents"></a>
 
 ## เอเจนต์และแนวทางพัฒนาใน Unreal

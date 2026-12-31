@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### 읽기 전용 버전 관리 상태 확인
+
+각 경로를 관리하는 시스템을 확인하세요. [상태 보고서](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)는 제공된 정보를 바탕으로 저장하지 않은 변경 사항, 잠금 및 충돌을 보여 줍니다. 공급자가 오프라인이면 잠금 상태는 알 수 없음으로 표시됩니다. ECU는 파일을 변경하지 않습니다.
+
 <a name="agents"></a>
 
 ## 에이전트와 Unreal 개발 규칙

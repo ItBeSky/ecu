@@ -299,6 +299,10 @@ Erstelle das Spielpaket separat. Ersetze die Beispielkarte durch die Startkarte 
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Versionsverwaltung im Lesemodus
+
+Bestätige für jeden Pfad, welches System ihn verwaltet. Der [Statusbericht](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) zeigt anhand der vorliegenden Angaben ungespeicherte Änderungen, Sperren und Konflikte. Ist der Anbieter offline, bleibt der Sperrstatus unbekannt. ECU ändert keine Dateien.
+
 <a name="agents"></a>
 
 ## Agenten und Unreal-Konventionen

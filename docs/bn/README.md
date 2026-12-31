@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### ফাইল না বদলে ভার্সন কন্ট্রোলের অবস্থা দেখা
+
+কোন পাথ কোন সিস্টেমের অধীনে আছে তা নিশ্চিত করুন। আপনার দেওয়া তথ্য থেকে [স্ট্যাটাস রিপোর্টে](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) অসংরক্ষিত পরিবর্তন, লক ও সংঘাত দেখানো হয়। সিস্টেম অফলাইনে থাকলে লকের অবস্থা অজানা থাকে। ECU কোনো ফাইল পরিবর্তন করে না।
+
 <a name="agents"></a>
 
 ## এজেন্ট ও Unreal Engine-এর নিয়মাবলি

@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### バージョン管理の状態を読み取り専用で確認する
+
+各パスを管理するシステムを確認してください。[ステータスレポート](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)には、提供された情報に基づいて未保存の変更、ロック、競合が表示されます。プロバイダーがオフラインの場合、ロック状態は不明です。ECU はファイルを変更しません。
+
 <a name="agents"></a>
 
 ## エージェントと Unreal の開発規約

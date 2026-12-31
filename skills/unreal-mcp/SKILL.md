@@ -6,6 +6,8 @@ description: Use Unreal MCP safely for any task inside the open Unreal Editor (U
 
 Skip MCP for source work and explanations.
 
+For UE 5.9 version control status, locks or conflicts, use `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before discovery. Prefer supplied evidence. Keep missing provider and package state unknown without automatic connections or retries.
+
 For a missing plugin skill or the wrong copy, follow **Plugin agent skills** in `${ECU_ROOT}/skills/unreal-standards/references/editor-extensions.md`. For offline review, use supplied evidence only and stop before discovery or changes. If the guide is unavailable, stop and explain the gap.
 
 For gameplay UI symptoms in UMG, Slate or CommonUI, use `${ECU_ROOT}/skills/unreal-standards/references/gameplay-ui.md` for read-only diagnosis. Reuse it if already loaded. If unavailable, use supplied evidence only and stop. Skip discovery for Widget Blueprint graph or designer questions and whenever existing records suffice. Otherwise consider only a permitted read for the first missing fact.

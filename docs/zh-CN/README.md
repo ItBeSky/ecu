@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### 以只读方式查看版本控制状态
+
+请确认每个路径由哪个系统管理。[状态报告](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status)根据提供的信息显示未保存的更改、文件锁和冲突。提供程序离线时，锁定状态为未知。ECU 不会修改文件。
+
 <a name="agents"></a>
 
 ## 智能体与 Unreal 开发规范

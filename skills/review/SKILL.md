@@ -34,7 +34,7 @@ For equipment grants, stacking, set bonuses, statuses, effect chains or cancella
 
 For save migration, interrupted transactions, quest order, crafting, item transfers or level rewards and caps, use **Progression, inventory and persistence (ECU)** in `${ECU_ROOT}/skills/unreal-standards/references/save-games.md`. For design or evidence review alone, use supplied records only and stop before scans, editor discovery, diffs or changes.
 
-For C++ review with an empty scope, review uncommitted changes plus commits not on the main branch.
+For C++ review with an empty scope, review uncommitted changes plus commits not on the main branch where applicable. Before requesting a provider diff, follow `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Limit Git commands to confirmed Git paths. For other providers use supplied changes or ask for the missing scope.
 
 1. Collect the change: `git diff` (and `git diff <base>...HEAD` if a base was given). Include staged changes and relevant untracked paths. Supply the changed paths and scope so the reviewer can read current files directly. Share missing content only when inaccessible.
 2. Give a separate, read-only `ecu:ue-cpp-reviewer` the following:

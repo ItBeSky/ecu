@@ -299,6 +299,10 @@ Pakowanie gry to osobny krok. Zastąp przykładową mapę swoją mapą startową
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Kontrola wersji w trybie tylko do odczytu
+
+Potwierdź, który system zarządza każdą ścieżką. [Raport stanu](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) pokazuje niezapisane zmiany, blokady i konflikty na podstawie dostarczonych danych. Gdy dostawca jest offline, stan blokad pozostaje nieznany. ECU nie zmienia plików.
+
 <a name="agents"></a>
 
 ## Agenci i konwencje Unreal Engine
