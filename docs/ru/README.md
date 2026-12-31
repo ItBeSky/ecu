@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Спонсорская поддержка помогает проверять совместимость ECU на реальных проектах Unreal Engine. Чтобы поделиться примером проекта или помочь с тестированием, укажите в Discord свою платформу, версию движка и клиент.
 
-[Поддержать ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[Поддержать ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Поддерживаемые клиенты](#clients) · [Установка и обновления](#installation) · [Редактор и Unreal MCP](#mcp) · [Первый плагин](#first-plugin) · [Рабочие процессы](#workflows) · [Сборка проекта или плагина](#build) · [Агенты и соглашения Unreal Engine](#agents) · [Хуки и безопасность](#hooks) · [Настройки и инструменты](#settings) · [Устранение неполадок](#troubleshooting) · [Частые вопросы](#faq) · [Участие в проекте и поддержка](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 Если вы используете установщик из локальной копии репозитория, храните её в постоянном каталоге. Перед выполнением последней команды проверьте план изменений.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot"
 
 Направляйте исправления перевода в ветку `dev`. Оставляйте команды и идентификаторы без изменений. Укажите клиент и проверенные шаги. Удалите из отчётов личные пути и данные проекта. Об уязвимостях сообщайте конфиденциально.
 
-[Как внести вклад](../../CONTRIBUTING.md#your-first-pull-request) · [Сообщить об уязвимости](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[Как внести вклад](../../CONTRIBUTING.md#your-first-pull-request) · [Сообщить об уязвимости](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 Независимый проект под лицензией MIT. Не связан с Epic Games или Anthropic. [MIT](../../LICENSE)

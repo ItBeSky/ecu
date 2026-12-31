@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 Sponsorluk desteğiyle gerçek Unreal Engine projelerinde uyumluluk testleri yapıyoruz. Örnek bir proje paylaşmak veya testlere yardımcı olmak için Discord üzerinden platformunuzu, motor sürümünüzü ve istemcinizi belirtin.
 
-[ECU’yu destekleyin](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU’yu destekleyin](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [Desteklenen istemciler](#clients) · [Kurulum ve güncellemeler](#installation) · [Editör ve Unreal MCP](#mcp) · [İlk eklentiniz](#first-plugin) · [İş akışları](#workflows) · [Proje veya eklenti derleme](#build) · [Ajanlar ve Unreal Engine kuralları](#agents) · [Kancalar ve güvenlik](#hooks) · [Ayarlar ve araçlar](#settings) · [Sorun giderme](#troubleshooting) · [Sık sorulan sorular](#faq) · [Katkı ve destek](#contribute)
 
@@ -86,7 +86,7 @@ Yalnızca planı inceledikten sonra `--dry-run` seçeneğini kaldırın. Kullan�
 Yükleyiciyi deponun yerel kopyasından çalıştırıyorsanız bu kopyayı kalıcı bir konumda tutun. Son komutu çalıştırmadan önce değişiklikleri inceleyin.
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Bir sonraki oturum girdileri ve çıktıları doğrulayana kadar `Saved/ECU/Buil
 
 Çeviri düzeltmelerini `dev` dalına gönderin. Komutları ve tanımlayıcıları değiştirmeyin. Kullandığınız istemciyi ve test ettiğiniz adımları belirtin. Raporlardan özel dosya yollarını ve proje verilerini çıkarın. Güvenlik açıklarını gizli olarak bildirin.
 
-[Katkıda bulunun](../../CONTRIBUTING.md#your-first-pull-request) · [Güvenlik açığı bildirin](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[Katkıda bulunun](../../CONTRIBUTING.md#your-first-pull-request) · [Güvenlik açığı bildirin](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 MIT lisanslı bağımsız bir projedir. Epic Games veya Anthropic ile bağlantısı yoktur. [MIT](../../LICENSE)

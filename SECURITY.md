@@ -6,13 +6,13 @@ ECU's hooks run on supported client events, including edits made through the cli
 
 | Version | Supported |
 | --- | --- |
-| 0.2.x | Current release series. See the [latest GitHub release](https://github.com/mrbusysky/ecu/releases/latest). |
+| 0.2.x | Current release series. See the [latest GitHub release](https://github.com/ItBeSky/ecu/releases/latest). |
 | 0.1.x | Supported. Include the exact version when reporting an issue. |
 | Older | ❌ Please update first |
 
 ## Reporting a problem
 
-**Don't open a public issue.** Report it privately through GitHub: [Report a vulnerability](https://github.com/mrbusysky/ecu/security/advisories/new).
+**Don't open a public issue.** Report it privately through GitHub: [Report a vulnerability](https://github.com/ItBeSky/ecu/security/advisories/new).
 
 Please include:
 

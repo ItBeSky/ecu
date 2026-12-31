@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 เงินสนับสนุนช่วยให้เราทดสอบความเข้ากันได้ของ ECU กับโปรเจกต์ Unreal ที่ใช้งานจริง หากต้องการแบ่งปันโปรเจกต์ตัวอย่างหรือช่วยทดสอบ โปรดแจ้งแพลตฟอร์ม เวอร์ชันเอนจิน และไคลเอนต์ที่คุณใช้ทาง Discord
 
-[สนับสนุน ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[สนับสนุน ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [ไคลเอนต์ที่รองรับ](#clients) · [การติดตั้งและอัปเดต](#installation) · [เอดิเตอร์และ Unreal MCP](#mcp) · [สร้างปลั๊กอินตัวแรก](#first-plugin) · [เวิร์กโฟลว์](#workflows) · [บิลด์โปรเจกต์หรือปลั๊กอิน](#build) · [เอเจนต์และแนวทางพัฒนาใน Unreal](#agents) · [ฮุกและความปลอดภัย](#hooks) · [การตั้งค่าและเครื่องมือ](#settings) · [การแก้ปัญหา](#troubleshooting) · [คำถามที่พบบ่อย](#faq) · [การร่วมพัฒนาและการขอความช่วยเหลือ](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 หากต้องการให้ ECU จัดการการติดตั้งจากสำเนาของที่เก็บโค้ด ให้เก็บสำเนานั้นไว้ในตำแหน่งถาวร ตรวจสอบตัวอย่างการเปลี่ยนแปลงก่อนรันคำสั่งสุดท้าย
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot"
 
 ส่งคำขอแก้ไขคำแปลไปยังบรานช์ `dev` โดยคงคำสั่งและรหัสต่าง ๆ ไว้ตามเดิม ระบุไคลเอนต์และขั้นตอนที่ทดสอบ ปกปิดพาธส่วนตัวและข้อมูลโปรเจกต์ก่อนแชร์รายงาน หากพบปัญหาด้านความปลอดภัย โปรดแจ้งเป็นการส่วนตัว
 
-[ร่วมพัฒนา](../../CONTRIBUTING.md#your-first-pull-request) · [รายงานช่องโหว่](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[ร่วมพัฒนา](../../CONTRIBUTING.md#your-first-pull-request) · [รายงานช่องโหว่](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 ECU เป็นโครงการอิสระภายใต้สัญญาอนุญาต MIT และไม่มีความเกี่ยวข้องกับ Epic Games หรือ Anthropic [MIT](../../LICENSE)

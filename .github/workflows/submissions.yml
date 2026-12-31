@@ -44,34 +44,7 @@ jobs:
         if: github.base_ref == 'main' && !contains(fromJSON('["github-actions[bot]", "mrbusysky-ecu-sync[bot]"]'), github.event.pull_request.user.login)
         working-directory: guard-trusted
         shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          SOURCE_ID: ${{ github.event.pull_request.head.repo.id }}
-        run: |
-          # One maintenance promotion from the last main before the GitHub rename.
-          # Keep the protected guard and its metadata validator on the same repository name.
-          if [[ "$BASE_SHA" == 5e2865d316a62ac5643a8c1c6a17aff15871e1c3 ]]; then
-            if [[ "$GITHUB_REPOSITORY" != ItBeSky/ecu || "$GITHUB_REPOSITORY_ID" != 1493339688 ||
-                  "$GITHUB_REPOSITORY_OWNER_ID" != 58412572 || "$SOURCE_ID" != "$GITHUB_REPOSITORY_ID" ||
-                  "$GITHUB_BASE_REF" != main || "$GITHUB_HEAD_REF" != dev ]]; then
-              echo "::error::Expected the original ECU repository and owner for the dev to main rename."
-              exit 1
-            fi
-            if [[ "$(git rev-parse HEAD)" != "$BASE_SHA" ||
-                  "$(git -C ../guard-source rev-parse HEAD)" != "$HEAD_SHA" ||
-                  "$(git -C ../guard-source rev-parse refs/remotes/origin/main)" != "$BASE_SHA" ||
-                  "$(git -C ../guard-source rev-parse refs/remotes/origin/dev)" != "$HEAD_SHA" ]] ||
-               ! git -C ../guard-source merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
-              echo "::error::Review the current main and dev revisions before retrying the rename."
-              exit 1
-            fi
-            identity=hooks/scripts/lib/update-version.mjs
-            test "$(git hash-object --no-filters "$identity")" = 3a1212d32c9b8e3c3a40564dea2acc698045bcc3
-            trap 'git restore --source=HEAD -- "$identity"' EXIT
-            sed -i "s|^export const REPO = 'mrbusysky/ecu';$|export const REPO = 'ItBeSky/ecu';|" "$identity"
-          fi
-          node release/branches.mjs guard ../guard-source
+        run: node release/branches.mjs guard ../guard-source
       # Verify both bot PRs from their protected base before checking out proposed changes.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: >-

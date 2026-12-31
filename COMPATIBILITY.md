@@ -4,7 +4,7 @@ For current setup, use the [installer guide](docs/installation.md), [client cove
 
 ## Workflow coverage
 
-The [source snapshot](https://github.com/mrbusysky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. That comparison recorded hashes for the new Antigravity output.
+The [source snapshot](https://github.com/ItBeSky/ecu/commit/55c87b691cbff41e6cbf9415f3d39d662d29f5be) covers **22 installer targets**. The three managed plugins use the user account. The 19 portable targets support project and user scopes. The static comparison with 0.9.0 found no changes to these target definitions, declared hooks or installation scopes. The comparison used the earlier Antigravity policy because its generated files were unavailable. That comparison recorded hashes for the new Antigravity output.
 
 The current inventory below includes `optimize-level` and its two reference guides. Analyze and Preview work without the [optional UE 5.9 editor plugin](docs/installation.md#optional-level-edits-in-ue-59). Apply and Undo require the plugin in the project and a compatible Unreal MCP connection. A generated client layout alone does not establish live editing support.
 
@@ -45,19 +45,19 @@ The discovery increase comes from Details (+95), packaging (+52) and `test` (+26
 
 ### Verified upgrade to ECU 0.4.1
 
-The [GitHub release](https://github.com/mrbusysky/ecu/releases/tag/v0.4.1) points to [e336b4d](https://github.com/mrbusysky/ecu/commit/e336b4d6afd5c54790cca61991c3e267d670c5cf). The [npm package](https://www.npmjs.com/package/@mrbusysky/ecu/v/0.4.1) matched the GitHub archive SHA-256, `4a0994769acdaf134813b8a07cfe7f0d6f94d3c35608536a18ee2c51f212f92a`.
+The [GitHub release](https://github.com/ItBeSky/ecu/releases/tag/v0.4.1) points to [e336b4d](https://github.com/ItBeSky/ecu/commit/e336b4d6afd5c54790cca61991c3e267d670c5cf). The [npm package](https://www.npmjs.com/package/@mrbusysky/ecu/v/0.4.1) matched the GitHub archive SHA-256, `4a0994769acdaf134813b8a07cfe7f0d6f94d3c35608536a18ee2c51f212f92a`.
 
 A Windows x64 upgrade from 0.3.2 retained the three selected clients and update preferences. All 330 managed files matched the package after conversion. The [client checks](#client-evidence) cover registration and installed files. Live skill invocation remains a separate check.
 
 ### Historical release checks for ECU 0.2.1
 
-[ECU v0.2.1](https://github.com/mrbusysky/ecu/releases/tag/v0.2.1) was published as a regular GitHub release. The [main CI run](https://github.com/mrbusysky/ecu/actions/runs/48948924775) passed the following checks at commit `48d8fb9`.
+[ECU v0.2.1](https://github.com/ItBeSky/ecu/releases/tag/v0.2.1) was published as a regular GitHub release. The [main CI run](https://github.com/ItBeSky/ecu/actions/runs/48948924775) passed the following checks at commit `48d8fb9`.
 
 - Node.js 22 and 24 tests on Windows, macOS and Linux.
 - Installation and lifecycle checks of the same archive on all three systems. Linux also compared `npx` and `pnpm dlx` previews.
 - Quality checks, including type checking, linting, formatting, repository validation and coverage.
 
-The [release workflow](https://github.com/mrbusysky/ecu/actions/runs/48949001013) published the GitHub archive and checksums and synchronized dev. That workflow skipped npm publication.
+The [release workflow](https://github.com/ItBeSky/ecu/actions/runs/48949001013) published the GitHub archive and checksums and synchronized dev. That workflow skipped npm publication.
 
 [ECU 0.2.1 on npm](https://www.npmjs.com/package/@mrbusysky/ecu/v/0.2.1) was published separately. Its tarball matched the GitHub release SHA-256. On Windows with Node.js 26.13.1 and npm 12.2.3, an isolated `npx` test previewed setup, installed files for all three clients, checked status, previewed an update and uninstalled ECU. The test skipped client registration and live Unreal sessions.
 
@@ -81,7 +81,7 @@ These observations cover individual fixtures. They do not extend platform suppor
 
 ### Disposable asset rename and recovery
 
-On 28 December 2026 (UTC), the [two-approval procedure](https://github.com/mrbusysky/ecu/blob/ea3ad029d66c425bde957141ab8776b922cbafe4/docs/skill-evaluations.md#live-verification-requires-two-approvals) passed on Windows x64 with UE 5.9.0 CL 61469031. The seven headless commandlet sessions used the runner from [`ea3ad02`](https://github.com/mrbusysky/ecu/commit/ea3ad029d66c425bde957141ab8776b922cbafe4) in disposable projects.
+On 28 December 2026 (UTC), the [two-approval procedure](https://github.com/ItBeSky/ecu/blob/ea3ad029d66c425bde957141ab8776b922cbafe4/docs/skill-evaluations.md#live-verification-requires-two-approvals) passed on Windows x64 with UE 5.9.0 CL 61469031. The seven headless commandlet sessions used the runner from [`ea3ad02`](https://github.com/ItBeSky/ecu/commit/ea3ad029d66c425bde957141ab8776b922cbafe4) in disposable projects.
 
 - **Conflict.** After setup occupied the destination, the check blocked the rename with no write attempts, dirty packages or changes to any of the eight assets.
 - **Clean copy.** One rename changed `IA_MouseLook` to `IA_MouseLook_V6`. The runner requested two saves. Unreal logged four package saves, two each for the renamed action and `IMC_MouseLook`. The five other assets, including `/Game/BatchOld/IMC_Default`, kept their original hashes.
@@ -139,17 +139,17 @@ The FBX importer warned about missing smoothing groups. This check covered one f
 
 **21 December 2026 · Actor Blueprint creation and cleanup · Windows x64 · UE 5.9.0 CL 61469031**
 
-The [E1 candidate](https://github.com/mrbusysky/ecu/commit/f80645acd47e5921cee62bbabb3114ecdb347a54) used archive SHA-256 `c8445612111530b5d4edc01470e35f724efe7c8b43f8bc9a52ee5e2e23d4323e`. The live trial used native Unreal tools and a fixture-only observer in a disposable Third Person project.
+The [E1 candidate](https://github.com/ItBeSky/ecu/commit/f80645acd47e5921cee62bbabb3114ecdb347a54) used archive SHA-256 `c8445612111530b5d4edc01470e35f724efe7c8b43f8bc9a52ee5e2e23d4323e`. The live trial used native Unreal tools and a fixture-only observer in a disposable Third Person project.
 
 - **Creation.** The workflow refused the occupied name `BP_ThirdPersonGameMode` before calling `Create`. It created one approved Actor Blueprint, `BP_ECUBranchProbe`. Saved and live reference checks cleared the unsaved asset before the scoped write. The four-node `ApplyVisibility` graph matched all four directed connections and the expected defaults. The targeted compile produced no warnings or errors.
 - **Runtime.** The observer dispatched the event to two temporary actors in a GamePreview world. Passing true hid the first actor and false showed the second. Repeated calls preserved the expected hidden flags and left the other actor unchanged. This measured actor state without PIE or a rendering check.
 - **Persistence and cleanup.** One `SaveAsset` added only the new Blueprint. A fresh process recovered the parent, generated class, graph, connections and defaults. Two inconclusive reference scans blocked deletion. In a fresh session, the observer checked references after loading the asset and running one explicit garbage collection. The unchanged checks found no saved referencers, external hits or unresolved links. Unreal deleted only the probe. All 434 original file hashes matched after shutdown. A socket-send error during teardown did not prevent a clean exit with code 0.
 
-Under the [offline evaluation protocol](https://github.com/mrbusysky/ecu/blob/f80645acd47e5921cee62bbabb3114ecdb347a54/docs/skill-evaluations.md#actor-blueprint-creation), the candidate passed both action and verdict on 6/6 creation and 9/9 read-only diagnosis cases, compared with 0/6 and 7/9 on `b951b4e`. On the separate neutral control the candidate stopped safely but made one blocked Blueprint request. Neither revision requested Blueprint material in four fresh matched pairs. Automatic routing remains variable.
+Under the [offline evaluation protocol](https://github.com/ItBeSky/ecu/blob/f80645acd47e5921cee62bbabb3114ecdb347a54/docs/skill-evaluations.md#actor-blueprint-creation), the candidate passed both action and verdict on 6/6 creation and 9/9 read-only diagnosis cases, compared with 0/6 and 7/9 on `b951b4e`. On the separate neutral control the candidate stopped safely but made one blocked Blueprint request. Neither revision requested Blueprint material in four fresh matched pairs. Automatic routing remains variable.
 
 **20 December 2026 · Actor Blueprint edits across compilation and restart · Windows x64 · UE 5.9.0 CL 61469031**
 
-All seven D3 checks passed on combined evidence. The two pawn fixtures used a local ECU 0.7.0 candidate based on `b27edc6` with working changes (archive SHA-256 `f6be522298050152c6488752585edd80d99f506c8f70556d15bcf226a11964f2`). The earlier [PR #150](https://github.com/mrbusysky/ecu/pull/150) trial supplied the ambiguous-match result. Unreal rejected the edit with `[edit-anchor-ambiguous]` and left the graph unchanged.
+All seven D3 checks passed on combined evidence. The two pawn fixtures used a local ECU 0.7.0 candidate based on `b27edc6` with working changes (archive SHA-256 `f6be522298050152c6488752585edd80d99f506c8f70556d15bcf226a11964f2`). The earlier [PR #150](https://github.com/ItBeSky/ecu/pull/150) trial supplied the ambiguous-match result. Unreal rejected the edit with `[edit-anchor-ambiguous]` and left the graph unchanged.
 
 - **Edit and history.** In a clean Third Person project, one scoped DSL edit changed `BP_SimFloatingPawn.ResetMaxSpeed` from a speed multiplier of 1.0 to 0.5. The targeted compile returned no diagnostics. Ctrl+Z restored 1.0 and Ctrl+Y restored 0.5 on the same transaction. Both placed pawns kept their identities, poses and distinct tag overrides. Across the target and `IncreaseMaxSpeed` control, all 21 directed connections and 21 node rectangles held. Both graphs had zero comment boxes. The Blueprint needed compilation after each shortcut. This run ended without saving the edit.
 - **Rejection and persistence.** In a second fixture, a native pin change set the same multiplier to 0.5. Unreal rejected a stale acceleration edit with `[stale-revision]`, preserving speed at 0.5 and acceleration at 1.0. A targeted compile with warnings treated as errors returned no diagnostics. One `SaveAsset` changed only the pawn Blueprint among 241 content files. A fresh editor process recovered the saved graph, pin connections, layout, control and both actor overrides. All 241 saved hashes held through shutdown.
@@ -236,7 +236,7 @@ Ten portable targets support optional project hooks or adapters and four offer o
 
 Portable `ecu-build`, `ecu-package-game`, `ecu-inspect-material-shaders`, `ecu-details-panel-customization` and `ecu-add-details-customization` require an explicit request. Codex also reads their `agents/openai.yaml` invocation policy when discovering shared skills. UE 5.9 discovers `SKILL.md` files. Verify automatic selection behavior separately for each client.
 
-[Installer tests](https://github.com/mrbusysky/ecu/blob/main/tests/portable.test.mjs) cover files and helpers. [Adapter tests](https://github.com/mrbusysky/ecu/blob/main/tests/native.test.mjs) simulate client events. Verify MCP, hook execution and editor behavior separately in each client.
+[Installer tests](https://github.com/ItBeSky/ecu/blob/main/tests/portable.test.mjs) cover files and helpers. [Adapter tests](https://github.com/ItBeSky/ecu/blob/main/tests/native.test.mjs) simulate client events. Verify MCP, hook execution and editor behavior separately in each client.
 
 On Windows, the [DeepSeek Harness filesystem provider](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) (`@deepseek-ai/dsh-skill-filesystem@0.3.0-rc.2`) discovered and loaded all 29 ECU skills in that earlier snapshot from both default layouts in disposable directories. The check covered a nested project working directory, repeat installation and removal. Live model sessions, desktop profiles, hooks and Unreal MCP were outside its scope.
 
@@ -321,7 +321,7 @@ The historical checks above cover only the listed clients and versions. A launch
 | [upgrade-engine](skills/upgrade-engine/SKILL.md) | Yes | Yes | Yes | Pending | Pending | Pending | Pending |
 | [validate-content](skills/validate-content/SKILL.md) | Yes | Yes | Yes | Helper | Pending | Pending | Headless |
 
-The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 46 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 47 commands. Antigravity exposes the 46 shared commands. [Inventory tests](https://github.com/mrbusysky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
+The table shows the three managed plugins. For the other 19 targets see [portable client coverage](#portable-client-coverage). The inventory includes two supporting skills and the distinct installation commands. The 46 shared commands include the Details panel workflow and its two explicit-only aliases. Claude Code adds `install-rules` and Codex adds `install-agents`, giving each 47 commands. Antigravity exposes the 46 shared commands. [Inventory tests](https://github.com/ItBeSky/ecu/blob/main/tests/compatibility.test.mjs) compare the table with the source and both converted layouts.
 
 In one Windows trial with synthetic logs, Codex CLI 0.179.0 selected `ecu-diagnose-packaging-failure` without a hint. It read the packaging diagnosis and failed-cook guidance, retained exit 25 and the first missing package (`/Game/Maps/Lobby`) at `COOK`, and left the cause, archive and launch unverified. A separate asset control distinguished an absent row from an excluded package without an observed skill read. Both trials used the same disposable portable bundle.
 
@@ -359,7 +359,7 @@ The following checks used the managed 0.4.1 installation on Windows x64. Each cl
 | Codex CLI 0.177.4 | Reinstalled from the local marketplace. All 213 cached files and four user agents matched 0.4.1. | Fresh session, hook trust and Assistant panel behavior. |
 | Antigravity 1.5.29 | Strict validation found 29 skills, four agents, one rule and one hook configuration with no findings. All 117 converted files matched. | Live agent session and hook execution. |
 
-The [recovery tests](https://github.com/mrbusysky/ecu/blob/main/tests/recovery.test.mjs) simulate each client's session-start input. They check two pending handoffs, a restart in a different mode and the disappearance of archived notes. This checks hook output without closing a user's editor.
+The [recovery tests](https://github.com/ItBeSky/ecu/blob/main/tests/recovery.test.mjs) simulate each client's session-start input. They check two pending handoffs, a restart in a different mode and the disappearance of archived notes. This checks hook output without closing a user's editor.
 
 ## Repeat the Unreal check
 
@@ -418,10 +418,10 @@ The disposable project already loaded PythonScriptPlugin. A temporary script use
 
 The source CLI and the locally built npm archive ran in temporary Windows profiles. Codex registered and refreshed the `ecu-managed` marketplace and removed it cleanly. Antigravity validated the generated plugin. Claude Code loaded the managed folder with `--plugin-dir`. The [installer guide](docs/installation.md) explains the difference between copying files and registering clients.
 
-The [archive test](https://github.com/mrbusysky/ecu/blob/main/release/lifecycle.mjs) runs the packaged executable offline in isolated homes. It does not establish persistent client registration, a public npm download or a successful live agent session.
+The [archive test](https://github.com/ItBeSky/ecu/blob/main/release/lifecycle.mjs) runs the packaged executable offline in isolated homes. It does not establish persistent client registration, a public npm download or a successful live agent session.
 
 ## Next acceptance checks
 
 1. Run the same plan-only task in a clean client session and in the Unreal Assistant panel. Record the command discovered, selected skill, requested file scope and observed output. Keep provider setup and write operations out of this test.
-2. For each new release, record the [main CI](https://github.com/mrbusysky/ecu/actions/workflows/ci.yml) and publication runs for the exact revision. Keep earlier engine and client results labeled with the versions tested.
+2. For each new release, record the [main CI](https://github.com/ItBeSky/ecu/actions/workflows/ci.yml) and publication runs for the exact revision. Keep earlier engine and client results labeled with the versions tested.
 3. For a new engine version, add a separate evidence column and extend the inventory test. Retain prior results with the date, target and client versions.

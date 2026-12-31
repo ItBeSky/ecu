@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 ご支援は、実際の Unreal プロジェクトでの互換性テストに役立てています。サンプルプロジェクトの提供やテストにご協力いただける方は、ご使用のプラットフォーム、エンジンのバージョン、クライアントを Discord でお知らせください。
 
-[ECU を支援する](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU を支援する](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [対応クライアント](#clients) · [インストールと更新](#installation) · [エディタと Unreal MCP](#mcp) · [初めてのプラグイン作成](#first-plugin) · [ワークフロー](#workflows) · [プロジェクトまたはプラグインのビルド](#build) · [エージェントと Unreal の開発規約](#agents) · [フックと安全対策](#hooks) · [設定とツール](#settings) · [トラブルシューティング](#troubleshooting) · [よくある質問](#faq) · [コントリビューションとサポート](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 チェックアウトしたリポジトリから管理用インストーラーを使う場合は、リポジトリを移動せずに済む場所に置きます。最後のコマンドを実行する前にプレビューを確認してください。
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Grok Build のエディタまたは Cursor には `cursor`、Grok Build のタ�
 
 翻訳の修正は `dev` ブランチ宛てに送ってください。コマンドや識別子は変更せず、使用したクライアントと確認した手順を明記してください。報告を共有する前に個人のパスやプロジェクト情報を伏せてください。セキュリティ上の問題は非公開でご報告ください。
 
-[開発への参加](../../CONTRIBUTING.md#your-first-pull-request) · [脆弱性の報告](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[開発への参加](../../CONTRIBUTING.md#your-first-pull-request) · [脆弱性の報告](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 MIT ライセンスの独立したプロジェクトです。Epic Games および Anthropic との提携関係はありません。 [MIT](../../LICENSE)

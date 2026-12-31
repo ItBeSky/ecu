@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { targets } from '../cli/targets.mjs';
 import { payload } from '../cli/files.mjs';
+import { PACKAGE, REPO } from '../cli/version.mjs';
 import { releaseReadme } from '../release/pack.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -49,6 +50,16 @@ function checkLinks(file, text) {
 
 test('the English README links to every translation and local reference', () => {
   checkLinks('README.md', english);
+});
+
+test('all README guides use the ECU repository for cloning and issues and the npm scope for setup', () => {
+  const repo = 'https://github.com/' + REPO;
+  for (const file of pages) {
+    const text = read(file);
+    assert.ok(text.includes('git clone ' + repo + '.git'), file + ' clone');
+    assert.ok(text.includes(repo + '/issues/new/choose'), file + ' issues');
+    assert.ok(text.includes('npx ' + PACKAGE + '@latest setup'), file + ' setup');
+  }
 });
 
 test('English overview and FAQ distinguish read-only inspection from approved Actor creation', () => {

@@ -24,7 +24,7 @@ The `--offline` flag after an ECU command applies to ECU itself. `npx` may still
 
 ## Install from a GitHub release
 
-Download `ecu-<version>.tgz` and `SHA256SUMS` from the same [GitHub release](https://github.com/mrbusysky/ecu/releases/latest). The source ZIP is a repository snapshot.
+Download `ecu-<version>.tgz` and `SHA256SUMS` from the same [GitHub release](https://github.com/ItBeSky/ecu/releases/latest). The source ZIP is a repository snapshot.
 
 Open a terminal in the download folder. On Windows, compare the PowerShell SHA-256 hash with the matching entry in `SHA256SUMS`, ignoring letter case. On Linux run `sha256sum -c SHA256SUMS`. On macOS run `shasum -a 256 -c SHA256SUMS`. Stop if the name or hash differs.
 
@@ -327,7 +327,7 @@ The report compares the host, effective port and full URL path. It omits queries
 
 ### Enable Apply and Undo for one project
 
-The ECU client installer leaves Unreal projects untouched. The optional plugin source is available in the ECU repository. Use the checkout matching your client or download the **Source code** archive for the matching version from [ECU releases](https://github.com/mrbusysky/ecu/releases). The client installation archive omits the plugin.
+The ECU client installer leaves Unreal projects untouched. The optional plugin source is available in the ECU repository. Use the checkout matching your client or download the **Source code** archive for the matching version from [ECU releases](https://github.com/ItBeSky/ecu/releases). The client installation archive omits the plugin.
 
 1. With the project closed, copy the `ECUOptimizeLevel.uplugin` descriptor and `Source` folder from `Plugins/ECUOptimizeLevel` into `<Project>/Plugins/ECUOptimizeLevel/`. Keep generated binaries and build folders out of the copy.
 2. Build the project's Editor target with UE 5.9 and open the project. Confirm that **ECU Optimize Level** and its Toolset Registry dependency are enabled.
@@ -359,7 +359,7 @@ Prefix each command with `npx @mrbusysky/ecu@latest`, `node cli/ecu.mjs` from a 
 | `install --target antigravity` | Add a target while retaining current selections. Uses the bundled version unless pinned. |
 | `list-installed` | Show the selected integrations and stored versions. |
 | `status` | Compare files with the managed snapshot and show pending recovery. |
-| `doctor --offline` | Inspect Node, npm, [client launchers](https://github.com/mrbusysky/ecu/blob/main/docs/client-folders.md), plugin caches, UE 5.9 and toolchain hints. A missing launcher can mean a GUI-only install. A path does not confirm activation. |
+| `doctor --offline` | Inspect Node, npm, [client launchers](https://github.com/ItBeSky/ecu/blob/main/docs/client-folders.md), plugin caches, UE 5.9 and toolchain hints. A missing launcher can mean a GUI-only install. A path does not confirm activation. |
 | `doctor --target codex --skill blueprint --offline` | [Compare skill copies](troubleshooting.md#find-the-copy-a-client-might-be-using) for one client. Add `--project FOLDER` for project locations. For an Unreal skill use `doctor --unreal --project FOLDER --skill blueprint --offline`. |
 | `versions` or `check --refresh` | Query npm for published versions or compare with a registry channel. GitHub releases are separate. |
 | `update --dry-run` | Preview an update from npm. For GitHub releases use `update --offline --dry-run` with the newer archive. |

@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 赞助经费用于在实际的 Unreal 项目中测试兼容性。如果你想提供示例项目或参与测试，请在 Discord 上告诉我们你使用的平台、引擎版本和客户端。
 
-[赞助 ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[赞助 ECU](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [支持的客户端](#clients) · [安装与更新](#installation) · [编辑器与 Unreal MCP](#mcp) · [创建第一个插件](#first-plugin) · [工作流](#workflows) · [构建项目或插件](#build) · [智能体与 Unreal 开发规范](#agents) · [钩子与安全](#hooks) · [设置与工具](#settings) · [故障排查](#troubleshooting) · [常见问题](#faq) · [参与贡献与获取帮助](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 如果从本地仓库进行托管安装，请将仓库保存在固定位置。执行最后一条命令前先检查预览结果。
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Grok Build 编辑器或 Cursor 使用 `cursor`，Grok Build 终端使用 `grok`�
 
 请向 `dev` 分支提交翻译修正，保持命令和标识符不变，并说明用哪个客户端测试了哪些步骤。分享报告前请隐去私人路径和项目数据。安全问题请通过私密渠道报告。
 
-[参与贡献](../../CONTRIBUTING.md#your-first-pull-request) · [报告安全漏洞](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[参与贡献](../../CONTRIBUTING.md#your-first-pull-request) · [报告安全漏洞](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 本项目独立开发，采用 MIT 许可证，与 Epic Games 或 Anthropic 无隶属关系。 [MIT](../../LICENSE)
