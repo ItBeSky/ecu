@@ -9,6 +9,8 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-31
+
 ### Added
 
 - Read-only UE 5.9 version control reports for user-confirmed paths, including mixed providers. ECU summarizes supplied file status, unsaved work, lock ownership and conflicts. Offline provider locks remain unknown after a failed read. The report never reconnects or changes files.
@@ -530,7 +532,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.14.1...HEAD
+[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.15.0
 [0.14.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.1
 [0.14.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.0
 [0.13.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.13.0
