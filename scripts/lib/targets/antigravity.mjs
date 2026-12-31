@@ -15,6 +15,7 @@ import {
 } from './common.mjs';
 import { convertText, parseFrontmatter } from './text.mjs';
 import { antigravityReadme } from './readmes.mjs';
+import { REPO_OWNER } from '../../../hooks/scripts/lib/update-version.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -51,7 +52,7 @@ function manifest(source) {
       "Unreal Engine 5.9 C++ and editor plugins: plan, scaffold, build, test and review, following Epic's coding standard, with the editor's Unreal MCP.",
     version: source.version,
     logo: 'assets/icon.png',
-    author: { name: source.author?.name ?? 'mrbusysky' },
+    author: { name: source.author?.name ?? REPO_OWNER },
     license: source.license,
     keywords: source.keywords,
     suggestedPrompts: [

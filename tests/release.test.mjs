@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, prepare } from '../release/metadata.mjs';
 import { pack, releaseManifest } from '../release/pack.mjs';
+import { REPO_OWNER } from '../cli/version.mjs';
 import { overridesFor } from '../scripts/lib/targets/overrides.mjs';
 import { validateGate, registryState } from '../release/gates.mjs';
 
@@ -49,6 +50,17 @@ test('the trusted writer handles newer skill prose while packaging still require
   assert.equal(check(dir), next);
   assert.equal(fs.readFileSync(file, 'utf8'), changed);
   assert.throws(() => pack(dir), /Override for skills\/doctor\/SKILL\.md no longer matches/);
+});
+
+test('plugin attribution follows the GitHub owner independently of the npm scope', () => {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+  assert.equal(read('.claude-plugin/marketplace.json').owner.name, REPO_OWNER);
+  for (const client of ['claude', 'codex', 'antigravity']) {
+    const plugin = read(`.${client}-plugin/plugin.json`);
+    assert.equal(plugin.author.name, REPO_OWNER, client);
+    if (client === 'codex') assert.equal(plugin.interface.developerName, REPO_OWNER);
+  }
+  assert.equal(releaseManifest(root).name, '@mrbusysky/ecu');
 });
 
 test('version consistency and preparation preserve the private working package', (t) => {

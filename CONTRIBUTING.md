@@ -1,6 +1,6 @@
 # Contributing to ECU
 
-**Branch from `dev`, push your own branch, then open a pull request (PR) into `mrbusysky/ecu:dev`.** If you only want to use ECU, follow the [installation guide](docs/installation.md) instead. Maintainers handle [promotion to main and releases](docs/releases.md#promote-dev-and-approve-a-release). You can contribute without an Unreal Engine installation, a signing key or a publishing token.
+**Branch from `dev`, push your own branch, then open a pull request (PR) into `ItBeSky/ecu:dev`.** If you only want to use ECU, follow the [installation guide](docs/installation.md) instead. Maintainers handle [promotion to main and releases](docs/releases.md#promote-dev-and-approve-a-release). You can contribute without an Unreal Engine installation, a signing key or a publishing token.
 
 ## Your first pull request
 
@@ -24,21 +24,21 @@ Write `type: short description` in one line of at most 100 characters. Use a low
 
 #### Create your branch
 
-**Using a fork.** [Fork ECU](https://github.com/mrbusysky/ecu/fork) on GitHub. Replace `YOUR-USERNAME` with your GitHub name. Here `origin` is your fork and `upstream` is the original ECU repository. Fetching `dev` from upstream works even if your fork only contains `main`. If you already cloned your fork and added upstream, start at `git fetch` inside the checkout.
+**Using a fork.** [Fork ECU](https://github.com/ItBeSky/ecu/fork) on GitHub. Replace `YOUR-USERNAME` with your GitHub name. Here `origin` is your fork and `upstream` is the original ECU repository. Fetching `dev` from upstream works even if your fork only contains `main`. If you already cloned your fork and added upstream, start at `git fetch` inside the checkout.
 
 ```sh
 git clone https://github.com/YOUR-USERNAME/ecu.git
 cd ecu
-git remote add upstream https://github.com/mrbusysky/ecu.git
+git remote add upstream https://github.com/ItBeSky/ecu.git
 git fetch upstream dev
 git switch --no-track -c docs/clarify-checks upstream/dev
 ```
 
-**With write access to ECU.** If `origin` points to `mrbusysky/ecu`, run `git fetch origin dev` followed by `git switch --no-track -c docs/clarify-checks origin/dev` instead.
+**With write access to ECU.** If `origin` points to `ItBeSky/ecu`, run `git fetch origin dev` followed by `git switch --no-track -c docs/clarify-checks origin/dev` instead.
 
 **In GitHub Desktop.** If your clone has an up-to-date `dev`, select it under **Current branch**, fetch and pull any changes, then choose **New branch**. Enter `docs/clarify-checks`, confirm the starting branch is `dev` and select **Create branch**. If your fork lacks `dev`, use the fork commands above and open that checkout in Desktop.
 
-Replace `docs/clarify-checks` with your own branch name. For a larger change, [open an issue](https://github.com/mrbusysky/ecu/issues/new/choose) first to agree on the approach. Report security problems [privately](SECURITY.md).
+Replace `docs/clarify-checks` with your own branch name. For a larger change, [open an issue](https://github.com/ItBeSky/ecu/issues/new/choose) first to agree on the approach. Report security problems [privately](SECURITY.md).
 
 ### 2. Make one change and check it
 
@@ -81,7 +81,7 @@ git push -u origin HEAD
 
 ### 4. Open the PR
 
-1. Select **Preview Pull Request** in Desktop or **Compare & pull request** on GitHub. Set **base** to `mrbusysky/ecu` → `dev` and **compare** to your fork or repository → `docs/clarify-checks`. If GitHub defaults to `main`, change it to `dev`. The required `title` check rejects contributor PRs into `main`, including those from forks with a branch named `dev`. Resolve review conversations and wait for CI. Pushing a new reviewable commit dismisses earlier approvals.
+1. Select **Preview Pull Request** in Desktop or **Compare & pull request** on GitHub. Set **base** to `ItBeSky/ecu` → `dev` and **compare** to your fork or repository → `docs/clarify-checks`. If GitHub defaults to `main`, change it to `dev`. The required `title` check rejects contributor PRs into `main`, including those from forks with a branch named `dev`. Resolve review conversations and wait for CI. Pushing a new reviewable commit dismisses earlier approvals.
 2. Replace any title generated from your branch name with a [Conventional Commit title](#choose-a-branch-name-and-title). For this example, enter `docs: clarify how to run checks`. Both `docs/clarify-checks` and `Docs/clarify checks` fail the title check. With development dependencies installed, preview the title using `pnpm run lint:title "docs: clarify how to run checks"`.
 3. Fill in **What this changes** and **Tested with** in the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Explain the problem, what changed and what you actually tested. For example, “Previewed the README and checked both links on Windows. No runtime changes.” Mention any checks you could not run.
 4. Review the diff and select **Create pull request**. Wait for CI. If the title check fails, edit the PR title directly on GitHub. The check runs again without a new commit. For code fixes, push to the same branch. Seeing `release-plan` and `release-promotion` skipped on a PR is expected.

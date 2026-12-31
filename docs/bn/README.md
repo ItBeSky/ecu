@@ -56,7 +56,7 @@ npx @mrbusysky/ecu@latest status --offline
 
 পৃষ্ঠপোষকদের সহায়তায় আমরা বাস্তব Unreal Engine প্রকল্পে ECU-এর সামঞ্জস্য পরীক্ষা করি। নমুনা প্রকল্প শেয়ার করতে বা পরীক্ষায় সাহায্য করতে চাইলে Discord-এ আপনার প্ল্যাটফর্ম, ইঞ্জিনের সংস্করণ ও ক্লায়েন্টের নাম জানান।
 
-[ECU-কে সহায়তা করুন](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/mrsky) · [Discord](https://discord.gg/p5sjzMGJkx)
+[ECU-কে সহায়তা করুন](../../SPONSORING.md) · [Buy Me a Coffee](https://buymeacoffee.com/itbesky) · [Discord](https://discord.gg/p5sjzMGJkx)
 
 [সমর্থিত ক্লায়েন্ট](#clients) · [ইনস্টলেশন ও আপডেট](#installation) · [এডিটর ও Unreal MCP](#mcp) · [আপনার প্রথম প্লাগইন](#first-plugin) · [কাজের ধারা](#workflows) · [প্রকল্প বা প্লাগইন বিল্ড করা](#build) · [এজেন্ট ও Unreal Engine-এর নিয়মাবলি](#agents) · [হুক ও নিরাপত্তা](#hooks) · [সেটিংস ও টুল](#settings) · [সমস্যা সমাধান](#troubleshooting) · [সাধারণ প্রশ্ন](#faq) · [অবদান ও সহায়তা](#contribute)
 
@@ -86,7 +86,7 @@ npx @mrbusysky/ecu@latest install --target cursor,opencode --project . --dry-run
 রিপোজিটরির স্থানীয় কপি থেকে ইনস্টলার ব্যবহার করলে কপিটি একটি স্থায়ী জায়গায় রাখুন। শেষ কমান্ডটি চালানোর আগে প্রস্তাবিত পরিবর্তনগুলো দেখে নিন।
 
 ```sh
-git clone https://github.com/mrbusysky/ecu.git
+git clone https://github.com/ItBeSky/ecu.git
 cd ecu
 node cli/ecu.mjs doctor --offline
 node cli/ecu.mjs setup --target all --offline --dry-run
@@ -370,6 +370,6 @@ Grok Build এডিটর বা Cursor-এর জন্য `cursor` এবং 
 
 অনুবাদের সংশোধন `dev` শাখায় পাঠান। কমান্ড ও আইডি অপরিবর্তিত রাখুন। কোন ক্লায়েন্ট ব্যবহার করেছেন ও কোন ধাপ পরীক্ষা করেছেন তা জানান। রিপোর্ট থেকে ব্যক্তিগত ফাইলের পথ ও প্রকল্পের তথ্য সরিয়ে দিন। নিরাপত্তার দুর্বলতা ব্যক্তিগতভাবে জানান।
 
-[অবদান রাখুন](../../CONTRIBUTING.md#your-first-pull-request) · [নিরাপত্তার দুর্বলতা জানান](../../SECURITY.md) · [GitHub Issues](https://github.com/mrbusysky/ecu/issues/new/choose)
+[অবদান রাখুন](../../CONTRIBUTING.md#your-first-pull-request) · [নিরাপত্তার দুর্বলতা জানান](../../SECURITY.md) · [GitHub Issues](https://github.com/ItBeSky/ecu/issues/new/choose)
 
 MIT লাইসেন্সের অধীনে স্বাধীন প্রকল্প। Epic Games বা Anthropic-এর সঙ্গে এই প্রকল্পের কোনো প্রাতিষ্ঠানিক সম্পর্ক নেই। [MIT](../../LICENSE)

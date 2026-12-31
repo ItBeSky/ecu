@@ -16,6 +16,7 @@ import {
   withFrontmatter,
   CODEX_DIR,
 } from './common.mjs';
+import { REPO_OWNER } from '../../../hooks/scripts/lib/update-version.mjs';
 
 const HARNESS = 'codex';
 const EDIT_TOOLS = 'apply_patch|Edit|Write';
@@ -53,7 +54,7 @@ function manifest(source) {
       displayName: 'ECU',
       shortDescription: 'Unreal Engine 5.9 C++ and editor plugins: plan, scaffold, build, test, review.',
       longDescription: description,
-      developerName: source.author?.name ?? 'mrbusysky',
+      developerName: source.author?.name ?? REPO_OWNER,
       category: 'Coding',
       capabilities: ['Interactive', 'Read', 'Write'],
       brandColor: '#2F6FEB',
