@@ -299,6 +299,10 @@ Il pacchetto di gioco va creato separatamente. Sostituisci la mappa dell’esemp
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Controllo delle versioni in sola lettura
+
+Conferma quale sistema gestisce ciascun percorso. Il [rapporto sullo stato](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) mostra le modifiche non salvate, i blocchi e i conflitti in base ai dati forniti. Se il provider è offline, lo stato dei blocchi resta sconosciuto. ECU non modifica i file.
+
 <a name="agents"></a>
 
 ## Agenti e convenzioni di Unreal

@@ -299,6 +299,10 @@ El juego se empaqueta por separado. Sustituye el mapa del ejemplo por el mapa de
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Control de versiones en modo de solo lectura
+
+Confirma qué sistema gestiona cada ruta. El [informe de estado](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) muestra los cambios sin guardar, los bloqueos y los conflictos según los datos proporcionados. Si el proveedor está sin conexión, se desconoce el estado de los bloqueos. ECU no modifica los archivos.
+
 <a name="agents"></a>
 
 ## Agentes y convenciones de Unreal

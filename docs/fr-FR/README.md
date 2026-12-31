@@ -299,6 +299,10 @@ Le paquet du jeu se crée séparément. Remplacez la carte de l’exemple par vo
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Gestion de versions en lecture seule
+
+Confirmez quel système gère chaque chemin. Le [rapport d’état](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) indique les modifications non enregistrées, les verrous et les conflits à partir des données fournies. Si le fournisseur est hors ligne, l’état des verrous reste inconnu. ECU ne modifie aucun fichier.
+
 <a name="agents"></a>
 
 ## Agents et conventions d’Unreal

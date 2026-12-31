@@ -524,6 +524,10 @@ For a read-only review, give `/ecu:review` the expected rule and records from on
 - [Abilities and equipment](skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Use `/ecu:trace-ability` to check whether unequipping a weapon preserves an ability also granted by another source. Compare effect stacks, set bonuses, conflicting statuses, trigger chains and the cost and cooldown of a canceled ability.
 - [Progression, inventory and saves](skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). A player has 10 coins and pays 3 for a ferry ride. The balance should be 7 on arrival and still 7 after resuming. Check both the destination and the balance. Apply the same before-and-after comparison to quest rewards after migration, early pickups, crafting, transfers, multiple level gains and level caps.
 
+### Read-only version control
+
+Confirm which system manages each path. The [status report](skills/unreal-standards/references/git-workflow.md#read-only-file-status) uses supplied evidence to show unsaved edits, locks and conflicts. When the provider is offline, its lock status is unknown. ECU leaves files untouched.
+
 ## Agents
 
 Portable clients receive these four roles as Markdown guides under `ecu-unreal-standards/agents/`. Use them in separate passes.

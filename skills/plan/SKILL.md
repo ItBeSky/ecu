@@ -75,6 +75,8 @@ For a read-only request, do not write even the plan. When asked to resume, read 
 
 ## Milestone handoff
 
+For a project version control decision, use `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Only if requested and writing is allowed, include the agreed workspace and path-to-provider mapping in Decisions. Reconfirm changed scope. Never save credentials or permission to act.
+
 For multi-stage work, the lead maintains one **Milestone handoff** section in the same plan. Update it at each milestone, when blocked or before switching sessions. Keep the approved plan and unrelated notes intact.
 
 - **Progress** — record the approved scope, revision and local edits, completed steps, changed files, check results and evidence paths. Distinguish unrun checks from failures.

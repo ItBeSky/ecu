@@ -299,6 +299,10 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### مراجعة حالة الإصدارات للقراءة فقط
+
+حدّد نظام إدارة الإصدارات المسؤول عن كل مسار. يعرض [تقرير الحالة](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) التعديلات غير المحفوظة والأقفال والتعارضات استنادًا إلى البيانات المقدّمة. عند انقطاع الاتصال بالنظام، تظل حالة الأقفال غير معروفة. لا يغيّر ECU أي ملفات.
+
 <a name="agents"></a>
 
 ## الوكلاء وقواعد Unreal

@@ -299,6 +299,10 @@ Trò chơi được đóng gói riêng. Thay bản đồ mẫu bằng bản đ�
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Kiểm tra trạng thái quản lý phiên bản ở chế độ chỉ đọc
+
+Xác nhận hệ thống quản lý từng đường dẫn. [Báo cáo trạng thái](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) cho biết các thay đổi chưa lưu, tình trạng khóa và xung đột dựa trên dữ liệu được cung cấp. Khi nhà cung cấp ngoại tuyến, trạng thái khóa chưa xác định. ECU không thay đổi tệp.
+
 <a name="agents"></a>
 
 ## Tác nhân và quy ước Unreal

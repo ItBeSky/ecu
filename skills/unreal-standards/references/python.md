@@ -37,7 +37,7 @@ First verify that the target editor has Python Editor Script Plugin (`PythonScri
 ## Preview and recovery
 
 - Use the Asset Registry for metadata. Compare normalized package paths with a folder separator. Resolve asset classes explicitly. Avoid loading every asset. Treat names as data and never evaluate user text as code.
-- Build a stable source-to-destination map. Check case-only differences, existing and duplicate destinations, redirects, source control, locks and unsaved changes. Skip collisions. Use editor asset operations so package references are handled by Unreal.
+- Build a stable source-to-destination map. Before source control queries, confirm the provider for both paths using `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Check case-only differences, existing and duplicate destinations, redirects, source control, locks and unsaved changes. Skip collisions. Use editor asset operations so package references are handled by Unreal.
 - Use `unreal.ScopedEditorTransaction` and `modify()` for supported object-property edits. Verify undo on a small example. Imports, on-disk renames, saves, deletion and external I/O can outlive a transaction. Require a recovery plan for those operations. Do not promise that Undo restores files.
 - Check availability, schema and scope again before applying. Work in small batches with progress and cancellation. Preserve original and resulting paths in the report. Save only explicitly approved packages. Check affected references after the operation.
 
