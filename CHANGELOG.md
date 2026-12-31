@@ -16,6 +16,10 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 - Plan reusable plugin dependencies separately from the host project. ECU can identify repository and asset ownership, review ignore rules and submission boundaries, and plan restoration at an exact Git commit without installing or replacing files.
 - When a new Unreal project or plugin needs version control, ECU suggests Git on GitHub, Git LFS or Lore based on the work and its assets. It respects existing choices and leaves setup to the user.
 
+### Fixed
+
+- The version control recovery test now checks the correct changelog section before and after release preparation.
+
 ## [0.14.1] - 2026-12-31
 
 ### Fixed
