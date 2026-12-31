@@ -25,6 +25,8 @@ Make a task list of these steps, and tick them off as you go.
 
 ## 2. Plan
 
+When choosing version control for a new plugin, follow **Recommend a provider for new work** in `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Respect the existing owner and skip the question if the choice is settled.
+
 Use only the planning steps of the plan skill (`${ECU_ROOT}/skills/plan/SKILL.md`), which uses the `ecu:ue-planner` agent. Give it the request, the `ue-env` output and anything found in step 1. Show the user the plan:
 
 - modules, their types and what each depends on;

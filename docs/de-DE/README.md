@@ -299,6 +299,14 @@ Erstelle das Spielpaket separat. Ersetze die Beispielkarte durch die Startkarte 
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Versionsverwaltung
+
+ECU arbeitet standardmäßig im Lesemodus. Bestätige für jeden Pfad, welches System ihn verwaltet. Der [Statusbericht](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) zeigt anhand der vorliegenden Angaben ungespeicherte Änderungen, Sperren und Konflikte. Ist der Anbieter offline, bleibt der Sperrstatus unbekannt.
+
+Das Spiel kann Lore verwenden, während ein wiederverwendbares Plugin in einem eigenen Git-Repository bleibt. ECU kann Assets ihren Repositorys zuordnen, vor einer versehentlichen gemeinsamen Übermittlung warnen und [die Wiederherstellung eines bestimmten Git-Commits planen](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration), ohne lokale Änderungen zu überschreiben.
+
+Mit [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) kannst du unter UE 5.9 auf Win64 in einer lokalen SVN- oder Lore-Arbeitsumgebung eine einzelne Datei auschecken, sperren oder hinzufügen. Nach deiner Freigabe der Vorschau prüft ECU die Datei erneut. SVN bestätigt die Sperre der Arbeitskopie. Der angezeigte Name ist ein angegebener Alias. Bei Lore stoppt ECU, wenn der Pfad unter einem Link oder Layer liegt oder das zuständige Repository unklar ist.
+
 <a name="agents"></a>
 
 ## Agenten und Unreal-Konventionen

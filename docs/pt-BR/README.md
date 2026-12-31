@@ -299,6 +299,14 @@ O empacotamento do jogo é uma etapa separada. Substitua o mapa do exemplo pelo 
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Controle de versão
+
+Por padrão, o ECU opera em modo somente leitura. Confirme qual sistema gerencia cada caminho. O [relatório de status](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) mostra alterações não salvas, bloqueios e conflitos com base nos dados fornecidos. Quando o provedor está offline, o estado dos bloqueios fica desconhecido.
+
+O jogo pode usar o Lore enquanto um plugin reutilizável mantém seu próprio repositório Git. O ECU pode identificar o repositório de cada recurso, alertar sobre arquivos que seriam enviados juntos por engano e [planejar a restauração de um commit específico do Git](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) sem sobrescrever o trabalho local.
+
+No UE 5.9 para Win64, [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) permite fazer checkout, bloquear ou adicionar um único arquivo em um espaço de trabalho local do SVN ou do Lore. Após a aprovação da prévia, o ECU verifica o arquivo novamente antes de agir. O SVN confirma o bloqueio da cópia de trabalho. O nome exibido é um alias fornecido ao ECU. Com o Lore, o ECU interrompe a operação se o caminho estiver em um Link ou Layer ou se houver dúvida sobre qual repositório o gerencia.
+
 <a name="agents"></a>
 
 ## Agentes e convenções da Unreal Engine

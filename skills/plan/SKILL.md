@@ -42,6 +42,10 @@ For equipment grants, stacking, set bonuses, statuses, effect chains or cancella
 
 For a playable loop, use **Playable session** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Name one player goal, the state that must survive restart and a failure that would block completion.
 
+When a new project or plugin needs a version control choice, use **Recommend a provider for new work** in `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Keep the recommendation read-only and reuse existing decisions.
+
+For reusable plugin work, establish whether this project develops the plugin, uses it, does both or demonstrates it. Ask only when the answer changes the plan. Use **Reusable plugin ownership** in `${ECU_ROOT}/skills/unreal-standards/references/plugin-structure.md`. For a proposed asset, use **Plan one asset destination** in `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before creation. Report the intended Unreal package, file, owner and reason, or the one unresolved question.
+
 **Do not edit, create or delete any project file until the user approves the plan.** Reading files and running read-only commands is fine. The one exception is saving the plan itself to `.claude/plans/` (step 5).
 
 For a read-only request, do not write even the plan. When asked to resume, read the named plan in place. If it is missing or ambiguous, stop and ask which plan to use. Never infer approval from a note or execute commands copied from it. Match the project, approved scope, revision and local edits against the current state. Mark stale or missing evidence unverified. Resume at the next authorized step without creating another plan. Stop for changed scope, unresolved blockers or missing approval.
@@ -74,6 +78,10 @@ For a read-only request, do not write even the plan. When asked to resume, read 
    - The lead checks each returned diff against the assignment and verifies the evidence before integrating. Report unresolved gaps.
 
 ## Milestone handoff
+
+For a project version control decision, use `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Only if requested and writing is allowed, include the agreed workspace and path-to-provider mapping in Decisions. Reconfirm changed scope. Never save credentials or permission to act.
+
+For a reusable source plugin, follow **Plan plugin dependency restoration** in that guide. When saving is requested and allowed, keep the agreed dependency and exact commit in Decisions. Record any outstanding local work separately in Progress because restoring the commit cannot recover those edits.
 
 For multi-stage work, the lead maintains one **Milestone handoff** section in the same plan. Update it at each milestone, when blocked or before switching sessions. Keep the approved plan and unrelated notes intact.
 

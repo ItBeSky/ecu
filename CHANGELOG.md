@@ -9,6 +9,19 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-31
+
+### Added
+
+- Read-only UE 5.9 version control reports for user-confirmed paths, including mixed providers. ECU summarizes supplied file status, unsaved work, lock ownership and conflicts. Offline provider locks remain unknown after a failed read. The report never reconnects or changes files.
+- Preview one file at a time in a local SVN or Lore working copy on UE 5.9 Win64. Apply requires separate approval and rechecks the file before checkout, locking or addition. SVN reports a verified working-copy lock separately from the supplied user alias. Lore refuses files under Links or Layers and stops when mount ownership is uncertain.
+- Plan reusable plugin dependencies separately from the host project. ECU can identify repository and asset ownership, review ignore rules and submission boundaries, and plan restoration at an exact Git commit without installing or replacing files.
+- When a new Unreal project or plugin needs version control, ECU suggests Git on GitHub, Git LFS or Lore based on the work and its assets. It respects existing choices and leaves setup to the user.
+
+### Fixed
+
+- The version control recovery test now checks the correct changelog section before and after release preparation.
+
 ## [0.14.1] - 2026-12-31
 
 ### Fixed
@@ -523,7 +536,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.14.1...HEAD
+[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.15.0
 [0.14.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.1
 [0.14.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.0
 [0.13.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.13.0

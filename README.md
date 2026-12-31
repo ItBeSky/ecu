@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.14.1-informational" alt="Version 0.14.1" />
+  <img src="https://img.shields.io/badge/version-0.15.0-informational" alt="Version 0.15.0" />
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-313131" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus&logoColor=white" alt="C++ gameplay" />
   <a href="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml"><img src="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -212,29 +212,29 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.14.1.tgz` and `SHA256SUMS` from [v0.14.1](https://github.com/ItBeSky/ecu/releases/tag/v0.14.1). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.15.0.tgz` and `SHA256SUMS` from [v0.15.0](https://github.com/ItBeSky/ecu/releases/tag/v0.15.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
 ```powershell
-Get-FileHash .\ecu-0.14.1.tgz -Algorithm SHA256
+Get-FileHash .\ecu-0.15.0.tgz -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 Choose one preview. Replace `all` with your client IDs. **Setup replaces your current selection.** To add clients, use `install` instead.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.14.1.tgz -- ecu setup --target all --offline --dry-run
+npx --yes --offline --ignore-scripts --package=./ecu-0.15.0.tgz -- ecu setup --target all --offline --dry-run
 ```
 
 ```sh
-pnpm dlx ./ecu-0.14.1.tgz setup --target all --offline --dry-run
+pnpm dlx ./ecu-0.15.0.tgz setup --target all --offline --dry-run
 ```
 
 Review the changes, repeat without `--dry-run`, then follow the printed client registration steps. Check that `problems` is empty.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.14.1.tgz -- ecu status --offline
+npx --yes --offline --ignore-scripts --package=./ecu-0.15.0.tgz -- ecu status --offline
 ```
 
 </details>
@@ -523,6 +523,14 @@ For a read-only review, give `/ecu:review` the expected rule and records from on
 - [Controls, movement and combat](skills/unreal-standards/references/build-and-test.md#player-controls-movement-and-combat-ecu). Ask `/ecu:test` for a test design only. If the controller disconnects in a shop, does the same item stay selected? Do the prompts switch to keyboard controls? Does one confirmation buy exactly one item? Other cases cover jump height at different frame rates, the timing of attacks and collisions, interrupted reloads, charged shots and identifying pickups without color.
 - [Abilities and equipment](skills/unreal-standards/references/gameplay-abilities.md#abilities-equipment-and-synergies-ecu). Use `/ecu:trace-ability` to check whether unequipping a weapon preserves an ability also granted by another source. Compare effect stacks, set bonuses, conflicting statuses, trigger chains and the cost and cooldown of a canceled ability.
 - [Progression, inventory and saves](skills/unreal-standards/references/save-games.md#progression-inventory-and-persistence-ecu). A player has 10 coins and pays 3 for a ferry ride. The balance should be 7 on arrival and still 7 after resuming. Check both the destination and the balance. Apply the same before-and-after comparison to quest rewards after migration, early pickups, crafting, transfers, multiple level gains and level caps.
+
+### Version control
+
+ECU starts in read-only mode. Confirm which system manages each path. The [status report](skills/unreal-standards/references/git-workflow.md#read-only-file-status) shows unsaved edits, locks and conflicts based on supplied evidence. When the provider is offline, lock status is unknown.
+
+A game can use Lore while a reusable plugin stays in its own Git repository. ECU can review which assets belong to each repository, flag files that could be submitted together by mistake and [plan restoration at an exact Git commit](skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) without replacing local work.
+
+On UE 5.9 Win64, [Apply](skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) can check out, lock or add one file in a local SVN or Lore workspace after you approve the preview. ECU rechecks the file before acting. SVN verifies the working copy’s lock. The displayed name is a supplied alias. Lore stops for paths under a Link or Layer and when ownership is unclear.
 
 ## Agents
 

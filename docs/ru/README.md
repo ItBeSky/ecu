@@ -299,6 +299,14 @@ node scripts/build-project.mjs --project "C:/Projects/Pilot" --status
 
 [UE 5.9](../../COMPATIBILITY.md#repeat-the-unreal-check) · [--binary-only](../../skills/unreal-standards/references/plugin-packaging.md#binary-only-distribution)
 
+### Контроль версий
+
+По умолчанию ECU работает в режиме чтения. Подтвердите, какая система отвечает за каждый путь. В [отчёте о состоянии](../../skills/unreal-standards/references/git-workflow.md#read-only-file-status) по предоставленным данным показаны несохранённые изменения, блокировки и конфликты. Если связь с системой недоступна, состояние блокировок остаётся неизвестным.
+
+Игра может использовать Lore, а плагин для нескольких проектов — собственный репозиторий Git. ECU может определить, к какому репозиторию относится каждый ресурс, предупредить о риске по ошибке отправить файлы вместе и [спланировать восстановление по конкретному коммиту Git](../../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) без перезаписи локальных изменений.
+
+В UE 5.9 для Win64 команда [Apply](../../skills/unreal-standards/references/git-workflow.md#apply-one-local-svn-or-lore-operation) позволяет взять на редактирование, заблокировать или добавить один файл в локальной рабочей области SVN или Lore. После одобрения предварительного просмотра ECU повторно проверяет файл. SVN подтверждает блокировку рабочей копии. Отображаемое имя — переданный псевдоним. При работе с Lore ECU останавливается, если путь находится внутри Link или Layer либо неясно, какой репозиторий им управляет.
+
 <a name="agents"></a>
 
 ## Агенты и соглашения Unreal Engine
