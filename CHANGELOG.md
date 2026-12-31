@@ -9,6 +9,8 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-31
+
 ### Fixed
 
 - Updated release checks, plugin metadata and GitHub links for the move to [ItBeSky/ecu](https://github.com/ItBeSky/ecu). The npm package remains `@mrbusysky/ecu`.
@@ -521,7 +523,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.1
 [0.14.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.0
 [0.13.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.13.0
 [0.12.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.12.0
