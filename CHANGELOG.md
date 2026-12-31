@@ -14,6 +14,7 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 - Read-only UE 5.9 version control reports for user-confirmed paths, including mixed providers. ECU summarizes supplied file status, unsaved work, lock ownership and conflicts. Offline provider locks remain unknown after a failed read. The report never reconnects or changes files.
 - Preview one file at a time in a local SVN or Lore working copy on UE 5.9 Win64. Apply requires separate approval and rechecks the file before checkout, locking or addition. SVN reports a verified working-copy lock separately from the supplied user alias. Lore refuses files under Links or Layers and stops when mount ownership is uncertain.
 - Plan reusable plugin dependencies separately from the host project. ECU can identify repository and asset ownership, review ignore rules and submission boundaries, and plan restoration at an exact Git commit without installing or replacing files.
+- When a new Unreal project or plugin needs version control, ECU suggests Git on GitHub, Git LFS or Lore based on the work and its assets. It respects existing choices and leaves setup to the user.
 
 ## [0.14.1] - 2026-12-31
 

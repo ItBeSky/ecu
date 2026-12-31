@@ -42,6 +42,8 @@ For equipment grants, stacking, set bonuses, statuses, effect chains or cancella
 
 For a playable loop, use **Playable session** in `${ECU_ROOT}/skills/unreal-standards/references/build-and-test.md`. Name one player goal, the state that must survive restart and a failure that would block completion.
 
+When a new project or plugin needs a version control choice, use **Recommend a provider for new work** in `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Keep the recommendation read-only and reuse existing decisions.
+
 For reusable plugin work, establish whether this project develops the plugin, uses it, does both or demonstrates it. Ask only when the answer changes the plan. Use **Reusable plugin ownership** in `${ECU_ROOT}/skills/unreal-standards/references/plugin-structure.md`. For a proposed asset, use **Plan one asset destination** in `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md` before creation. Report the intended Unreal package, file, owner and reason, or the one unresolved question.
 
 **Do not edit, create or delete any project file until the user approves the plan.** Reading files and running read-only commands is fine. The one exception is saving the plan itself to `.claude/plans/` (step 5).

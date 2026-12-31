@@ -48,7 +48,7 @@ Apply Epic’s C++20 conventions and the ECU rules below. For an explanation, an
     - Linux has no Live Coding, and macOS may not have it, so use full builds there;
     - keep platform code in platform folders. See `platforms.md`.
 19. **Assets and version control**:
-    - For provider selection or a read-only report on files, locks, conflicts, dirty packages or submission boundaries, follow `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Keep detection local and opt-in.
+    - For provider selection or a read-only report on files, locks, conflicts, dirty packages or submission boundaries, follow `${ECU_ROOT}/skills/unreal-standards/references/git-workflow.md`. Use **Recommend a provider for new work** only for an undecided new project or plugin. Keep detection local and opt-in.
     - tools that create assets follow Epic's naming pattern and prefixes (`asset-naming.md`);
     - commit only when the user asks, with conventional messages, and never commit generated folders or secrets (`git-workflow.md`).
 20. **Multiplayer and online services**:

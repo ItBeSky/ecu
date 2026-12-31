@@ -2,7 +2,7 @@
 
 ## Select the provider for a UE 5.9 project
 
-Start read-only. At the first version control decision, use the user's confirmed choice for this project, workspace and paths. If it is missing, ask once for the unresolved scope. Skip this question for unrelated work.
+Start read-only. At the first version control decision, use the user's confirmed choice for this project, workspace and paths. For new work with no provider chosen, use the recommendations below. For an existing project, ask once about unresolved paths. Skip this question for unrelated work.
 
 > Which system manages these files? Choose Git with or without LFS, Lore, Perforce, SVN, Plastic SCM, another system or none. If code and assets use different systems, which folders does each manage? If you're unsure, I can check local markers.
 
@@ -10,6 +10,23 @@ Start read-only. At the first version control decision, use the user's confirmed
 - Map each path separately, including the project file, config, plugins and external actor packages when involved. For example, Git for `Source` and Lore for `Content` leaves `Plugins` unresolved. Ask one question naming the affected plugin before any provider query. Never pick the longest of overlapping mappings.
 - GitHub Desktop is a Git client. LFS is a Git extension. An installed UE plugin, tool listing or parent repository alone cannot identify the owner. Keep another system manual. For none, skip provider commands and mention the missing recovery point before risky work.
 - Choosing a provider does not authorize setup, connecting, changing settings, checking out, saving or submitting. Never run a provider command to discover the choice.
+
+### Recommend a provider for new work
+
+Reuse confirmed mappings, including mixed providers and `none`, without asking again. For example, a game can stay in Lore while OpenVoxel stays in its own Git repository on GitHub. Preserve the plugin exclusion. If an existing path's owner is unknown or conflicting, ask about that path before suggesting a change.
+
+Offer advice only when the user is choosing version control for a new project or plugin. Use the stated purpose and expected assets. An empty folder alone tells you neither. If the choice matters now, explain the best fit in one sentence and ask once.
+
+| New work | Suggested choice and reason |
+| --- | --- |
+| Reusable, code-only C++ plugin | Git on GitHub keeps code reviews and releases independent of any game. |
+| Reusable plugin with large binary assets | Prefer Git LFS for a GitHub workflow, or Lore when the team needs Unreal asset checkout. |
+| New UE 5.9 game with many maps and binary assets | Suggest Lore for editor checkout and locking. Flag its UE 5.9 integration as experimental. |
+| Project-specific plugin | Follow the host project's provider for that path so the plugin and game travel together. Respect any separate mapping. |
+
+> This C++ plugin will be shared across games. Git on GitHub (Recommended) lets you review and release it independently. Would you like GitHub, Lore, another system or none?
+
+Adapt the example to the task. Keep advice read-only. Do not create a repository, connect to a service, configure a provider or change tracking based on a recommendation. A suggestion is never a confirmed mapping or permission to act.
 
 ### Resolve paths and optional local hints
 
