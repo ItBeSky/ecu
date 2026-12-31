@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REPO } from '../cli/version.mjs';
+import { REPO, REPO_OWNER } from '../cli/version.mjs';
 import { github, mergedPull } from './gates.mjs';
 import { ensureCurrent, requireBotPull, verifyMetadata, promotionDetails, request } from './promotion.mjs';
 import { reader } from './history.mjs';
@@ -16,7 +16,7 @@ export async function verifiedPreparation(dev, main, api) {
   // After promotion the commit is also on main. Look up the metadata PR by
   // its own branches and exact merge SHA, independently of the main PR.
   if (!sha.test(dev) || !sha.test(main)) throw new Error('Invalid promotion revisions');
-  const pulls = await api('pulls?state=closed&base=dev&head=mrbusysky:automation/ecu-release&per_page=100');
+  const pulls = await api(`pulls?state=closed&base=dev&head=${REPO_OWNER}:automation/ecu-release&per_page=100`);
   const matches = pulls.filter((pr) => pr.merged_at && pr.merge_commit_sha === dev);
   if (matches.length !== 1) throw new Error('Cannot identify the merged metadata PR into dev');
   const [pr] = matches;
@@ -61,7 +61,7 @@ export async function verifyPromotion(pr, api = github) {
 export async function openMainPromotion(dev, main, api = github, write = request) {
   const { next } = await verifiedPreparation(dev, main, api);
   const details = promotionDetails(next, dev, main, 'main');
-  const pulls = await api('pulls?state=open&base=main&head=mrbusysky:dev');
+  const pulls = await api(`pulls?state=open&base=main&head=${REPO_OWNER}:dev`);
   await ensureCurrent(api, dev, main);
   if (pulls.length > 1) throw new Error('Ambiguous dev to main PRs');
   if (pulls.length) {
@@ -107,7 +107,7 @@ export async function syncDev(main, api = github, write = request, finish) {
   const { status } = await api('compare/' + dev + '...' + main);
   if (status === 'identical' || status === 'behind') return 'dev already contains this revision.';
   if (status !== 'ahead' && status !== 'diverged') throw new Error('Unknown branch comparison');
-  const pulls = await api('pulls?state=open&base=dev&head=mrbusysky:main');
+  const pulls = await api(`pulls?state=open&base=dev&head=${REPO_OWNER}:main`);
   await ensureCurrent(api, dev, main);
   if (pulls.length) {
     if (pulls.length !== 1 || pulls[0].head?.repo?.full_name !== REPO || pulls[0].head.sha !== main)

@@ -34,7 +34,7 @@ function inputs(pulls = []) {
     if (route === 'git/ref/heads/automation/ecu-release') return { object: { sha: head } };
     if (route === 'branches/main') return { commit: { sha: main } };
     if (route === 'branches/dev') return { commit: { sha: dev } };
-    if (route.startsWith('pulls?')) return pulls;
+    if (route === 'pulls?state=open&head=ItBeSky:automation/ecu-release') return pulls;
     if (route === 'commits/' + old) return { commit: { verification: { verified: true } }, author: pr.user };
     assert.fail(route);
   };
@@ -145,10 +145,10 @@ function repair() {
     GITHUB_ACTIONS: 'true',
     GITHUB_RUN_ATTEMPT: '1',
     GITHUB_RUN_ID: '100',
-    GITHUB_ACTOR: 'mrbusysky',
+    GITHUB_ACTOR: 'ItBeSky',
     GITHUB_ACTOR_ID: '123',
     GITHUB_REPOSITORY_OWNER_ID: '123',
-    GITHUB_TRIGGERING_ACTOR: 'mrbusysky',
+    GITHUB_TRIGGERING_ACTOR: 'ItBeSky',
     GITHUB_REF_PROTECTED: 'true',
   };
   const repo = { full_name: REPO };
@@ -169,7 +169,7 @@ function repair() {
   const devCI = { ...run, head_sha: dev, head_branch: 'dev' };
   const routes = {
     ['actions/workflows/ci.yml/runs?event=push&branch=dev&head_sha=' + dev]: { workflow_runs: [devCI] },
-    'pulls?state=open&base=main&head=mrbusysky:dev': [],
+    'pulls?state=open&base=main&head=ItBeSky:dev': [],
     ['commits/' + dev + '/pulls?per_page=100']: [sync],
     ['actions/workflows/ci.yml/runs?event=push&branch=main&head_sha=' + main]: { workflow_runs: [run] },
     'branches/dev': { commit: { sha: dev } },
@@ -295,7 +295,7 @@ test('owner requests require a protected dispatch, current tips and green CI', a
     (x) => (x.env.EXPECTED_DEV = 'HEAD'),
     (x) => (x.devCI.conclusion = 'failure'),
     (x) => (x.devCI.head_sha = old),
-    (x) => (x.routes['pulls?state=open&base=main&head=mrbusysky:dev'] = [pr]),
+    (x) => (x.routes['pulls?state=open&base=main&head=ItBeSky:dev'] = [pr]),
     (x) => (x.env.GITHUB_RUN_ID = ''),
     (x) => (x.sync.head.sha = old),
     (x) => (x.history.parents = [dev, main, old].join(' ')),
