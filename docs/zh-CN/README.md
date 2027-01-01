@@ -172,6 +172,8 @@ ECU 会比较 Claude Code、Codex 和 Antigravity 配置中的主机、端口和
 
 根据[选择规则](../../COMPATIBILITY.md#workflow-coverage)，每种布局都有 43 个条目可供客户端自动选择。请在会话中核实客户端实际选择了哪一项。
 
+如果客户端跳过了 ECU 的版本控制或关卡优化指南，你可以将[可选的技能选择指令](../installation.md#optional-version-control-and-level-review-instruction)添加到客户端启动时读取的项目文件中，例如 `AGENTS.md`。ECU 不会自动添加这条指令。该指令不会授予额外权限。
+
 | 命令 | 用途 |
 | --- | --- |
 | `/ecu:doctor [folder]` | 检查 Node.js、项目、引擎、工具链、Unreal MCP、clang-format 和 .gitignore，并给出修复建议。 |

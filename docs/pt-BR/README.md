@@ -172,6 +172,8 @@ A tabela mostra 44 fluxos de trabalho e dois nomes anteriores do comando do pain
 
 As [regras de seleção](../../COMPATIBILITY.md#workflow-coverage) permitem que o cliente escolha automaticamente entre 43 entradas em cada formato. Confira na sessão qual delas o cliente escolheu.
 
+Se o cliente ignorar as orientações do ECU sobre controle de versão ou otimização de níveis, você pode adicionar a [instrução opcional para selecionar a habilidade adequada](../installation.md#optional-version-control-and-level-review-instruction) a um arquivo do projeto que o cliente lê ao iniciar, como `AGENTS.md`. O ECU nunca adiciona essa instrução automaticamente. Ela não concede permissões extras.
+
 | Comando | Função |
 | --- | --- |
 | `/ecu:doctor [folder]` | Verifica o Node.js, o projeto, a engine, as ferramentas de compilação, o Unreal MCP, o clang-format e o .gitignore. Sugere correções. |

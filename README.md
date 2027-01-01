@@ -650,6 +650,8 @@ The hooks watch each tool's file-editing tools, not shell commands.
 
 In each layout, 43 entries are eligible for automatic selection. Actual selection depends on the client and the request. All clients share 44 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 49 skill folders. Antigravity and each portable target have 48. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
 
+If your client skips ECU guidance on version control or level optimization, you can add the [optional routing instruction](docs/installation.md#optional-version-control-and-level-review-instruction) to a project file it reads at startup, such as `AGENTS.md`. ECU never adds it automatically. The instruction grants no extra permissions.
+
 ## Settings
 
 | Setting | What it does |

@@ -172,6 +172,8 @@ Die Tabelle zeigt 44 Arbeitsabläufe und zwei ältere Befehlsnamen für das Deta
 
 Nach den [Auswahlregeln](../../COMPATIBILITY.md#workflow-coverage) kommen in jeder Variante 43 Einträge für die automatische Auswahl infrage. Prüfe in der Sitzung, welchen der Client tatsächlich gewählt hat.
 
+Falls dein Client die ECU-Hinweise zur Versionsverwaltung oder Leveloptimierung überspringt, kannst du die [optionale Anweisung zur Skill-Auswahl](../installation.md#optional-version-control-and-level-review-instruction) in eine Projektdatei einfügen, die er beim Start liest, etwa `AGENTS.md`. ECU fügt sie nie automatisch ein. Die Anweisung gewährt keine zusätzlichen Berechtigungen.
+
 | Befehl | Funktion |
 | --- | --- |
 | `/ecu:doctor [folder]` | Prüft Node.js, das Projekt, die Engine, die Build-Werkzeuge, Unreal MCP, clang-format und .gitignore und schlägt Lösungen vor. |

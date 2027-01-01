@@ -116,6 +116,14 @@ To opt in, copy the sentence once into the project root's `AGENTS.md` if your cl
 
 ECU leaves your copy in place during updates, rollback and uninstall. To opt out, remove only the sentence you added.
 
+## Optional version control and level review instruction
+
+If your client lists skill names without descriptions and skips ECU guidance, the [version control and level review instruction](../templates/VersionControlAndLevelReview.md.tmpl) directs it to the existing skills for these two tasks. It grants no access to projects, editors or providers.
+
+To opt in, review the template and copy it once into a project instruction file your client loads at startup, such as `AGENTS.md`. Preserve existing instructions. Start a fresh session and check the actual skill and guide reads. A correct answer alone cannot confirm selection.
+
+The template is in `templates/` under the ECU root for managed plugins, or under `ecu-unreal-standards/` for portable and Unreal project skills. ECU never activates it or edits your project instructions. To opt out, remove only the text you added.
+
 ## Unreal project skills
 
 Use this optional installation when an agent needs ECU through UE 5.9's Markdown skill registry. Check that `node cli/ecu.mjs help` lists `install --unreal` before you start. A checkout can include features that the published CLI with the same version lacks. If the option is missing, switch to a checkout or release that includes it.

@@ -388,7 +388,8 @@ for (const target of ['zed', 'unreal']) {
     const material = 'templates/MaterialInspection.md.tmpl';
     const rdg = 'templates/RDGInspection.md.tmpl';
     const details = 'templates/DetailsPanelCustomization.md.tmpl';
-    const files = [material, rdg, details];
+    const routing = 'templates/VersionControlAndLevelReview.md.tmpl';
+    const files = [material, rdg, details, routing];
     const source = copyCheckout(home, ...files);
     const current = Object.fromEntries(
       files.map((file) => [file, fs.readFileSync(path.join(root, file), 'utf8')]),

@@ -9,6 +9,11 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- An optional project instruction helps clients select the existing ECU skills for version control and level optimization. ECU never adds it automatically. It grants no extra permissions.
+- Nine new scenarios with 27 natural language prompts test skill selection for version control and level optimization.
+
 ## [0.15.0] - 2026-12-31
 
 ### Added
