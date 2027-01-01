@@ -172,6 +172,8 @@ La tabla muestra 44 flujos de trabajo y dos nombres anteriores del comando del p
 
 Las [reglas de selección](../../COMPATIBILITY.md#workflow-coverage) permiten elegir automáticamente 43 entradas en cada formato. Comprueba en la sesión cuál eligió el cliente.
 
+Si tu cliente omite las indicaciones de ECU sobre control de versiones u optimización de niveles, puedes añadir la [instrucción opcional para seleccionar la habilidad adecuada](../installation.md#optional-version-control-and-level-review-instruction) a un archivo del proyecto que el cliente lea al iniciarse, como `AGENTS.md`. ECU nunca la añade automáticamente. La instrucción no otorga permisos adicionales.
+
 | Comando | Función |
 | --- | --- |
 | `/ecu:doctor [folder]` | Comprueba Node.js, el proyecto, el motor, las herramientas de compilación, Unreal MCP, clang-format y .gitignore. Sugiere soluciones. |

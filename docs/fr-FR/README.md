@@ -172,6 +172,8 @@ Le tableau présente 44 flux de travail et deux anciens noms de la commande du p
 
 Les [règles de sélection](../../COMPATIBILITY.md#workflow-coverage) autorisent la sélection automatique de 43 entrées par format. Vérifiez dans la session laquelle le client a retenue.
 
+Si votre client ignore les consignes d’ECU sur la gestion de versions ou l’optimisation des niveaux, vous pouvez ajouter l’[instruction facultative de sélection des compétences](../installation.md#optional-version-control-and-level-review-instruction) à un fichier du projet que le client lit au démarrage, comme `AGENTS.md`. ECU ne l’ajoute jamais automatiquement. Cette instruction n’accorde aucune autorisation supplémentaire.
+
 | Commande | Fonction |
 | --- | --- |
 | `/ecu:doctor [folder]` | Vérifie Node.js, le projet, le moteur, les outils de compilation, Unreal MCP, clang-format et .gitignore. Propose des corrections. |

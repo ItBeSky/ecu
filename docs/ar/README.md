@@ -172,6 +172,8 @@ node cli/ecu.mjs doctor --compare-mcp --project "/path/to/Game.uproject" --offli
 
 وفق [قواعد الاختيار](../../COMPATIBILITY.md#workflow-coverage)، يمكن للعميل اختيار 43 مدخلًا تلقائيًا في كل تخطيط. تحقّق مما اختاره فعليًا في الجلسة.
 
+إذا تجاهل عميلك إرشادات ECU بشأن التحكم في الإصدارات أو تحسين أداء المستوى، يمكنك إضافة [التعليمة الاختيارية لتحديد المهارة المناسبة](../installation.md#optional-version-control-and-level-review-instruction) إلى ملف في المشروع يقرؤه العميل عند بدء التشغيل، مثل `AGENTS.md`. لا يضيفها ECU تلقائيًا، ولا تمنح أي صلاحيات إضافية.
+
 | الأمر | الوظيفة |
 | --- | --- |
 | `/ecu:doctor [folder]` | فحص بيئة العمل واقتراح حلول للمشكلات |

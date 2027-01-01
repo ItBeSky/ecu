@@ -1,20 +1,20 @@
 # Version control for Unreal projects
 
-**Draft for review · ECU 0.14.1 baseline · Unreal Engine 5.9**
+**Released in [ECU 0.15.0](releases/0.15.0.md) · Unreal Engine 5.9**
 
-ECU should ask which version control system manages the files involved, show what could affect the user's work, and stop before changing version control state. This plan applies to existing projects as well as projects created with ECU. It proposes no change to how ECU itself is developed or released.
+ECU starts in read-only mode. It confirms which system manages each path and reports unsaved work, locks and conflicts from the available evidence. This applies to existing Unreal projects as well as projects created with ECU.
 
-**First milestone (Recommended)** — Produce a read-only report for one real task, such as checking whether a Blueprint is safe to edit. Phases 1–3 define that milestone. Only consider a write operation after the report works and a user needs that specific operation. No release version is assigned.
+**Apply on UE 5.9 Win64** — ECU can check out, lock or add one file at a time in a local SVN or Lore workspace. It shows a preview, waits for separate approval and rechecks the file before acting. All other provider routes remain read-only.
 
 **Example report for a mixed project**
 
 > You confirmed that Git manages the source code and Lore manages the assets. The editor shows unsaved changes in `Content/Doors/BP_Door.uasset`. Lore is offline, so I couldn't verify the lock owner. I stopped before editing the Blueprint. Your staged C++ changes are untouched.
 
-## What already exists
+## Shared guidance
 
-ECU's [Git guidance](../skills/unreal-standards/references/git-workflow.md) covers recovery points, commits on request, generated files, secrets and Git LFS. Its [editor scripting guidance](../skills/unreal-standards/references/python.md) already checks locks, destination conflicts and unsaved changes. [Unreal MCP](../skills/unreal-mcp/SKILL.md) covers discovering the tools available to a particular editor session.
+ECU's [version control guide](../skills/unreal-standards/references/git-workflow.md) covers provider selection, file ownership, submission boundaries and approved operations. The [editor scripting guide](../skills/unreal-standards/references/python.md) covers locks, destination conflicts and unsaved changes. [Unreal MCP](../skills/unreal-mcp/SKILL.md) explains how to discover the tools available in an editor session.
 
-The gap is deciding which system owns each path and reporting what ECU can actually establish before an edit. Start with one shared reference in `skills/unreal-standards/references/`. Link it from the existing workflows that need it. Decide whether a dedicated skill is warranted only if a standalone version control request cannot be handled reliably there.
+Existing workflows share the same version control guide. Consider a dedicated skill only if those workflows cannot reliably handle standalone version control requests.
 
 ## How ECU should ask
 
@@ -48,7 +48,7 @@ Epic describes [Lore and Unreal MCP in UE 5.9](https://dev.epicgames.com/documen
 
 ## Delivery plan
 
-Phases 1–3 and 5 are merged into `dev`. Phases 4A and 4B are complete locally. Phase 4C covers one local SVN or Lore operation at a time. All other provider routes remain read-only. Phase 5 covers interrupted reads, preservation and delivery only.
+ECU 0.15.0 completed the scope planned against the 0.14.1 baseline. Phases 1–3 cover provider discovery and reporting. Phases 4A–4C cover connection selection, preview, approval and limited local operations. Phase 5 covers interrupted reads, preservation and delivery only.
 
 ### Phase 1 — Verify what ECU can read
 
@@ -101,7 +101,7 @@ All three [selection checks](../tests/version-control.test.mjs) failed before th
 2. **Mixed ownership — pass.** Git source and Lore content kept distinct roots. Only the ambiguous plugin prompted a question. Overlapping scopes and paths outside the project stayed unresolved.
 3. **Unknown or unmanaged — pass.** Missing markers produced no selection. Local hints for Perforce, SVN and Plastic SCM required opt-in. Declining stopped the prompt. Choosing none marked the path unmanaged. No setup or preference files appeared.
 
-#### Reusable plugins, phase 1 — Nested repository ownership (complete locally)
+#### Reusable plugins, phase 1 — Nested repository ownership
 
 The [selector](../scripts/version-control.mjs) accepts an [explicit parent exclusion and matching child mapping](../skills/unreal-standards/references/git-workflow.md#confirm-an-independently-managed-plugin). This is an ECU ownership decision only. Provider tracking, ignore rules and project files stay unchanged.
 
@@ -111,7 +111,7 @@ The [three ownership checks](../tests/version-control-ownership.test.mjs) failed
 2. **Unconfirmed plugin — pass.** Two plugin files produced one question about the folder. The host remained resolved. Declining left the plugin unresolved.
 3. **Refusal — pass.** Overlaps, a changed or missing marker, an incorrect root, traversal and metadata paths remained unresolved. Removing the Git marker did not transfer ownership to Lore.
 
-#### Reusable plugins, phase 2 — Plugin purpose and asset ownership (complete locally)
+#### Reusable plugins, phase 2 — Plugin purpose and asset ownership
 
 The [asset planner](../scripts/lib/version-control-asset.mjs) uses the [confirmed ownership rules](../skills/unreal-standards/references/git-workflow.md#plan-one-asset-destination) for a proposed Unreal package. The [plugin guidance](../skills/unreal-standards/references/plugin-structure.md#reusable-plugin-ownership) distinguishes developing a plugin from consuming it. A development host can still own game-specific work.
 
@@ -123,7 +123,7 @@ All [three checks](../tests/version-control-asset.test.mjs) initially failed bec
 
 The checks verified planning only. No editor, provider commands, live package creation or dependency scan was involved.
 
-#### Reusable plugins, phase 3 — Ignore rules and submission boundaries (complete locally)
+#### Reusable plugins, phase 3 — Ignore rules and submission boundaries
 
 The [read-only review](../scripts/lib/version-control-submission.mjs) compares the requested paths with a supplied, current submission inventory for one repository. It uses the [confirmed mappings and shared ignore rules](../skills/unreal-standards/references/git-workflow.md#review-submission-boundaries). Independent repositories require separate previews and approvals. No submission operation is added.
 
@@ -135,7 +135,7 @@ All [three checks](../tests/version-control-submission.test.mjs) initially faile
 
 The checks used synthetic provider observations and real temporary files. They did not run provider commands, scan live projects or change ignore rules.
 
-#### Reusable plugins, phase 4 — Dependency restoration (complete locally)
+#### Reusable plugins, phase 4 — Dependency restoration
 
 The [read-only planner](../scripts/lib/version-control-dependency.mjs) compares an agreed Git source dependency from the [existing handoff](../skills/unreal-standards/references/git-workflow.md#plan-plugin-dependency-restoration) with the host, plugin descriptor and supplied checkout evidence. It reports the desired and observed revisions separately. Restoration steps require separate approval before anyone acts on them.
 
@@ -215,7 +215,7 @@ The [three checks](../tests/version-control-apply.test.mjs) ran on Windows with 
 
 The checks used placeholder asset files, scripted decisions and supplied editor observations. They exercised real local SVN operations without starting Unreal Editor. Remote SVN, Unreal MCP writes and writes through other providers were outside this pilot.
 
-#### Lore pilot (complete locally)
+#### Lore pilot (complete)
 
 The [three checks](../tests/version-control-lore.test.mjs) ran against [native Lore](../scripts/lib/version-control-lore.mjs) on Windows with CLI 0.15.0+2910 and a disposable local server. The old fixture selected a free TCP port without checking UDP. Windows reported 10013 at QUIC startup. The original port was not recorded, so a UDP reservation is a plausible cause. The fixture now checks both protocols on the same loopback port before starting Lore. QUIC stayed enabled and all three repositories accepted the initial push.
 
@@ -241,7 +241,7 @@ The [three recovery checks](../tests/version-control-recovery.test.mjs) passed o
 
 1. **Interrupted request — pass.** A timeout with both an offline flag and an error previously reported an old unlocked result. The report now keeps the provider lock unknown. The independent editor observation stayed visible. A separate fresh observation confirmed the lock result and the staged file remained unchanged.
 2. **Preservation — pass.** A newer unsaved edit and another user's lock each raised a warning. The package, unrelated source, staging and pending records matched their original snapshots. Recovery stops at the report.
-3. **Delivery — pass.** The generated Codex, Claude and Antigravity packages resolved their guide and runtime paths. Each packaged helper passed the same interrupted-read and preservation examples. The English README and 17 translations link to the status guide. The changelog describes the read-only behavior under Unreleased.
+3. **Delivery — pass.** The generated Codex, Claude and Antigravity packages resolved their guide and runtime paths. Each packaged helper passed the same interrupted-read and preservation examples. The English README and 17 translations link to the status guide. The [changelog](../CHANGELOG.md) records the read-only behavior under 0.15.0.
 
 The checks did not start a model, an installed client, a live editor or a provider server. Live provider responses and execution on macOS and Linux remain unverified. No recovery action changes provider state.
 
@@ -249,10 +249,10 @@ The checks did not start a model, an installed client, a live editor or a provid
 
 For each approved check, record the expected result, observed result, **pass**, **fail** or **blocked**, and a short redacted evidence reference. Record what changed, including any partial effect. Omit credentials, private server addresses and unrelated filenames. A blocked check ends with the missing prerequisite and the next decision. Keep dependent work paused.
 
-This proposal leaves the deferred ECU queue, release automation and installed clients unchanged. It does not authorize running any phase.
+This record does not authorize further operations or change the deferred ECU queue.
 
 ## Milestone handoff
 
-- **Progress** — Phases 1–3 and 5 merged in #257. Phases 4A and 4B are complete locally against `dev` at `21bd72e`. The Phase 4C SVN and Lore pilots each passed their three checks locally.
+- **Released in 0.15.0** — The release includes the read-only work from #257 and the preview, approval and local operations from phases 4A–4C. The SVN and Lore pilots each passed three local checks using supplied editor observations. Those checks did not exercise Unreal MCP writes or shared servers.
 - **Decisions** — Keep version control read-only by default. An offline error leaves provider locks unknown until a fresh read confirms them.
-- **Reusable plugins** — Phases 1–3 covering nested ownership, plugin purpose, asset ownership, ignore rules and submission boundaries are complete locally. Phase 4 read-only Git restoration planning is complete. Phase 5 Lore dependency guidance passed all three read-only checks locally. Stop here. Other write routes and release preparation remain on hold.
+- **Reusable plugins** — All five phases shipped. ECU reviews nested repository ownership, plugin purpose, asset ownership, ignore rules and submission boundaries. It can plan restoration at an exact Git commit without installing or replacing files. Lore Links and Layers are guidance only. Apply refuses paths under either mount or where ownership is uncertain.

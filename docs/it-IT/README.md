@@ -172,6 +172,8 @@ La tabella presenta 44 flussi di lavoro e due nomi precedenti del comando per il
 
 Le [regole di selezione](../../COMPATIBILITY.md#workflow-coverage) consentono al client di scegliere automaticamente fra 43 voci per ciascun formato. Verifica nella sessione quale voce ha scelto.
 
+Se il client ignora le indicazioni di ECU sul controllo delle versioni o sull’ottimizzazione dei livelli, puoi aggiungere l’[istruzione facoltativa per la scelta della skill](../installation.md#optional-version-control-and-level-review-instruction) a un file del progetto che il client legge all’avvio, come `AGENTS.md`. ECU non la aggiunge mai automaticamente. L’istruzione non concede autorizzazioni aggiuntive.
+
 | Comando | Funzione |
 | --- | --- |
 | `/ecu:doctor [folder]` | Controlla Node.js, il progetto, il motore, gli strumenti di compilazione, Unreal MCP, clang-format e .gitignore. Suggerisce le correzioni. |

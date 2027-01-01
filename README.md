@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.15.0-informational" alt="Version 0.15.0" />
+  <img src="https://img.shields.io/badge/version-0.16.0-informational" alt="Version 0.16.0" />
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-313131" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus&logoColor=white" alt="C++ gameplay" />
   <a href="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml"><img src="https://github.com/ItBeSky/ecu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -212,29 +212,29 @@ For updates, use the [installation guide](docs/installation.md#update-a-managed-
 <details>
 <summary>Verify and preview the downloaded archive</summary>
 
-Download `ecu-0.15.0.tgz` and `SHA256SUMS` from [v0.15.0](https://github.com/ItBeSky/ecu/releases/tag/v0.15.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
+Download `ecu-0.16.0.tgz` and `SHA256SUMS` from [v0.16.0](https://github.com/ItBeSky/ecu/releases/tag/v0.16.0). Open the download folder and [verify the checksum](docs/installation.md#install-from-a-github-release) before running either installer.
 
 On Windows, compare the hash with the matching entry in `SHA256SUMS`.
 
 ```powershell
-Get-FileHash .\ecu-0.15.0.tgz -Algorithm SHA256
+Get-FileHash .\ecu-0.16.0.tgz -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 Choose one preview. Replace `all` with your client IDs. **Setup replaces your current selection.** To add clients, use `install` instead.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.15.0.tgz -- ecu setup --target all --offline --dry-run
+npx --yes --offline --ignore-scripts --package=./ecu-0.16.0.tgz -- ecu setup --target all --offline --dry-run
 ```
 
 ```sh
-pnpm dlx ./ecu-0.15.0.tgz setup --target all --offline --dry-run
+pnpm dlx ./ecu-0.16.0.tgz setup --target all --offline --dry-run
 ```
 
 Review the changes, repeat without `--dry-run`, then follow the printed client registration steps. Check that `problems` is empty.
 
 ```sh
-npx --yes --offline --ignore-scripts --package=./ecu-0.15.0.tgz -- ecu status --offline
+npx --yes --offline --ignore-scripts --package=./ecu-0.16.0.tgz -- ecu status --offline
 ```
 
 </details>
@@ -649,6 +649,8 @@ The hooks watch each tool's file-editing tools, not shell commands.
 | Plans and handoffs | `.claude/plans/` | `.agents/plans/` | `.agents/plans/` |
 
 In each layout, 43 entries are eligible for automatic selection. Actual selection depends on the client and the request. All clients share 44 workflows, two Details compatibility commands and two supporting skills, `unreal-standards` and `unreal-mcp`. Including setup commands, Claude Code and Codex each have 49 skill folders. Antigravity and each portable target have 48. See the [skill inventory](COMPATIBILITY.md#skill-inventory) and [portable client coverage](COMPATIBILITY.md#portable-client-coverage).
+
+If your client skips ECU guidance on version control or level optimization, you can add the [optional routing instruction](docs/installation.md#optional-version-control-and-level-review-instruction) to a project file it reads at startup, such as `AGENTS.md`. ECU never adds it automatically. The instruction grants no extra permissions.
 
 ## Settings
 

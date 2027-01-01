@@ -172,6 +172,8 @@ Tabloda 44 iş akışı ile Details paneli komutunun iki eski adı Claude Code s
 
 [Seçim kurallarına](../../COMPATIBILITY.md#workflow-coverage) göre istemci her düzende 43 girdiden birini otomatik seçebilir. Hangisini seçtiğini oturum kaydından doğrulayın.
 
+İstemciniz sürüm kontrolü veya seviye optimizasyonu için ECU yönergelerini atlıyorsa [isteğe bağlı beceri seçimi talimatını](../installation.md#optional-version-control-and-level-review-instruction) istemcinin başlangıçta okuduğu bir proje dosyasına (örneğin `AGENTS.md`) ekleyebilirsiniz. ECU bu talimatı otomatik olarak eklemez. Talimat ek yetki vermez.
+
 | Komut | İşlev |
 | --- | --- |
 | `/ecu:doctor [folder]` | Ortamı denetler ve düzeltmeler önerir |

@@ -9,6 +9,13 @@ All notable changes to ECU are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-01
+
+### Added
+
+- An optional project instruction helps clients select the existing ECU skills for version control and level optimization. ECU never adds it automatically. It grants no extra permissions.
+- Nine new scenarios with 27 natural language prompts test skill selection for version control and level optimization.
+
 ## [0.15.0] - 2026-12-31
 
 ### Added
@@ -536,7 +543,8 @@ The first versioned release. Earlier builds (0.1.0 to 0.1.2) were internal; thei
 - The Antigravity plugin follows Antigravity's documentation, but hasn't been checked with `agy plugin validate` yet.
 - UE 5.9's Unreal MCP and Toolset Registry are experimental, so their names may change.
 
-[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/ItBeSky/ecu/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.16.0
 [0.15.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.15.0
 [0.14.1]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.1
 [0.14.0]: https://github.com/ItBeSky/ecu/releases/tag/v0.14.0
