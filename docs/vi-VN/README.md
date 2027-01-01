@@ -172,6 +172,8 @@ Bảng trình bày 44 quy trình và hai tên cũ của lệnh dành cho bảng 
 
 Theo [quy tắc lựa chọn](../../COMPATIBILITY.md#workflow-coverage), mỗi kiểu bố trí có 43 mục mà ứng dụng khách có thể tự động chọn. Hãy kiểm tra trong phiên xem ứng dụng thực sự chọn mục nào.
 
+Nếu ứng dụng khách bỏ qua hướng dẫn của ECU về quản lý phiên bản hoặc tối ưu hóa màn chơi, bạn có thể thêm [chỉ dẫn tùy chọn để chọn kỹ năng](../installation.md#optional-version-control-and-level-review-instruction) vào một tệp dự án mà ứng dụng đọc khi khởi động, chẳng hạn như `AGENTS.md`. ECU không tự động thêm chỉ dẫn này. Chỉ dẫn này không cấp thêm quyền.
+
 | Lệnh | Mục đích |
 | --- | --- |
 | `/ecu:doctor [folder]` | Kiểm tra môi trường và đề xuất cách khắc phục |

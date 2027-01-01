@@ -100,6 +100,11 @@ test('safety templates ship once per layout without embedding their instructions
   const detailsBytes = fs.readFileSync(path.join(ROOT, details));
   assert.equal(digest(detailsBytes), 'f5ad48999cfcdbd25b9f5ded46feb2f495d2d40653b0157b1a315f62774634df');
   check(details, detailsBytes, [detailsBytes.toString('utf8').trimEnd()]);
+
+  const routing = 'templates/VersionControlAndLevelReview.md.tmpl';
+  const routingBytes = fs.readFileSync(path.join(ROOT, routing));
+  assert.equal(digest(routingBytes), '5cdc774b6f6380ae9c4012138bd6d247295b04412babec5c821d80b13455dffc');
+  check(routing, routingBytes, routingBytes.toString('utf8').trimEnd().split('\n\n'));
 });
 
 test('rendered project commands select only the intended client, including archive conversions', () => {

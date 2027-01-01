@@ -172,6 +172,8 @@ Tabela przedstawia 44 procedury i dwie starsze nazwy polecenia panelu Details w 
 
 Zgodnie z [regułami wyboru](../../COMPATIBILITY.md#workflow-coverage) w każdym układzie klient może automatycznie wybrać jedną z 43 pozycji. Sprawdź w sesji, którą wybrał.
 
+Jeśli klient pomija wskazówki ECU dotyczące kontroli wersji lub optymalizacji poziomów, możesz dodać [opcjonalną instrukcję wyboru umiejętności](../installation.md#optional-version-control-and-level-review-instruction) do pliku projektu, który klient odczytuje przy uruchomieniu, np. `AGENTS.md`. ECU nigdy nie dodaje jej automatycznie. Instrukcja nie przyznaje dodatkowych uprawnień.
+
 | Polecenie | Działanie |
 | --- | --- |
 | `/ecu:doctor [folder]` | Sprawdza środowisko i podpowiada, jak rozwiązać problemy |

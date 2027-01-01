@@ -172,6 +172,8 @@ ECU は Claude Code、Codex、Antigravity に設定されたホスト、ポー�
 
 [選択ルール](../../COMPATIBILITY.md#workflow-coverage)上、どの形式でも 43 項目が自動選択の候補です。クライアントが実際に選んだ項目はセッションで確認してください。
 
+クライアントがバージョン管理やレベル最適化に関する ECU のガイドを参照しない場合は、`AGENTS.md` など、クライアントが起動時に読み込むプロジェクト内のファイルに[スキル選択用の指示（任意）](../installation.md#optional-version-control-and-level-review-instruction)を追加できます。ECU が自動で追加することはありません。この指示で新たな権限が付与されることもありません。
+
 | コマンド | 用途 |
 | --- | --- |
 | `/ecu:doctor [folder]` | Node.js、プロジェクト、エンジン、ツールチェーン、Unreal MCP、clang-format、.gitignore を診断し、対処方法を示します。 |

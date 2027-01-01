@@ -172,6 +172,8 @@ ECU는 Claude Code, Codex, Antigravity에 설정된 호스트, 포트, URL 경�
 
 [선택 규칙](../../COMPATIBILITY.md#workflow-coverage)에 따라 각 형식에서 항목 43개가 자동 선택 대상입니다. 클라이언트가 실제로 선택한 항목은 세션에서 확인하세요.
 
+클라이언트가 버전 관리나 레벨 최적화에 관한 ECU 지침을 건너뛰는 경우, `AGENTS.md`처럼 클라이언트가 시작할 때 읽는 프로젝트 파일에 [스킬 선택 지침(선택 사항)](../installation.md#optional-version-control-and-level-review-instruction)을 추가할 수 있습니다. ECU는 이 지침을 자동으로 추가하지 않습니다. 이 지침은 추가 권한을 부여하지 않습니다.
+
 | 명령 | 용도 |
 | --- | --- |
 | `/ecu:doctor [folder]` | Node.js, 프로젝트, 엔진, 툴체인, Unreal MCP, clang-format, .gitignore를 점검하고 해결 방법을 제시합니다. |

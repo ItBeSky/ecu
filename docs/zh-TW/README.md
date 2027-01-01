@@ -172,6 +172,8 @@ ECU 會比對 Claude Code、Codex 和 Antigravity 設定中的主機、連接埠
 
 依照[選取規則](../../COMPATIBILITY.md#workflow-coverage)，每種配置都有 43 個項目可供用戶端自動選取。請在工作階段中確認用戶端實際選了哪一項。
 
+如果用戶端略過 ECU 的版本控制或關卡最佳化指南，你可以將[技能選擇指令（選用）](../installation.md#optional-version-control-and-level-review-instruction)加入用戶端啟動時會讀取的專案檔案，例如 `AGENTS.md`。ECU 不會自動加入這項指令。這項指令不會授予額外權限。
+
 | 指令 | 用途 |
 | --- | --- |
 | `/ecu:doctor [folder]` | 檢查 Node.js、專案、引擎、工具鏈、Unreal MCP、clang-format 和 .gitignore，並提供修正建議。 |
